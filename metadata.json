@@ -1,0 +1,6 @@
+{
+  "name": "US Container Solutions",
+  "description": "Premier US supplier of new, used, and custom-modified ISO shipping containers with fast nationwide delivery from five major port hubs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
