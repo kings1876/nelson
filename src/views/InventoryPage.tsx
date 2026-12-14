@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Filter, RotateCcw, Search } from 'lucide-react';
-import { CONTAINERS } from '../data/containers';
+import { CONTAINERS, REEFER_PARTS } from '../data/containers';
 import {
   ContainerCondition,
   ContainerProduct,
@@ -10,6 +10,7 @@ import {
   ContainerType,
 } from '../types/container';
 import { ContainerCard } from '../components/ContainerCard';
+import { PartCard } from '../components/PartCard';
 import { ContainerDetailModal } from '../components/ContainerDetailModal';
 
 const SIZE_OPTIONS: Array<'All' | ContainerSize> = ['All', '20ft', '40ft'];
@@ -255,6 +256,26 @@ export const InventoryPage: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reefer Parts */}
+      <section id="reefer-parts" className="py-10 sm:py-14 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+            Refrigeration Components
+          </p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
+            Reefer Parts
+          </h2>
+          <p className="text-[#4A5568] mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
+            Compressors, controllers, sensors and electrical parts for refrigerated containers. Tell us the unit model and we will confirm fitment, condition and pricing.
+          </p>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {REEFER_PARTS.map((part) => (
+              <PartCard key={part.id} part={part} />
+            ))}
           </div>
         </div>
       </section>

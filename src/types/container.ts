@@ -75,3 +75,17 @@ export interface FaqItem {
   answer: string;
   category: string;
 }
+
+export type ReeferPartCategory =
+  | 'Compressors'
+  | 'Controllers & Displays'
+  | 'Sensors & Switches'
+  | 'Electrical & Fans';
+
+export interface ReeferPart {
+  id: string;
+  title: string;
+  category: ReeferPartCategory;
+  description: string;
+  image: string;
+}

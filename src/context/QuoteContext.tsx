@@ -5,7 +5,7 @@ import { ContainerProduct, QuoteItem } from '../types/container';
 
 interface QuoteContextType {
   quoteItems: QuoteItem[];
-  addToQuote: (container: ContainerProduct, qty?: number) => void;
+  addToQuote: (container: Pick<ContainerProduct, 'id' | 'title' | 'priceRange'>, qty?: number) => void;
   updateQuantity: (containerId: string, qty: number) => void;
   removeFromQuote: (containerId: string) => void;
   clearQuote: () => void;
@@ -43,7 +43,7 @@ export const QuoteProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [quoteItems]);
 
-  const addToQuote = (container: ContainerProduct, qty = 1) => {
+  const addToQuote = (container: Pick<ContainerProduct, 'id' | 'title' | 'priceRange'>, qty = 1) => {
     setQuoteItems((prev) => {
       const existing = prev.find((item) => item.containerId === container.id);
       if (existing) {

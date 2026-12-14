@@ -1,6 +1,7 @@
 import {
   ContainerProduct,
   FaqItem,
+  ReeferPart,
   ModificationService,
   TrustpilotReview,
   UsHub,
@@ -446,5 +447,92 @@ export const FAQS: FaqItem[] = [
     question: 'Do I need a concrete slab before my container arrives?',
     answer:
       'A full slab is not mandatory. Containers are engineered to support their entire load on the four corner castings. Firm, level compacted gravel, concrete piers, or railroad ties placed under each corner are ideal to keep doors aligned and prevent ground moisture pooling.',
+  },
+];
+
+export const REEFER_PARTS: ReeferPart[] = [
+  {
+    id: 'part-scroll-compressor-blue',
+    title: 'Scroll Compressor',
+    category: 'Compressors',
+    description: 'Hermetic scroll compressors for refrigerated container units, palletized and ready to ship.',
+    image: '/images/parts/scroll-compressor-blue.webp',
+  },
+  {
+    id: 'part-scroll-compressor-bagged',
+    title: 'Scroll Compressor, Bagged',
+    category: 'Compressors',
+    description: 'Aluminum-housed scroll compressor, individually bagged and crated for transit.',
+    image: '/images/parts/scroll-compressor-bagged.webp',
+  },
+  {
+    id: 'part-scroll-compressor-crated',
+    title: 'Compressor, Crated',
+    category: 'Compressors',
+    description: 'Reefer compressor packed in a wooden shipping crate. Ask us to confirm the model and fitment.',
+    image: '/images/parts/scroll-compressor-crated.webp',
+  },
+  {
+    id: 'part-scroll-compressor-lot',
+    title: 'Compressors, Bulk Lot',
+    category: 'Compressors',
+    description: 'Multiple compressors available on pallets for fleet and workshop buyers.',
+    image: '/images/parts/scroll-compressor-lot.webp',
+  },
+  {
+    id: 'part-microprocessor-controller',
+    title: 'Microprocessor Controller',
+    category: 'Controllers & Displays',
+    description: 'Reefer unit microprocessor controller module with terminal connections.',
+    image: '/images/parts/microprocessor-controller.webp',
+  },
+  {
+    id: 'part-controller-module-stack',
+    title: 'Controller Modules, Bulk',
+    category: 'Controllers & Displays',
+    description: 'Controller modules in anti-static packaging, available in quantity.',
+    image: '/images/parts/controller-module-stack.webp',
+  },
+  {
+    id: 'part-controller-display-panel',
+    title: 'Controller Display Panel',
+    category: 'Controllers & Displays',
+    description: 'Digital display and keypad panels for reefer unit temperature control.',
+    image: '/images/parts/controller-display-panel.webp',
+  },
+  {
+    id: 'part-pressure-switch',
+    title: 'Pressure Switch',
+    category: 'Sensors & Switches',
+    description: 'Refrigeration pressure switch with lead and brass fitting, supplied in labeled bags.',
+    image: '/images/parts/pressure-switch.webp',
+  },
+  {
+    id: 'part-pressure-transducer',
+    title: 'Pressure Sensor with Connector',
+    category: 'Sensors & Switches',
+    description: 'Pressure sensor with plug-in connector lead for reefer refrigeration circuits.',
+    image: '/images/parts/pressure-transducer.webp',
+  },
+  {
+    id: 'part-power-plug-red',
+    title: 'Industrial Power Plug',
+    category: 'Electrical & Fans',
+    description: 'Red heavy-duty power plugs for reefer container supply cables, packed in quantity.',
+    image: '/images/parts/power-plug-red.webp',
+  },
+  {
+    id: 'part-evaporator-fan-motor',
+    title: 'Evaporator Fan Motor',
+    category: 'Electrical & Fans',
+    description: 'Evaporator fan motors for reefer air circulation, available individually or in sets.',
+    image: '/images/parts/evaporator-fan-motor.webp',
+  },
+  {
+    id: 'part-transicold-boxed-parts',
+    title: 'Boxed Reefer Parts',
+    category: 'Electrical & Fans',
+    description: 'Factory-boxed reefer replacement parts in original packaging. Ask for part numbers.',
+    image: '/images/parts/transicold-boxed-parts.webp',
   },
 ];
