@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { MapPin, Truck, Warehouse } from 'lucide-react';
 import { US_HUBS } from '../data/containers';

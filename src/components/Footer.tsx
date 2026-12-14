@@ -1,5 +1,7 @@
+'use client';
+
 import React from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
 
@@ -13,7 +15,7 @@ export const Footer: React.FC = () => {
           {/* Brand Column */}
           <div>
             <Link
-              to="/"
+              href="/"
               className="inline-block font-display font-bold text-xl tracking-tight text-white mb-4"
             >
               US Container Solutions
@@ -74,27 +76,27 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-white mb-4">Navigation</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/" className="hover:text-white transition-colors">
+                <Link href="/" className="hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/inventory" className="hover:text-white transition-colors">
+                <Link href="/inventory" className="hover:text-white transition-colors">
                   Container Inventory
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Modifications &amp; Logistics
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">
+                <Link href="/about" className="hover:text-white transition-colors">
                   About Us &amp; Reviews
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
+                <Link href="/contact" className="hover:text-white transition-colors">
                   Contact &amp; Quote Form
                 </Link>
               </li>

@@ -1,5 +1,7 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { CheckCircle2, Minus, Plus, Trash2, X } from 'lucide-react';
 import { CONTAINERS } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
@@ -256,7 +258,7 @@ export const QuoteModal: React.FC = () => {
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                   <Link
-                    to="/contact"
+                    href="/contact"
                     onClick={closeQuoteModal}
                     className="text-xs font-semibold text-[#4A5568] hover:text-[#0A2342] underline"
                   >

@@ -1,8 +1,9 @@
+'use client';
+
 import React, { useMemo, useState } from 'react';
 import { CheckCircle2, ChevronDown, Clock, Mail, MapPin, Phone, Truck } from 'lucide-react';
 import { CONTAINERS, FAQS } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
-import { PageSEO } from '../components/PageSEO';
 
 function estimateNearestHub(zip: string): string {
   if (!/^\d{5}$/.test(zip)) return '';
@@ -74,11 +75,6 @@ export const ContactPage: React.FC = () => {
 
   return (
     <>
-      <PageSEO
-        title="Request a Shipping Container Quote | Contact US Container Solutions"
-        description="Get a fast itemized shipping container quote with site delivery pricing. Reach our Houston headquarters and regional port dispatch teams."
-        keywords="shipping container quote, buy shipping container near me, container delivery pricing"
-      />
 
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">

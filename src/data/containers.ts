@@ -7,12 +7,12 @@ import {
 } from '../types/container';
 
 export const IMAGES = {
-  heroTerminal: '/src/assets/images/hero_container_terminal_1796786396066.jpg',
-  unit20ftStandard: '/src/assets/images/container_20ft_standard_1796786396941.jpg',
-  unit40ftHighCube: '/src/assets/images/container_40ft_highcube_1796786397202.jpg',
-  customOffice: '/src/assets/images/container_custom_office_1796786397806.jpg',
-  reeferUnit: '/src/assets/images/container_reefer_unit_1796786398153.jpg',
-  popupRetail: '/src/assets/images/modification_popup_retail_1796786398560.jpg',
+  heroTerminal: '/images/hero_container_terminal_1796786396066.jpg',
+  unit20ftStandard: '/images/container_20ft_standard_1796786396941.jpg',
+  unit40ftHighCube: '/images/container_40ft_highcube_1796786397202.jpg',
+  customOffice: '/images/container_custom_office_1796786397806.jpg',
+  reeferUnit: '/images/container_reefer_unit_1796786398153.jpg',
+  popupRetail: '/images/modification_popup_retail_1796786398560.jpg',
 };
 
 export const CONTAINERS: ContainerProduct[] = [

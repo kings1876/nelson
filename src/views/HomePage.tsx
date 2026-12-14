@@ -1,12 +1,13 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, Clock, ShieldCheck, Truck, Wrench } from 'lucide-react';
 import { CONTAINERS, IMAGES } from '../data/containers';
 import { ContainerProduct } from '../types/container';
 import { useQuote } from '../context/QuoteContext';
 import { ContainerCard } from '../components/ContainerCard';
 import { ContainerDetailModal } from '../components/ContainerDetailModal';
-import { PageSEO } from '../components/PageSEO';
 import { ResilientImage } from '../components/ResilientImage';
 
 const FEATURES = [
@@ -39,11 +40,6 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <PageSEO
-        title="US Container Solutions | New & Used Shipping Containers Nationwide"
-        description="Premium new, used, and custom-modified ISO shipping containers delivered nationwide from LA, Houston, New York, Chicago, and Seattle depots."
-        keywords="shipping containers USA, buy shipping containers, 20ft container, 40ft high cube, custom container office"
-      />
 
       {/* Hero Section */}
       <section className="relative bg-[#0A2342] text-white overflow-hidden">
@@ -72,7 +68,7 @@ export const HomePage: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                to="/inventory"
+                href="/inventory"
                 className="px-6 py-3.5 bg-[#ED8936] hover:bg-[#dd7824] text-[#0A2342] font-semibold text-sm rounded-md transition-colors inline-flex items-center gap-2 whitespace-nowrap"
               >
                 <span>Browse Inventory</span>
@@ -129,7 +125,7 @@ export const HomePage: React.FC = () => {
               </h2>
             </div>
             <Link
-              to="/inventory"
+              href="/inventory"
               className="text-sm font-semibold text-[#0A2342] hover:text-[#ED8936] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
               <span>View Full Catalog</span>
@@ -164,7 +160,7 @@ export const HomePage: React.FC = () => {
                 Over 50,000 units delivered since 2010 with verified structural plates, clean title documentation, and a 4.9/5.0 Trustpilot rating across 1,428 customer deliveries.
               </p>
               <Link
-                to="/about#reviews"
+                href="/about#reviews"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0A2342] hover:text-[#ED8936] mt-4 transition-colors"
               >
                 <span>Read Verified Trustpilot Reviews</span>

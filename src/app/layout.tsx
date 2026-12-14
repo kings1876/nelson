@@ -1,0 +1,60 @@
+import type { Metadata } from 'next';
+import { Archivo, IBM_Plex_Mono, Public_Sans } from 'next/font/google';
+import './globals.css';
+import { QuoteProvider } from '../context/QuoteContext';
+import { Navbar } from '../components/Navbar';
+import { Footer } from '../components/Footer';
+import { QuoteModal } from '../components/QuoteModal';
+
+const archivo = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-archivo', display: 'swap' });
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-mono', display: 'swap' });
+const publicSans = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-public-sans', display: 'swap' });
+
+const SITE_URL = 'https://uscontainersolutions.com';
+const TITLE = 'US Container Solutions | New & Used Shipping Containers Nationwide';
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description:
+    'Buy new, used, and custom-modified shipping containers with fast nationwide US delivery. Certified 20ft, 40ft High Cube, and refrigerated units in stock.',
+  openGraph: {
+    type: 'website',
+    siteName: 'US Container Solutions',
+    title: TITLE,
+    description: 'Buy new, used, and custom-modified shipping containers with fast nationwide US delivery from five major port hubs.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: 'New, used, and custom-modified ISO shipping containers delivered across all 50 states.',
+  },
+};
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'US Container Solutions',
+  url: SITE_URL,
+  description: 'Premier supplier of new, used, and custom-modified ISO shipping containers across the United States.',
+  foundingDate: '2010',
+  contactPoint: { '@type': 'ContactPoint', telephone: '+1-800-555-0194', contactType: 'sales', areaServed: 'US' },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${publicSans.variable}`}>
+      <body className="bg-[#F8FAFC] text-[#0A2342] antialiased selection:bg-[#ED8936]/25 selection:text-[#0A2342]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <QuoteProvider>
+          <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0A2342]">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <QuoteModal />
+          </div>
+        </QuoteProvider>
+      </body>
+    </html>
+  );
+}

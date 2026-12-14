@@ -1,8 +1,9 @@
+'use client';
+
 import React, { useState } from 'react';
 import { Check, CheckCircle2, CreditCard, PackageCheck, Truck, Warehouse, X } from 'lucide-react';
 import { MODIFICATION_SERVICES } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
-import { PageSEO } from '../components/PageSEO';
 import { ResilientImage } from '../components/ResilientImage';
 import { UsHubMap } from '../components/UsHubMap';
 
@@ -56,11 +57,6 @@ export const ServicesPage: React.FC = () => {
 
   return (
     <>
-      <PageSEO
-        title="Container Delivery Services & Modifications | US Container Solutions"
-        description="Custom shipping container modifications (mobile offices, storage sheds, pop-up retail, climate control), nationwide US hub logistics, and flexible financing."
-        keywords="container delivery services, shipping container modifications, container office conversion, refrigerated container modification"
-      />
 
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">

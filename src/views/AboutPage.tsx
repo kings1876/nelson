@@ -1,8 +1,9 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { IMAGES, LEADERSHIP_TEAM, TRUSTPILOT_REVIEWS } from '../data/containers';
-import { PageSEO } from '../components/PageSEO';
 import { ResilientImage } from '../components/ResilientImage';
 
 const CORE_VALUES = [
@@ -38,11 +39,6 @@ export const AboutPage: React.FC = () => {
 
   return (
     <>
-      <PageSEO
-        title="About US Container Solutions | 50,000+ Containers Delivered Since 2010"
-        description="Founded in 2010, US Container Solutions has delivered over 50,000 new, used, and custom-modified shipping containers across the US. Read verified Trustpilot reviews."
-        keywords="about US Container Solutions, shipping container supplier reviews, Trustpilot shipping containers"
-      />
 
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">
@@ -281,7 +277,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="mt-10 text-center">
             <Link
-              to="/contact"
+              href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#ED8936] hover:bg-[#dd7824] text-[#0A2342] font-semibold text-sm rounded-md transition-colors"
             >
               <span>Request Your Delivered Quote</span>

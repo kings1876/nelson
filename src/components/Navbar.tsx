@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
 
@@ -13,6 +16,8 @@ const NAV_ITEMS = [
 
 export const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to));
   const { openQuoteModal, totalUnits, lastAddedNotice } = useQuote();
 
   return (
@@ -20,7 +25,7 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <Link
-          to="/"
+          href="/"
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 text-[#0A2342] font-display font-bold text-lg tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ED8936]"
         >
@@ -45,20 +50,15 @@ export const Navbar: React.FC = () => {
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#4A5568]"
         >
           {NAV_ITEMS.map((item) => (
-            <NavLink
+            <Link
               key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ED8936] ${
-                  isActive
-                    ? 'text-[#0A2342] border-[#ED8936] font-semibold'
+              href={item.to}
+              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ED8936] ${isActive(item.to) ? 'text-[#0A2342] border-[#ED8936] font-semibold'
                     : 'border-transparent hover:text-[#0A2342] hover:border-slate-300'
-                }`
-              }
+                }`}
             >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
 
@@ -91,21 +91,16 @@ export const Navbar: React.FC = () => {
           className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1"
         >
           {NAV_ITEMS.map((item) => (
-            <NavLink
+            <Link
               key={item.to}
-              to={item.to}
-              end={item.to === '/'}
+              href={item.to}
               onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `block px-3 py-3 rounded-md text-base font-medium transition-colors ${
-                  isActive
-                    ? 'bg-[#0A2342] text-white'
+              className={`block px-3 py-3 rounded-md text-base font-medium transition-colors ${isActive(item.to) ? 'bg-[#0A2342] text-white'
                     : 'text-[#4A5568] hover:bg-slate-100 hover:text-[#0A2342]'
-                }`
-              }
+                }`}
             >
               {item.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
       )}
