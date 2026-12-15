@@ -89,3 +89,15 @@ export interface ReeferPart {
   description: string;
   image: string;
 }
+
+export interface ContainerHome {
+  id: string;
+  title: string;
+  kind: string;
+  fromPrice: number | null;
+  bedrooms?: string;
+  sleeps?: number;
+  description: string;
+  image: string;
+  sourceUrl: string;
+}

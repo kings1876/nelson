@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { Filter, RotateCcw, Search } from 'lucide-react';
-import { CONTAINERS, REEFER_PARTS } from '../data/containers';
+import { CONTAINERS, CONTAINER_HOMES, REEFER_PARTS } from '../data/containers';
 import {
   ContainerCondition,
   ContainerProduct,
@@ -11,6 +11,7 @@ import {
 } from '../types/container';
 import { ContainerCard } from '../components/ContainerCard';
 import { PartCard } from '../components/PartCard';
+import { HomeCard } from '../components/HomeCard';
 import { ContainerDetailModal } from '../components/ContainerDetailModal';
 
 const SIZE_OPTIONS: Array<'All' | ContainerSize> = ['All', '20ft', '40ft'];
@@ -256,6 +257,26 @@ export const InventoryPage: React.FC = () => {
                 </div>
               )}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Container Homes */}
+      <section id="container-homes" className="py-10 sm:py-14 bg-[#F8FAFC] border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+            Partner Builds
+          </p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
+            20 ft Container Homes
+          </h2>
+          <p className="text-[#4A5568] mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
+            Ready-to-live-in container homes from our partner Bob&apos;s Containers. Use them as studios, guest houses, ADUs or cabins. Prices are starting prices and vary with options and delivery.
+          </p>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {CONTAINER_HOMES.map((home) => (
+              <HomeCard key={home.id} home={home} />
+            ))}
           </div>
         </div>
       </section>
