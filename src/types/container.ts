@@ -90,14 +90,16 @@ export interface ReeferPart {
   image: string;
 }
 
-export interface ContainerHome {
+export type BuildGroup = '20 ft Homes' | '40 ft Homes' | 'Multi-Unit Homes' | 'Offices' | 'Commercial';
+
+export interface ContainerBuild {
   id: string;
   title: string;
+  group: BuildGroup;
   kind: string;
   fromPrice: number | null;
   bedrooms?: string;
   sleeps?: number;
   description: string;
   image: string;
-  sourceUrl: string;
 }
