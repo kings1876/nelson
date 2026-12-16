@@ -8,7 +8,9 @@ import {
   ContainerProduct,
   ContainerSize,
   ContainerType,
+  ReeferPart,
 } from '../types/container';
+import { ItemDetailModal } from '../components/ItemDetailModal';
 import { ContainerCard } from '../components/ContainerCard';
 import { PartCard } from '../components/PartCard';
 import { BuildsSection } from '../components/BuildsSection';
@@ -25,6 +27,7 @@ export const InventoryPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedContainer, setSelectedContainer] = useState<ContainerProduct | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [selectedPart, setSelectedPart] = useState<ReeferPart | null>(null);
 
   const filteredContainers = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -277,11 +280,33 @@ export const InventoryPage: React.FC = () => {
           </p>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {REEFER_PARTS.map((part) => (
-              <PartCard key={part.id} part={part} />
+              <PartCard key={part.id} part={part} onViewDetails={setSelectedPart} />
             ))}
           </div>
         </div>
       </section>
+
+      <ItemDetailModal
+        item={
+          selectedPart
+            ? {
+                id: selectedPart.id,
+                title: selectedPart.title,
+                eyebrow: `Reefer Parts · ${selectedPart.category}`,
+                image: selectedPart.image,
+                description: selectedPart.description,
+                priceLabel: 'Quote on request',
+                priceCaption: 'Pricing',
+                specs: [['Category', selectedPart.category]],
+                notes: [
+                  'Tell us the reefer unit make and model and we will confirm fitment.',
+                  'We will confirm condition, availability and pricing in your quote.',
+                ],
+              }
+            : null
+        }
+        onClose={() => setSelectedPart(null)}
+      />
 
       <ContainerDetailModal
         container={selectedContainer}
