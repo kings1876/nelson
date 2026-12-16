@@ -4,10 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Clock, ShieldCheck, Truck, Wrench } from 'lucide-react';
 import { CONTAINERS, IMAGES } from '../data/containers';
-import { ContainerProduct } from '../types/container';
 import { useQuote } from '../context/QuoteContext';
 import { ContainerCard } from '../components/ContainerCard';
-import { ContainerDetailModal } from '../components/ContainerDetailModal';
 import { ResilientImage } from '../components/ResilientImage';
 
 const FEATURES = [
@@ -35,7 +33,6 @@ const FEATURES = [
 
 export const HomePage: React.FC = () => {
   const { openQuoteModal } = useQuote();
-  const [selectedContainer, setSelectedContainer] = useState<ContainerProduct | null>(null);
   const featuredUnits = CONTAINERS.filter((c) => c.featured);
 
   return (
@@ -138,7 +135,6 @@ export const HomePage: React.FC = () => {
               <ContainerCard
                 key={unit.id}
                 container={unit}
-                onViewDetails={setSelectedContainer}
               />
             ))}
           </div>
@@ -229,10 +225,6 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <ContainerDetailModal
-        container={selectedContainer}
-        onClose={() => setSelectedContainer(null)}
-      />
     </>
   );
 };

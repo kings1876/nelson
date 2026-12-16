@@ -3,18 +3,16 @@
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { ContainerProduct } from '../types/container';
+import Link from 'next/link';
+import { productPath } from '../data/catalog';
 import { useQuote } from '../context/QuoteContext';
 import { ResilientImage } from './ResilientImage';
 
 interface ContainerCardProps {
   container: ContainerProduct;
-  onViewDetails: (container: ContainerProduct) => void;
 }
 
-export const ContainerCard: React.FC<ContainerCardProps> = ({
-  container,
-  onViewDetails,
-}) => {
+export const ContainerCard: React.FC<ContainerCardProps> = ({ container }) => {
   const { addToQuote } = useQuote();
   const [justAdded, setJustAdded] = useState(false);
 
@@ -26,14 +24,18 @@ export const ContainerCard: React.FC<ContainerCardProps> = ({
 
   return (
     <article className="bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <div className="aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-200">
+      <Link
+        href={productPath(container.id)}
+        aria-label={`View details for ${container.title}`}
+        className="block aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-200"
+      >
         <ResilientImage
           src={container.image}
           alt={container.title}
           fallbackLabel={container.title}
           className="w-full h-full object-cover"
         />
-      </div>
+      </Link>
 
       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
         <div>
@@ -41,7 +43,9 @@ export const ContainerCard: React.FC<ContainerCardProps> = ({
             {container.size} · {container.condition} · {container.type}
           </p>
           <h3 className="font-display font-bold text-lg text-[#0A2342] leading-snug">
-            {container.title}
+            <Link href={productPath(container.id)} className="hover:text-[#ED8936] transition-colors">
+              {container.title}
+            </Link>
           </h3>
 
           <dl className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
@@ -69,13 +73,12 @@ export const ContainerCard: React.FC<ContainerCardProps> = ({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => onViewDetails(container)}
-              className="px-3 py-2 text-xs font-semibold border border-slate-300 text-[#0A2342] hover:border-[#0A2342] hover:bg-slate-50 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+            <Link
+              href={productPath(container.id)}
+              className="px-3 py-2 text-xs font-semibold border border-slate-300 text-[#0A2342] hover:border-[#0A2342] hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap text-center"
             >
               View Details
-            </button>
+            </Link>
             <button
               type="button"
               onClick={handleAdd}

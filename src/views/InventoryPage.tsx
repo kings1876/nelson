@@ -5,16 +5,12 @@ import { Filter, RotateCcw, Search } from 'lucide-react';
 import { CONTAINERS, REEFER_PARTS } from '../data/containers';
 import {
   ContainerCondition,
-  ContainerProduct,
   ContainerSize,
   ContainerType,
-  ReeferPart,
 } from '../types/container';
-import { ItemDetailModal } from '../components/ItemDetailModal';
 import { ContainerCard } from '../components/ContainerCard';
 import { PartCard } from '../components/PartCard';
 import { BuildsSection } from '../components/BuildsSection';
-import { ContainerDetailModal } from '../components/ContainerDetailModal';
 
 const SIZE_OPTIONS: Array<'All' | ContainerSize> = ['All', '20ft', '40ft'];
 const CONDITION_OPTIONS: Array<'All' | ContainerCondition> = ['All', 'New', 'Used', 'One-Trip'];
@@ -25,9 +21,7 @@ export const InventoryPage: React.FC = () => {
   const [conditionFilter, setConditionFilter] = useState<'All' | ContainerCondition>('All');
   const [typeFilter, setTypeFilter] = useState<'All' | ContainerType>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedContainer, setSelectedContainer] = useState<ContainerProduct | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  const [selectedPart, setSelectedPart] = useState<ReeferPart | null>(null);
 
   const filteredContainers = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -254,7 +248,6 @@ export const InventoryPage: React.FC = () => {
                     <ContainerCard
                       key={container.id}
                       container={container}
-                      onViewDetails={setSelectedContainer}
                     />
                   ))}
                 </div>
@@ -280,38 +273,13 @@ export const InventoryPage: React.FC = () => {
           </p>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {REEFER_PARTS.map((part) => (
-              <PartCard key={part.id} part={part} onViewDetails={setSelectedPart} />
+              <PartCard key={part.id} part={part} />
             ))}
           </div>
         </div>
       </section>
 
-      <ItemDetailModal
-        item={
-          selectedPart
-            ? {
-                id: selectedPart.id,
-                title: selectedPart.title,
-                eyebrow: `Reefer Parts · ${selectedPart.category}`,
-                image: selectedPart.image,
-                description: selectedPart.description,
-                priceLabel: 'Quote on request',
-                priceCaption: 'Pricing',
-                specs: [['Category', selectedPart.category]],
-                notes: [
-                  'Tell us the reefer unit make and model and we will confirm fitment.',
-                  'We will confirm condition, availability and pricing in your quote.',
-                ],
-              }
-            : null
-        }
-        onClose={() => setSelectedPart(null)}
-      />
 
-      <ContainerDetailModal
-        container={selectedContainer}
-        onClose={() => setSelectedContainer(null)}
-      />
     </>
   );
 };

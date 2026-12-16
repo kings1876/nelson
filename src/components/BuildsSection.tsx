@@ -2,28 +2,9 @@
 
 import React, { useState } from 'react';
 import { CONTAINER_BUILDS } from '../data/containers';
-import { BuildGroup, ContainerBuild } from '../types/container';
+import { BuildGroup } from '../types/container';
 import { BuildCard } from './BuildCard';
-import { DetailItem, ItemDetailModal } from './ItemDetailModal';
 
-const toDetail = (b: ContainerBuild): DetailItem => ({
-  id: b.id,
-  title: b.title,
-  eyebrow: `${b.group} · ${b.kind}`,
-  image: b.image,
-  description: b.description,
-  priceLabel: b.fromPrice === null ? 'Quote on request' : `From $${b.fromPrice.toLocaleString('en-US')}`,
-  priceCaption: b.fromPrice === null ? 'Pricing' : 'Starting Price',
-  specs: [
-    ['Type', b.kind],
-    ...(b.bedrooms ? ([['Bedrooms', b.bedrooms]] as Array<[string, string]>) : []),
-    ...(b.sleeps ? ([['Sleeps', String(b.sleeps)]] as Array<[string, string]>) : []),
-  ],
-  notes: [
-    'Starting price varies with options, finishes and delivery location.',
-    'Add to your quote and our team will confirm lead time and a landed price.',
-  ],
-});
 
 const GROUPS: Array<'All' | BuildGroup> = [
   'All',
@@ -36,7 +17,6 @@ const GROUPS: Array<'All' | BuildGroup> = [
 
 export const BuildsSection: React.FC = () => {
   const [group, setGroup] = useState<'All' | BuildGroup>('All');
-  const [selected, setSelected] = useState<ContainerBuild | null>(null);
 
   const visible = group === 'All' ? CONTAINER_BUILDS : CONTAINER_BUILDS.filter((b) => b.group === group);
   const count = (g: 'All' | BuildGroup) =>
@@ -75,11 +55,10 @@ export const BuildsSection: React.FC = () => {
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {visible.map((build) => (
-            <BuildCard key={build.id} build={build} onViewDetails={setSelected} />
+            <BuildCard key={build.id} build={build} />
           ))}
         </div>
       </div>
-      <ItemDetailModal item={selected ? toDetail(selected) : null} onClose={() => setSelected(null)} />
     </section>
   );
 };

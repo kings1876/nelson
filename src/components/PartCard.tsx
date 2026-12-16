@@ -1,17 +1,18 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Check } from 'lucide-react';
 import { ReeferPart } from '../types/container';
+import { productPath } from '../data/catalog';
 import { useQuote } from '../context/QuoteContext';
 import { ResilientImage } from './ResilientImage';
 
 interface PartCardProps {
   part: ReeferPart;
-  onViewDetails: (part: ReeferPart) => void;
 }
 
-export const PartCard: React.FC<PartCardProps> = ({ part, onViewDetails }) => {
+export const PartCard: React.FC<PartCardProps> = ({ part }) => {
   const { addToQuote } = useQuote();
   const [justAdded, setJustAdded] = useState(false);
 
@@ -23,11 +24,10 @@ export const PartCard: React.FC<PartCardProps> = ({ part, onViewDetails }) => {
 
   return (
     <article className="bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <button
-        type="button"
-        onClick={() => onViewDetails(part)}
+      <Link
+        href={productPath(part.id)}
         aria-label={`View details for ${part.title}`}
-        className="block aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-200 cursor-pointer"
+        className="block aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-200"
       >
         <ResilientImage
           src={part.image}
@@ -35,19 +35,15 @@ export const PartCard: React.FC<PartCardProps> = ({ part, onViewDetails }) => {
           fallbackLabel={part.title}
           className="w-full h-full object-cover"
         />
-      </button>
+      </Link>
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
           <p className="text-xs text-[#4A5568] font-medium mb-1">{part.category}</p>
           <h3 className="font-display font-bold text-lg text-[#0A2342] leading-snug">
-            <button
-              type="button"
-              onClick={() => onViewDetails(part)}
-              className="text-left hover:text-[#ED8936] transition-colors cursor-pointer"
-            >
+            <Link href={productPath(part.id)} className="hover:text-[#ED8936] transition-colors">
               {part.title}
-            </button>
+            </Link>
           </h3>
           <p className="mt-2 text-sm text-[#4A5568] leading-relaxed">{part.description}</p>
         </div>
@@ -58,13 +54,12 @@ export const PartCard: React.FC<PartCardProps> = ({ part, onViewDetails }) => {
             <span className="text-sm font-display font-bold text-[#0A2342]">Quote on request</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => onViewDetails(part)}
-              className="px-3 py-2 text-xs font-semibold rounded-md border border-[#0A2342] text-[#0A2342] hover:bg-[#0A2342] hover:text-white transition-colors cursor-pointer"
+            <Link
+              href={productPath(part.id)}
+              className="px-3 py-2 text-xs font-semibold text-center rounded-md border border-[#0A2342] text-[#0A2342] hover:bg-[#0A2342] hover:text-white transition-colors"
             >
               View Details
-            </button>
+            </Link>
             <button
               type="button"
               onClick={handleAdd}
