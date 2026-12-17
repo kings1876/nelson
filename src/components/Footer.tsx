@@ -121,8 +121,8 @@ export const Footer: React.FC = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
-                <a href="mailto:quotes@uscontainersolutions.com" className="hover:text-white transition-colors">
-                  quotes@uscontainersolutions.com
+                <a href="mailto:contact@uscontainersolutions.com" className="hover:text-white transition-colors">
+                  contact@uscontainersolutions.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

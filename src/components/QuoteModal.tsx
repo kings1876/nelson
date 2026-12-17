@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { CheckCircle2, Minus, Plus, Trash2, X } from 'lucide-react';
 import { CONTAINERS } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
+import { PHONE_DISPLAY } from '../data/contact';
+import { makeOrderNumber } from '../lib/ids';
+import { submitForm } from '../lib/submitForm';
 
 export const QuoteModal: React.FC = () => {
   const {
@@ -24,6 +27,7 @@ export const QuoteModal: React.FC = () => {
   const [selectedType, setSelectedType] = useState(CONTAINERS[0].title);
   const [error, setError] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (preselectedContainer) {
@@ -33,7 +37,7 @@ export const QuoteModal: React.FC = () => {
 
   if (!isQuoteModalOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
@@ -54,7 +58,26 @@ export const QuoteModal: React.FC = () => {
       return;
     }
 
-    const refId = `QT-${Math.floor(100000 + Math.random() * 900000)}`;
+    if (submitting) return;
+    const refId = makeOrderNumber();
+    setSubmitting(true);
+    const result = await submitForm({
+      formName: 'quote',
+      orderNumber: refId,
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      zipCode: zipCode.trim(),
+      items:
+        quoteItems.length > 0
+          ? quoteItems.map((i) => ({ name: i.title, quantity: i.quantity, priceRange: i.priceRange }))
+          : [{ name: selectedType, quantity: 1 }],
+    });
+    setSubmitting(false);
+    if (!result.ok) {
+      setError(`We couldn't send your request just now. Please call ${PHONE_DISPLAY} or message us on WhatsApp.`);
+      return;
+    }
     setSubmittedRef(refId);
     clearQuote();
   };

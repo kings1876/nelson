@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { Check, CheckCircle2, CreditCard, PackageCheck, Truck, Warehouse, X } from 'lucide-react';
 import { MODIFICATION_SERVICES } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
+import { PHONE_DISPLAY } from '../data/contact';
+import { submitForm } from '../lib/submitForm';
 import { ResilientImage } from '../components/ResilientImage';
 import { UsHubMap } from '../components/UsHubMap';
 
@@ -40,8 +42,9 @@ export const ServicesPage: React.FC = () => {
   const [finTerm, setFinTerm] = useState('36 Months');
   const [finError, setFinError] = useState('');
   const [finSubmitted, setFinSubmitted] = useState(false);
+  const [finSending, setFinSending] = useState(false);
 
-  const handleFinanceSubmit = (e: React.FormEvent) => {
+  const handleFinanceSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFinError('');
     if (!finCompany.trim()) {
@@ -50,6 +53,20 @@ export const ServicesPage: React.FC = () => {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(finEmail.trim())) {
       setFinError('Please enter a valid email address.');
+      return;
+    }
+    if (finSending) return;
+    setFinSending(true);
+    const result = await submitForm({
+      formName: 'finance',
+      name: finCompany.trim(),
+      email: finEmail.trim(),
+      message: `Finance pre-qualification request for ${finAmount} over ${finTerm}.`,
+      meta: { Company: finCompany.trim(), 'Amount to finance': finAmount, Term: finTerm },
+    });
+    setFinSending(false);
+    if (!result.ok) {
+      setFinError(`We couldn't send your request just now. Please call ${PHONE_DISPLAY}.`);
       return;
     }
     setFinSubmitted(true);

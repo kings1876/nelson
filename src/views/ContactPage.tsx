@@ -5,6 +5,8 @@ import { CheckCircle2, ChevronDown, Clock, Facebook, Mail, MapPin, MessageCircle
 import { FACEBOOK_URL, X_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
 import { CONTAINERS, FAQS } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
+import { makeOrderNumber } from '../lib/ids';
+import { submitForm } from '../lib/submitForm';
 
 function estimateNearestHub(zip: string): string {
   if (!/^\d{5}$/.test(zip)) return '';
@@ -35,12 +37,13 @@ export const ContactPage: React.FC = () => {
   const [notes, setNotes] = useState('');
   const [formError, setFormError] = useState('');
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
 
   const nearestHub = useMemo(() => estimateNearestHub(zipCode.trim()), [zipCode]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError('');
 
@@ -67,7 +70,29 @@ export const ContactPage: React.FC = () => {
       return;
     }
 
-    const refId = `USCS-${Math.floor(100000 + Math.random() * 900000)}`;
+    if (submitting) return;
+    const refId = makeOrderNumber();
+    setSubmitting(true);
+    const result = await submitForm({
+      formName: 'quote',
+      orderNumber: refId,
+      name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      company: company.trim(),
+      zipCode: zipCode.trim(),
+      deliveryDate,
+      notes: notes.trim(),
+      items:
+        quoteItems.length > 0
+          ? quoteItems.map((i) => ({ name: i.title, quantity: i.quantity, priceRange: i.priceRange }))
+          : [{ name: containerType, quantity: qtyNum }],
+    });
+    setSubmitting(false);
+    if (!result.ok) {
+      setFormError(`We couldn't send your request just now. Please call ${PHONE_DISPLAY} or message us on WhatsApp.`);
+      return;
+    }
     setSubmittedRef(refId);
     if (quoteItems.length > 0) {
       clearQuote();
@@ -402,10 +427,10 @@ export const ContactPage: React.FC = () => {
                       <dt className="text-xs font-semibold text-[#4A5568]">Quotes &amp; Purchase Orders</dt>
                       <dd className="font-medium text-[#0A2342] mt-0.5">
                         <a
-                          href="mailto:quotes@uscontainersolutions.com"
+                          href="mailto:contact@uscontainersolutions.com"
                           className="hover:text-[#ED8936] transition-colors"
                         >
-                          quotes@uscontainersolutions.com
+                          contact@uscontainersolutions.com
                         </a>
                       </dd>
                     </div>
