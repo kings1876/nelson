@@ -22,7 +22,7 @@ export const Footer: React.FC = () => {
                 alt="US Container Solutions"
                 width={900}
                 height={307}
-                className="h-11 w-auto"
+                className="h-14 w-auto"
               />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-5 max-w-xs">
