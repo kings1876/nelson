@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { FACEBOOK_URL, X_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
 import { useQuote } from '../context/QuoteContext';
@@ -15,11 +16,14 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
           {/* Brand Column */}
           <div>
-            <Link
-              href="/"
-              className="inline-block font-display font-bold text-xl tracking-tight text-white mb-4"
-            >
-              US Container Solutions
+            <Link href="/" className="inline-block bg-white rounded-md px-3 py-2 mb-4">
+              <Image
+                src="/logo.webp"
+                alt="US Container Solutions"
+                width={900}
+                height={307}
+                className="h-11 w-auto"
+              />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-5 max-w-xs">
               Direct national supplier of new, used, and custom-modified ISO shipping containers from five major US port depots.

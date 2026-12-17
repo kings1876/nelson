@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { useQuote } from '../context/QuoteContext';
@@ -27,21 +28,16 @@ export const Navbar: React.FC = () => {
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="flex items-center gap-2.5 text-[#0A2342] font-display font-bold text-lg tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ED8936]"
+          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ED8936]"
         >
-          <svg
-            className="w-6 h-5 text-[#ED8936] shrink-0"
-            viewBox="0 0 28 22"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <rect x="1.5" y="1.5" width="25" height="19" rx="1.5" stroke="#0A2342" strokeWidth="2.2" />
-            <line x1="7.5" y1="5" x2="7.5" y2="17" stroke="#ED8936" strokeWidth="2.2" />
-            <line x1="14" y1="5" x2="14" y2="17" stroke="#ED8936" strokeWidth="2.2" />
-            <line x1="20.5" y1="5" x2="20.5" y2="17" stroke="#ED8936" strokeWidth="2.2" />
-          </svg>
-          <span>US Container Solutions</span>
+          <Image
+            src="/logo.webp"
+            alt="US Container Solutions - Shipping Containers, Nationwide Delivery"
+            width={900}
+            height={307}
+            priority
+            className="h-10 w-auto"
+          />
         </Link>
 
         {/* Zone 2: 5 concise single-line text navigation links */}
