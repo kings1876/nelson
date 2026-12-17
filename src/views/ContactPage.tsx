@@ -197,7 +197,7 @@ export const ContactPage: React.FC = () => {
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="(800) 555-0194"
+                        placeholder="(555) 123-4567"
                         className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-md focus:outline-none focus:border-[#0A2342]"
                         required
                       />
