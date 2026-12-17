@@ -48,7 +48,7 @@ export const HomePage: React.FC = () => {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0A2342]/95 via-[#0A2342]/82 to-[#0A2342]/45"
+            className="absolute inset-0 bg-gradient-to-r from-[#0A2342]/80 via-[#0A2342]/55 to-[#0A2342]/15"
           />
         </div>
 
