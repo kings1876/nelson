@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Archivo, IBM_Plex_Mono, Public_Sans } from 'next/font/google';
 import './globals.css';
 import { QuoteProvider } from '../context/QuoteContext';
+import { TopBar } from '../components/TopBar';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { QuoteModal } from '../components/QuoteModal';
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <QuoteProvider>
           <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0A2342]">
+            <TopBar />
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
