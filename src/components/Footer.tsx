@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { FACEBOOK_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
+import { FACEBOOK_URL, X_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
 import { useQuote } from '../context/QuoteContext';
 
 export const Footer: React.FC = () => {
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
                 </svg>
               </a>
               <a
-                href="https://x.com"
+                href={X_URL}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X (Twitter)"
