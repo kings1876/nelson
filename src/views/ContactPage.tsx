@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, ChevronDown, Clock, Mail, MapPin, Phone, Truck } from 'lucide-react';
+import { CheckCircle2, ChevronDown, Clock, Facebook, Mail, MapPin, MessageCircle, Phone, Truck } from 'lucide-react';
+import { FACEBOOK_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
 import { CONTAINERS, FAQS } from '../data/containers';
 import { useQuote } from '../context/QuoteContext';
 
@@ -333,10 +334,44 @@ export const ContactPage: React.FC = () => {
                   <div className="flex items-start gap-3.5">
                     <Phone className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
                     <div>
-                      <dt className="text-xs font-semibold text-[#4A5568]">Toll-Free Sales &amp; Dispatch</dt>
+                      <dt className="text-xs font-semibold text-[#4A5568]">Phone Sales &amp; Dispatch</dt>
                       <dd className="font-mono-tabular font-bold text-base text-[#0A2342] mt-0.5">
-                        <a href="tel:+18005550194" className="hover:text-[#ED8936] transition-colors">
-                          (800) 555-0194
+                        <a href={PHONE_TEL} className="hover:text-[#ED8936] transition-colors">
+                          {PHONE_DISPLAY}
+                        </a>
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <MessageCircle className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
+                    <div>
+                      <dt className="text-xs font-semibold text-[#4A5568]">WhatsApp</dt>
+                      <dd className="font-medium text-[#0A2342] mt-0.5">
+                        <a
+                          href={WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#ED8936] transition-colors"
+                        >
+                          Message us on WhatsApp
+                        </a>
+                      </dd>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <Facebook className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
+                    <div>
+                      <dt className="text-xs font-semibold text-[#4A5568]">Facebook</dt>
+                      <dd className="font-medium text-[#0A2342] mt-0.5">
+                        <a
+                          href={FACEBOOK_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#ED8936] transition-colors"
+                        >
+                          Follow us on Facebook
                         </a>
                       </dd>
                     </div>

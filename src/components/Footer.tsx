@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { FACEBOOK_URL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
 import { useQuote } from '../context/QuoteContext';
 
 export const Footer: React.FC = () => {
@@ -47,7 +48,7 @@ export const Footer: React.FC = () => {
                 </svg>
               </a>
               <a
-                href="https://www.facebook.com"
+                href={FACEBOOK_URL}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
@@ -121,8 +122,19 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
-                <a href="tel:+18005550194" className="hover:text-white transition-colors font-mono-tabular">
-                  (800) 555-0194
+                <a href={PHONE_TEL} className="hover:text-white transition-colors font-mono-tabular">
+                  {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MessageCircle className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Chat on WhatsApp
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

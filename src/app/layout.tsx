@@ -5,6 +5,7 @@ import { QuoteProvider } from '../context/QuoteContext';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { QuoteModal } from '../components/QuoteModal';
+import { FACEBOOK_URL, PHONE_E164 } from '../data/contact';
 
 const archivo = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-archivo', display: 'swap' });
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-mono', display: 'swap' });
@@ -38,7 +39,8 @@ const orgJsonLd = {
   url: SITE_URL,
   description: 'Premier supplier of new, used, and custom-modified ISO shipping containers across the United States.',
   foundingDate: '2010',
-  contactPoint: { '@type': 'ContactPoint', telephone: '+1-800-555-0194', contactType: 'sales', areaServed: 'US' },
+  sameAs: [FACEBOOK_URL],
+  contactPoint: { '@type': 'ContactPoint', telephone: PHONE_E164, contactType: 'sales', areaServed: 'US' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
