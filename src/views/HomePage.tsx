@@ -91,7 +91,8 @@ export const HomePage: React.FC = () => {
             alt="Rows of deep navy and steel gray intermodal shipping containers at a US port terminal"
             className="w-full h-full object-cover"
             priority
-            sizes="100vw"
+            sizes="(max-width: 768px) 360px, 100vw"
+            quality={50}
           />
           <div
             aria-hidden="true"
@@ -157,7 +158,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Featured Products */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC]">
+      <section className="cv-auto py-16 sm:py-20 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
@@ -189,7 +190,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Buy by size and type */}
-      <section className="py-12 bg-white border-t border-slate-200">
+      <section className="cv-auto py-12 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-display font-bold text-2xl text-[#0A2342] text-balance">Buy a Shipping Container by Size or Type</h2>
           <p className="mt-2 max-w-3xl text-sm sm:text-base text-[#4A5568] leading-relaxed">
@@ -217,7 +218,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Shop by Category */}
-      <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
+      <section className="cv-auto py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Everything We Supply</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">Shop by Category</h2>
@@ -246,7 +247,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Featured Builds */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
+      <section className="cv-auto py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
@@ -272,7 +273,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* How It Works */}
-      <section className="py-16 sm:py-20 bg-[#0A2342] text-white">
+      <section className="cv-auto py-16 sm:py-20 bg-[#0A2342] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Simple Process</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-balance">How Ordering Works</h2>
@@ -297,7 +298,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Modifications */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="cv-auto py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
@@ -339,7 +340,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Delivery Hubs */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
+      <section className="cv-auto py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Coast-to-Coast Coverage</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">Five Port &amp; Rail Hubs</h2>
@@ -379,7 +380,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Trust Badges & Certifications */}
-      <section className="py-14 bg-white border-t border-slate-200">
+      <section className="cv-auto py-14 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
@@ -463,7 +464,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
+      <section className="cv-auto py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1 text-center">Common Questions</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance text-center">
@@ -489,7 +490,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-16 bg-[#0A2342] text-white">
+      <section className="cv-auto py-16 bg-[#0A2342] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-balance">
             Ready for a Delivered Price?

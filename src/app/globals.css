@@ -11,7 +11,7 @@
   }
 
   .font-mono-tabular {
-    font-family: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     font-variant-numeric: tabular-nums;
   }
 }
@@ -30,4 +30,10 @@
 .bg-\[\#17355A\].text-\[\#B45309\],
 .text-\[\#B45309\].on-dark {
   color: #ed8936;
+}
+
+/* Defer rendering (and lazy image fetches) of sections far below the fold. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }

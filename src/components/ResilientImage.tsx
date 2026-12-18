@@ -12,9 +12,10 @@ interface ResilientImageProps {
   priority?: boolean;
   /** Responsive sizes hint so the browser downloads the smallest adequate file. */
   sizes?: string;
+  quality?: number;
 }
 
-const DEFAULT_SIZES = '(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw';
+const DEFAULT_SIZES = '(min-width: 1280px) 400px, (min-width: 768px) 33vw, 360px';
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
@@ -23,6 +24,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   fallbackLabel = 'ISO Shipping Container',
   priority = false,
   sizes = DEFAULT_SIZES,
+  quality = 72,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -61,7 +63,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       width={1200}
       height={900}
       sizes={sizes}
-      quality={72}
+      quality={quality}
       priority={priority}
       fetchPriority={priority ? 'high' : undefined}
       onError={() => setHasError(true)}

@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
-import { Archivo, IBM_Plex_Mono, Public_Sans } from 'next/font/google';
+import { Archivo, Public_Sans } from 'next/font/google';
 import './globals.css';
 import { QuoteProvider } from '../context/QuoteContext';
 import { TopBar } from '../components/TopBar';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
-import { QuoteModal } from '../components/QuoteModal';
+import { LazyQuoteModal } from '../components/LazyQuoteModal';
 import { EMAIL_ADDRESS, FACEBOOK_URL, X_URL, PHONE_E164 } from '../data/contact';
 
-const archivo = Archivo({ subsets: ['latin'], weight: ['500', '600', '700'], variable: '--font-archivo', display: 'swap' });
-const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-mono', display: 'swap' });
-const publicSans = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-public-sans', display: 'swap' });
+const archivo = Archivo({ subsets: ['latin'], weight: ['700'], variable: '--font-archivo', display: 'swap' });
+const publicSans = Public_Sans({ subsets: ['latin'], variable: '--font-public-sans', display: 'swap' });
 
 const SITE_URL = 'https://uscontainersolutions.com';
 const TITLE = 'Shipping Container for Sale | New & Used Units Nationwide';
@@ -74,7 +73,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${plexMono.variable} ${publicSans.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${publicSans.variable}`}>
       <body className="bg-[#F8FAFC] text-[#0A2342] antialiased selection:bg-[#ED8936]/25 selection:text-[#0A2342]">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <QuoteProvider>
@@ -83,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
-            <QuoteModal />
+            <LazyQuoteModal />
           </div>
         </QuoteProvider>
       </body>

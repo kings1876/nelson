@@ -15,6 +15,7 @@ const longCache = 'public, max-age=2592000, stale-while-revalidate=86400';
 const nextConfig = {
   trailingSlash: false,
   poweredByHeader: false,
+  experimental: { inlineCss: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,

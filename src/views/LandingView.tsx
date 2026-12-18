@@ -77,8 +77,8 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
               <div>
                 <h2 className="font-display font-bold text-2xl text-[#0A2342]">{page.itemsHeading ?? 'Available now'}</h2>
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {containers.map((x) => (
-                    <ContainerCard key={x.id} container={x} />
+                  {containers.map((x, i) => (
+                    <ContainerCard key={x.id} container={x} priority={i === 0} />
                   ))}
                 </div>
               </div>
@@ -89,8 +89,8 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
                   {page.kind === 'homes' ? page.itemsHeading : 'Container offices available'}
                 </h2>
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {mainBuilds.map((b) => (
-                    <BuildCard key={b.id} build={b} />
+                  {mainBuilds.map((b, i) => (
+                    <BuildCard key={b.id} build={b} priority={i === 0 && containers.length === 0} />
                   ))}
                 </div>
               </div>

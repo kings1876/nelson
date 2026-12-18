@@ -10,11 +10,12 @@ import { ResilientImage } from './ResilientImage';
 
 interface BuildCardProps {
   build: ContainerBuild;
+  priority?: boolean;
 }
 
 const formatPrice = (n: number) => `$${n.toLocaleString('en-US')}`;
 
-export const BuildCard: React.FC<BuildCardProps> = ({ build }) => {
+export const BuildCard: React.FC<BuildCardProps> = ({ build, priority = false }) => {
   const { addToQuote } = useQuote();
   const [justAdded, setJustAdded] = useState(false);
 
@@ -42,6 +43,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build }) => {
           alt={`${build.title}, ${build.kind} for sale`}
           fallbackLabel={build.title}
           className="w-full h-full object-cover"
+          priority={priority}
         />
       </Link>
 
