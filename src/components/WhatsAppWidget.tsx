@@ -45,7 +45,9 @@ export const WhatsAppWidget: React.FC = () => {
       ? `Hi ${SITE_NAME}, I have a question about: ${topic}`
       : `Hi ${SITE_NAME}, `;
     e.currentTarget.href = `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
-    setOpen(false);
+    // Close after the browser has followed the link. Unmounting the anchor inside the click handler
+    // removes it from the page before the navigation runs, so the click would do nothing.
+    window.setTimeout(() => setOpen(false), 300);
   };
 
   return (
