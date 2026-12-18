@@ -31,7 +31,7 @@ export const ContainerCard: React.FC<ContainerCardProps> = ({ container }) => {
       >
         <ResilientImage
           src={container.image}
-          alt={container.title}
+          alt={`${container.size} ${container.condition.toLowerCase()} ${container.type.toLowerCase()} shipping container for sale: ${container.title}`}
           fallbackLabel={container.title}
           className="w-full h-full object-cover"
         />

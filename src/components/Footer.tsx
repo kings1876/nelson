@@ -90,11 +90,41 @@ export const Footer: React.FC = () => {
           <div>
             <h3 className="text-sm font-semibold text-white mb-4">US Port Depots</h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li>Los Angeles / Long Beach, CA</li>
-              <li>Houston Bayport Terminal, TX</li>
-              <li>Port Newark / New York, NJ</li>
-              <li>Chicago Intermodal Rail Yard, IL</li>
+              <li>
+                <Link href="/shipping-containers-for-sale-los-angeles" className="hover:text-white transition-colors">
+                  Containers for sale in Los Angeles, CA
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-containers-for-sale-houston" className="hover:text-white transition-colors">
+                  Containers for sale in Houston, TX
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-containers-for-sale-newark-new-york" className="hover:text-white transition-colors">
+                  Containers for sale in Newark, NJ
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-containers-for-sale-chicago" className="hover:text-white transition-colors">
+                  Containers for sale in Chicago, IL
+                </Link>
+              </li>
               <li>Seattle / Tacoma Port, WA</li>
+              <li>
+                <Link href="/shipping-containers-for-sale-near-me" className="hover:text-white transition-colors font-semibold">
+                  Shipping containers near me
+                </Link>
+              </li>
+            </ul>
+            <h3 className="text-sm font-semibold text-white mt-6 mb-3">Shop Containers</h3>
+            <ul className="space-y-2.5 text-sm text-slate-300">
+              <li><Link href="/20ft-shipping-containers-for-sale" className="hover:text-white transition-colors">20ft containers for sale</Link></li>
+              <li><Link href="/40ft-shipping-containers-for-sale" className="hover:text-white transition-colors">40ft containers for sale</Link></li>
+              <li><Link href="/refrigerated-shipping-containers-for-sale" className="hover:text-white transition-colors">Refrigerated containers</Link></li>
+              <li><Link href="/shipping-container-offices-for-sale" className="hover:text-white transition-colors">Container offices</Link></li>
+              <li><Link href="/shipping-container-homes-for-sale" className="hover:text-white transition-colors">Container homes</Link></li>
+              <li><Link href="/shipping-container-prices" className="hover:text-white transition-colors">Sizes and prices</Link></li>
             </ul>
           </div>
 

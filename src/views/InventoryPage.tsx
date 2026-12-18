@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { Filter, RotateCcw, Search } from 'lucide-react';
 import { CONTAINERS, REEFER_PARTS } from '../data/containers';
 import {
@@ -63,10 +64,10 @@ export const InventoryPage: React.FC = () => {
             National Yard Catalog
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
-            Shipping Container Inventory
+            Used &amp; New Shipping Containers for Sale
           </h1>
           <p className="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
-            Filter available ISO containers by footprint, condition grade, and structural type. Request a landed delivery quote directly from your nearest regional port depot.
+            Browse used shipping containers for sale and new one-trip units. Filter by size, condition grade and type, then request a landed delivery quote from your nearest depot. You can also shop <Link href="/20ft-shipping-containers-for-sale" className="underline text-white">20ft</Link>, <Link href="/40ft-shipping-containers-for-sale" className="underline text-white">40ft</Link> and <Link href="/refrigerated-shipping-containers-for-sale" className="underline text-white">refrigerated</Link> containers, or see <Link href="/shipping-container-prices" className="underline text-white">sizes and prices</Link>.
           </p>
         </div>
       </section>

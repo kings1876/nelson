@@ -16,7 +16,45 @@ export interface CatalogItem {
   notes: string[];
   notesHeading: string;
   group: string;
+  seoTitle: string;
+  seoDescription: string;
+  h1: string;
+  imageAlt: string;
 }
+
+const BRAND = 'US Container Solutions';
+
+// First variant that fits the title budget; the last variant is always short enough to use as-is.
+const fit = (variants: string[], max = 62) => variants.find((v) => v.length <= max) ?? variants[variants.length - 1];
+
+// Keep whole sentences that fit; otherwise cut at a word boundary. Never ends in doubled punctuation.
+const clip = (text: string, max = 158) => {
+  const clean = text.replace(/\s+/g, ' ').replace(/\.{2,}/g, '.').trim();
+  if (clean.length <= max) return clean;
+  const sentences = clean.match(/[^.!?]+[.!?]+/g) ?? [clean];
+  let out = '';
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  if (out.trim().length >= 90) return out.trim();
+  const cut = clean.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–-]\s*$/, '') + '.';
+};
+
+const plain = (t: string) => t.replace(/\s*\([^)]*\)/g, '');
+const buildSuffix = (title: string, noun: string) =>
+  /container (office|home)/i.test(title) ? '' : ` – ${titleCase(noun)}`;
+
+const titleCase = (t: string) => t.replace(/\b([a-z])/g, (m) => m.toUpperCase());
+
+const BUILD_NOUN: Record<string, string> = {
+  '20 ft Homes': '20ft container home',
+  '40 ft Homes': '40ft container home',
+  'Multi-Unit Homes': 'multi-unit container home',
+  Offices: 'container office',
+  Commercial: 'commercial container',
+};
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
@@ -41,6 +79,16 @@ const containerItems: CatalogItem[] = CONTAINERS.map((c) => ({
   notes: c.highlights,
   notesHeading: 'Key Structural Features',
   group: c.type,
+  seoTitle: fit([
+    `${plain(c.title)}${/container/i.test(c.title) ? '' : ' Shipping Container'} for Sale | ${BRAND}`,
+    `${plain(c.title)}${/container/i.test(c.title) ? '' : ' Shipping Container'} for Sale`,
+    `${plain(c.title)} for Sale`,
+  ]),
+  seoDescription: clip(
+    `Buy a ${c.size} ${c.condition.toLowerCase()} ${c.type.toLowerCase()} shipping container for sale. Est. yard price ${c.priceRange}. Delivered nationwide from 5 US depots, get a quote.`
+  ),
+  h1: `${c.title}${/container/i.test(c.title) ? '' : ' Shipping Container'} for Sale`,
+  imageAlt: `${c.size} ${c.condition.toLowerCase()} ${c.type.toLowerCase()} shipping container for sale: ${c.title}`,
 }));
 
 const buildItems: CatalogItem[] = CONTAINER_BUILDS.map((b) => ({
@@ -65,6 +113,16 @@ const buildItems: CatalogItem[] = CONTAINER_BUILDS.map((b) => ({
   ],
   notesHeading: 'Good to Know',
   group: b.group,
+  seoTitle: fit([
+    `${b.title}${buildSuffix(b.title, BUILD_NOUN[b.group] ?? 'container build')} for Sale | ${BRAND}`,
+    `${b.title}${buildSuffix(b.title, BUILD_NOUN[b.group] ?? 'container build')} for Sale`,
+    `${b.title} for Sale`,
+  ]),
+  seoDescription: clip(
+    `${b.title}: ${BUILD_NOUN[b.group] ?? 'container build'} for sale ${b.fromPrice === null ? '(quote on request)' : `from ${money(b.fromPrice)}`}. ${b.description.split(/(?<=[.!?])\s/)[0]} Delivered nationwide from 5 US depots.`
+  ),
+  h1: `${b.title}${buildSuffix(b.title, BUILD_NOUN[b.group] ?? 'container build')} for Sale`,
+  imageAlt: `${b.title}, ${BUILD_NOUN[b.group] ?? 'container build'} for sale`,
 }));
 
 const partItems: CatalogItem[] = REEFER_PARTS.map((p) => ({
@@ -84,6 +142,13 @@ const partItems: CatalogItem[] = REEFER_PARTS.map((p) => ({
   ],
   notesHeading: 'Good to Know',
   group: p.category,
+  seoTitle: fit([
+    `${p.title} for Sale | Reefer Container Parts`,
+    `${p.title} for Sale`,
+  ]),
+  seoDescription: clip(`${p.title} for refrigerated shipping containers (${p.category.toLowerCase()}). Quote on request, fitment confirmed by unit model. Delivered nationwide.`),
+  h1: `${p.title} for Sale`,
+  imageAlt: `${p.title}, ${p.category.toLowerCase()} part for refrigerated containers`,
 }));
 
 export const CATALOG: CatalogItem[] = [...containerItems, ...buildItems, ...partItems];

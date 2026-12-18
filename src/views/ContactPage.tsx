@@ -109,7 +109,7 @@ export const ContactPage: React.FC = () => {
             Direct Sales &amp; Freight Dispatch
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
-            Contact &amp; Request a Quote
+            Request a Shipping Container Quote
           </h1>
           <p className="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
             Provide your delivery zip code and container requirements below. Our dispatch desk will return a firm, all-in quote including freight from the closest US depot within 2 business hours.

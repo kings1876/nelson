@@ -34,7 +34,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
             <span className="text-white">{item.title}</span>
           </nav>
           <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">{item.eyebrow}</p>
-          <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">{item.title}</h1>
+          <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">{item.h1}</h1>
         </div>
       </section>
 
@@ -44,7 +44,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
             <div className="aspect-[4/3] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
               <ResilientImage
                 src={item.image}
-                alt={item.title}
+                alt={item.imageAlt}
                 fallbackLabel={item.title}
                 className="w-full h-full object-cover"
               />
@@ -86,7 +86,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
 
             {item.specs.length > 0 && (
               <div>
-                <h2 className="font-display font-bold text-lg text-[#0A2342] mb-3">Specifications</h2>
+                <h2 className="font-display font-bold text-lg text-[#0A2342] mb-3">{item.title} specifications</h2>
                 <dl className="divide-y divide-slate-200 border border-slate-200 rounded-lg bg-white text-sm">
                   {item.specs.map(([label, value]) => (
                     <div key={label} className="flex justify-between gap-4 px-4 py-3">
@@ -129,7 +129,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
                   <div className="aspect-[4/3] bg-slate-100 overflow-hidden border-b border-slate-200">
                     <ResilientImage
                       src={r.image}
-                      alt={r.title}
+                      alt={r.imageAlt}
                       fallbackLabel={r.title}
                       className="w-full h-full object-cover"
                     />

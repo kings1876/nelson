@@ -25,6 +25,7 @@ import {
 } from '../data/containers';
 import { BuildCard } from '../components/BuildCard';
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from '../data/contact';
+import { hubLanding, landingPath } from '../data/landing';
 import { useQuote } from '../context/QuoteContext';
 import { ContainerCard } from '../components/ContainerCard';
 import { ResilientImage } from '../components/ResilientImage';
@@ -64,8 +65,8 @@ const homeCount = CONTAINER_BUILDS.filter((b) => b.group.includes('Homes')).leng
 
 const CATEGORIES = [
   { label: 'Shipping Containers', count: CONTAINERS.length, href: '/inventory', image: CONTAINERS[0].image },
-  { label: 'Container Homes', count: homeCount, href: '/inventory#container-builds', image: buildByGroup('40 ft Homes')?.image ?? '' },
-  { label: 'Container Offices', count: CONTAINER_BUILDS.filter((b) => b.group === 'Offices').length, href: '/inventory#container-builds', image: buildByGroup('Offices')?.image ?? '' },
+  { label: 'Container Homes', count: homeCount, href: '/shipping-container-homes-for-sale', image: buildByGroup('40 ft Homes')?.image ?? '' },
+  { label: 'Container Offices', count: CONTAINER_BUILDS.filter((b) => b.group === 'Offices').length, href: '/shipping-container-offices-for-sale', image: buildByGroup('Offices')?.image ?? '' },
   { label: 'Commercial Units', count: CONTAINER_BUILDS.filter((b) => b.group === 'Commercial').length, href: '/inventory#container-builds', image: buildByGroup('Commercial')?.image ?? '' },
   { label: 'Reefer Parts', count: REEFER_PARTS.length, href: '/inventory#reefer-parts', image: REEFER_PARTS[0].image },
 ];
@@ -102,10 +103,10 @@ export const HomePage: React.FC = () => {
               Direct Port-to-Site Supply · Since 2010
             </p>
             <h1 className="font-display font-bold text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.08] tracking-tight text-balance">
-              Premium Shipping Containers Delivered Nationwide.
+              Shipping Containers for Sale, Delivered Nationwide.
             </h1>
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
-              New, Used, and Custom Units. Fast Delivery Across the US.
+              New and used shipping containers for sale, plus modified offices and container homes. Fast delivery across the US from five depots.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
@@ -182,6 +183,34 @@ export const HomePage: React.FC = () => {
               />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Buy by size and type */}
+      <section className="py-12 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display font-bold text-2xl text-[#0A2342] text-balance">Buy a Shipping Container by Size or Type</h2>
+          <p className="mt-2 max-w-3xl text-sm sm:text-base text-[#4A5568] leading-relaxed">
+            Whether you want a used shipping container for storage or a new one-trip unit, start with the size and condition you need.
+          </p>
+          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            {[
+              ['/20ft-shipping-containers-for-sale', '20ft shipping containers for sale'],
+              ['/40ft-shipping-containers-for-sale', '40 foot shipping containers for sale'],
+              ['/inventory', 'Used shipping containers for sale'],
+              ['/refrigerated-shipping-containers-for-sale', 'Refrigerated shipping containers'],
+              ['/shipping-container-offices-for-sale', 'Shipping container offices'],
+              ['/shipping-container-homes-for-sale', 'Shipping container homes for sale'],
+              ['/shipping-container-prices', 'Shipping container sizes and prices'],
+              ['/services', 'Modified shipping containers'],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="block px-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-md font-semibold text-[#0A2342] hover:border-[#0A2342]">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -313,19 +342,36 @@ export const HomePage: React.FC = () => {
           <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">Coast-to-Coast Coverage</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">Five Port &amp; Rail Hubs</h2>
           <p className="text-[#4A5568] mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
-            Units ship from the hub closest to your site, which keeps freight costs and delivery times down.
+            Looking for a shipping container for sale near me? Units ship from the hub closest to your site, which keeps freight costs and delivery times down.{' '}
+            <Link href="/shipping-containers-for-sale-near-me" className="font-semibold text-[#0A2342] underline">
+              Find your nearest depot
+            </Link>
+            .
           </p>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {US_HUBS.map((hub) => (
-              <div key={hub.id} className="bg-white border border-slate-200 rounded-lg p-5">
-                <MapPin className="w-5 h-5 text-[#ED8936]" />
-                <p className="font-display font-bold text-lg text-[#0A2342] mt-3">
-                  {hub.city}, {hub.state}
-                </p>
-                <p className="text-xs text-[#4A5568] mt-1 leading-relaxed">{hub.portName}</p>
-                <p className="text-xs font-mono-tabular text-[#0A2342] mt-3">Dispatch: {hub.dispatchTime}</p>
-              </div>
-            ))}
+            {US_HUBS.map((hub) => {
+              const target = hubLanding(hub.id);
+              const card = (
+                <>
+                  <MapPin className="w-5 h-5 text-[#ED8936]" />
+                  <p className="font-display font-bold text-lg text-[#0A2342] mt-3">
+                    {hub.city}, {hub.state}
+                  </p>
+                  <p className="text-xs text-[#4A5568] mt-1 leading-relaxed">{hub.portName}</p>
+                  <p className="text-xs font-mono-tabular text-[#0A2342] mt-3">Dispatch: {hub.dispatchTime}</p>
+                  {target && <p className="text-xs font-semibold text-[#0A2342] mt-3">Containers for sale in {hub.city} &rarr;</p>}
+                </>
+              );
+              return target ? (
+                <Link key={hub.id} href={landingPath(target.slug)} className="bg-white border border-slate-200 rounded-lg p-5 hover:border-[#0A2342]">
+                  {card}
+                </Link>
+              ) : (
+                <div key={hub.id} className="bg-white border border-slate-200 rounded-lg p-5">
+                  {card}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

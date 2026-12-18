@@ -13,13 +13,13 @@ const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600
 const publicSans = Public_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-public-sans', display: 'swap' });
 
 const SITE_URL = 'https://uscontainersolutions.com';
-const TITLE = 'US Container Solutions | New & Used Shipping Containers Nationwide';
+const TITLE = 'Shipping Container for Sale | New & Used Units Nationwide';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description:
-    'Buy new, used, and custom-modified shipping containers with fast nationwide US delivery. Certified 20ft, 40ft High Cube, and refrigerated units in stock.',
+    'Buy a new or used shipping container for sale: 20ft and 40ft units, offices and container homes, delivered from 5 US depots. Find one near you and get a quote.',
   openGraph: {
     type: 'website',
     siteName: 'US Container Solutions',

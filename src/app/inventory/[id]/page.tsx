@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const item = getCatalogItem(id);
   if (!item) return {};
-  const title = `${item.title} | US Container Solutions`;
-  const description = `${item.description} ${item.priceLabel}.`.slice(0, 300);
+  const title = item.seoTitle;
+  const description = item.seoDescription;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: productPath(item.id) },
     openGraph: { title, description, images: [item.image], url: productPath(item.id) },

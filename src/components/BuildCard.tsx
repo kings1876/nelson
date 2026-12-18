@@ -39,7 +39,7 @@ export const BuildCard: React.FC<BuildCardProps> = ({ build }) => {
       >
         <ResilientImage
           src={build.image}
-          alt={`${build.title} - ${build.kind}`}
+          alt={`${build.title}, ${build.kind} for sale`}
           fallbackLabel={build.title}
           className="w-full h-full object-cover"
         />

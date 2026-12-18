@@ -29,7 +29,7 @@ export const BuildsSection: React.FC = () => {
           Ready-to-Use Builds
         </p>
         <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
-          Container Homes, Offices &amp; Commercial Units
+          Shipping Container Homes &amp; Offices for Sale
         </h2>
         <p className="text-[#4A5568] mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
           Finished container builds for living, working and doing business. Prices are starting prices and vary with options and delivery. Add any build to your quote request.

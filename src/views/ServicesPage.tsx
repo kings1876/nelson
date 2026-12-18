@@ -82,7 +82,7 @@ export const ServicesPage: React.FC = () => {
             Fabrication · Fleet Logistics · Financing
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
-            Modifications &amp; Nationwide Logistics
+            Modified Shipping Containers &amp; Nationwide Delivery
           </h1>
           <p className="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
             From AWS-certified steel fabrication in our modification bays to hydraulic tilt-bed placement across all 50 states, we engineer turnkey container solutions end to end.

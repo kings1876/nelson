@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { ServicesPage } from '../../views/ServicesPage';
 
 export const metadata: Metadata = {
-  title: "Container Delivery Services & Modifications | US Container Solutions",
-  description: "Custom shipping container modifications (mobile offices, storage sheds, pop-up retail, climate control), nationwide US hub logistics, and flexible financing.",
-  keywords: "container delivery services, shipping container modifications, container office conversion, refrigerated container modification",
+  title: { absolute: 'Modified Shipping Containers for Sale & Delivery Services' },
+  description:
+    'Modified shipping containers for sale: office, storage shed, pop-up retail and climate-controlled conversions, plus nationwide delivery and flexible financing.',
+  keywords: ['modified shipping containers for sale', 'custom shipping container office', 'shipping container modifications', 'container delivery services'],
   alternates: { canonical: '/services' },
 };
 
