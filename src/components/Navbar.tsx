@@ -36,7 +36,8 @@ export const Navbar: React.FC = () => {
             width={900}
             height={307}
             priority
-            className="h-14 w-auto"
+            sizes="164px"
+                className="h-14 w-auto"
           />
         </Link>
 
