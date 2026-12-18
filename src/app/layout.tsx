@@ -6,6 +6,7 @@ import { TopBar } from '../components/TopBar';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { LazyQuoteModal } from '../components/LazyQuoteModal';
+import { WhatsAppWidget } from '../components/WhatsAppWidget';
 import { EMAIL_ADDRESS, FACEBOOK_URL, X_URL, PHONE_E164 } from '../data/contact';
 
 const archivo = Archivo({ subsets: ['latin'], weight: ['700'], variable: '--font-archivo', display: 'swap' });
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main className="flex-1">{children}</main>
             <Footer />
             <LazyQuoteModal />
+            <WhatsAppWidget />
           </div>
         </QuoteProvider>
       </body>
