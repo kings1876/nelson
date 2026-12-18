@@ -55,33 +55,53 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Navigation Links */}
+          {/* Shop Containers */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">Navigation</h3>
+            <h3 className="text-sm font-semibold text-white mb-4">Shop Containers</h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
                 <Link href="/inventory" className="hover:text-white transition-colors">
-                  Container Inventory
+                  Used shipping containers
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-white transition-colors">
-                  Modifications &amp; Logistics
+                <Link href="/20ft-shipping-containers-for-sale" className="hover:text-white transition-colors">
+                  20ft shipping containers
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Us &amp; Reviews
+                <Link href="/40ft-shipping-containers-for-sale" className="hover:text-white transition-colors">
+                  40ft shipping containers
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white transition-colors">
-                  Contact &amp; Quote Form
+                <Link href="/refrigerated-shipping-containers-for-sale" className="hover:text-white transition-colors">
+                  Refrigerated containers
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-container-offices-for-sale" className="hover:text-white transition-colors">
+                  Container offices
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-container-homes-for-sale" className="hover:text-white transition-colors">
+                  Container homes
+                </Link>
+              </li>
+              <li>
+                <Link href="/inventory#container-builds" className="hover:text-white transition-colors">
+                  Commercial units
+                </Link>
+              </li>
+              <li>
+                <Link href="/inventory#reefer-parts" className="hover:text-white transition-colors">
+                  Reefer parts
+                </Link>
+              </li>
+              <li>
+                <Link href="/shipping-container-prices" className="hover:text-white transition-colors">
+                  Sizes and prices
                 </Link>
               </li>
             </ul>
@@ -117,15 +137,6 @@ export const Footer: React.FC = () => {
                   Shipping containers near me
                 </Link>
               </li>
-            </ul>
-            <h3 className="text-sm font-semibold text-white mt-6 mb-3">Shop Containers</h3>
-            <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link href="/20ft-shipping-containers-for-sale" className="hover:text-white transition-colors">20ft containers for sale</Link></li>
-              <li><Link href="/40ft-shipping-containers-for-sale" className="hover:text-white transition-colors">40ft containers for sale</Link></li>
-              <li><Link href="/refrigerated-shipping-containers-for-sale" className="hover:text-white transition-colors">Refrigerated containers</Link></li>
-              <li><Link href="/shipping-container-offices-for-sale" className="hover:text-white transition-colors">Container offices</Link></li>
-              <li><Link href="/shipping-container-homes-for-sale" className="hover:text-white transition-colors">Container homes</Link></li>
-              <li><Link href="/shipping-container-prices" className="hover:text-white transition-colors">Sizes and prices</Link></li>
             </ul>
           </div>
 
