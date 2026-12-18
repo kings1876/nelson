@@ -35,6 +35,20 @@ export const QuoteModal: React.FC = () => {
     }
   }, [preselectedContainer]);
 
+  // Escape closes the dialog, matching the close button.
+  useEffect(() => {
+    if (!isQuoteModalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSubmittedRef(null);
+        setError('');
+        closeQuoteModal();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isQuoteModalOpen, closeQuoteModal]);
+
   if (!isQuoteModalOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
