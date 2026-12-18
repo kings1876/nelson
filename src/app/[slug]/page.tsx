@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { LANDING_PAGES, getLanding, landingPath } from '../../data/landing';
 import { SITE_URL } from '../../data/contact';
 import { LandingView } from '../../views/LandingView';
+import { social } from '../../lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,12 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: page.metaDescription,
     keywords: [page.primaryKeyword, ...page.keywords],
     alternates: { canonical: landingPath(page.slug) },
-    openGraph: {
-      title: page.metaTitle,
-      description: page.metaDescription,
-      url: landingPath(page.slug),
-      type: 'website',
-    },
+    ...social(landingPath(page.slug), page.metaTitle, page.metaDescription),
   };
 }
 

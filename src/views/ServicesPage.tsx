@@ -78,7 +78,7 @@ export const ServicesPage: React.FC = () => {
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">
             Fabrication · Fleet Logistics · Financing
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
@@ -114,7 +114,7 @@ export const ServicesPage: React.FC = () => {
       <section id="modifications" className="py-16 sm:py-20 bg-[#F8FAFC] scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+            <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
               In-House Steel &amp; Electrical Fabrication
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
@@ -142,7 +142,7 @@ export const ServicesPage: React.FC = () => {
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
                   <div>
                     <div className="flex items-center justify-between gap-4 text-xs text-[#4A5568] mb-1.5">
-                      <span className="font-mono-tabular font-semibold text-[#ED8936]">
+                      <span className="font-mono-tabular font-semibold text-[#B45309]">
                         {service.number}. {service.turnaround}
                       </span>
                       <span className="font-mono-tabular font-semibold text-[#0A2342]">
@@ -161,7 +161,7 @@ export const ServicesPage: React.FC = () => {
                     <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
                       {service.specs.map((spec) => (
                         <li key={spec} className="flex items-start gap-2 text-xs text-[#4A5568]">
-                          <Check className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                           <span>{spec}</span>
                         </li>
                       ))}
@@ -186,7 +186,7 @@ export const ServicesPage: React.FC = () => {
       <section id="logistics" className="py-16 sm:py-20 bg-white border-t border-slate-200 scroll-mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+            <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
               Heavy Haul &amp; Port Dispatch
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
@@ -205,13 +205,13 @@ export const ServicesPage: React.FC = () => {
                   key={opt.title}
                   className="bg-[#F8FAFC] border border-slate-200 rounded-lg p-6 space-y-3"
                 >
-                  <div className="w-10 h-10 rounded-md bg-[#0A2342] text-[#ED8936] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-md bg-[#0A2342] text-[#B45309] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-display font-bold text-lg text-[#0A2342]">
                     {opt.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#ED8936]">
+                  <p className="text-xs font-semibold text-[#B45309]">
                     Ideal for: {opt.idealFor}
                   </p>
                   <p className="text-sm text-[#4A5568] leading-relaxed">
@@ -232,7 +232,7 @@ export const ServicesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider">
+              <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider">
                 Flexible Fleet &amp; Commercial Terms
               </p>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-balance">
@@ -243,15 +243,15 @@ export const ServicesPage: React.FC = () => {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
                 <div className="bg-white/5 border border-white/10 rounded-md p-4">
-                  <p className="font-mono-tabular font-bold text-xl text-[#ED8936]">12–60 Mo</p>
+                  <p className="font-mono-tabular font-bold text-xl text-[#B45309]">12–60 Mo</p>
                   <p className="text-xs text-slate-300 mt-1">Fixed-rate commercial &amp; RTO terms</p>
                 </div>
                 <div className="bg-white/5 border border-white/10 rounded-md p-4">
-                  <p className="font-mono-tabular font-bold text-xl text-[#ED8936]">24 Hours</p>
+                  <p className="font-mono-tabular font-bold text-xl text-[#B45309]">24 Hours</p>
                   <p className="text-xs text-slate-300 mt-1">Same-day underwriting decision</p>
                 </div>
                 <div className="bg-white/5 border border-white/10 rounded-md p-4">
-                  <p className="font-mono-tabular font-bold text-xl text-[#ED8936]">$0 Penalty</p>
+                  <p className="font-mono-tabular font-bold text-xl text-[#B45309]">$0 Penalty</p>
                   <p className="text-xs text-slate-300 mt-1">Early payoff allowed at any time</p>
                 </div>
               </div>
@@ -259,7 +259,7 @@ export const ServicesPage: React.FC = () => {
 
             <div className="lg:col-span-5 bg-white text-[#0A2342] rounded-lg p-6 sm:p-8 space-y-5">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-md bg-[#0A2342] text-[#ED8936] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-md bg-[#0A2342] text-[#B45309] flex items-center justify-center shrink-0">
                   <CreditCard className="w-5 h-5" />
                 </div>
                 <div>
@@ -269,15 +269,15 @@ export const ServicesPage: React.FC = () => {
               </div>
               <ul className="space-y-2 text-xs text-[#4A5568] border-t border-slate-200 pt-4">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#ED8936] shrink-0" />
+                  <Check className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>Section 179 tax deduction eligible for commercial equipment</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#ED8936] shrink-0" />
+                  <Check className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>Bundle container purchase, modifications, and delivery freight</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#ED8936] shrink-0" />
+                  <Check className="w-4 h-4 text-[#B45309] shrink-0" />
                   <span>Net-30 Purchase Orders accepted for government &amp; Fortune 500</span>
                 </li>
               </ul>

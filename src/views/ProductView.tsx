@@ -33,7 +33,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-white">{item.title}</span>
           </nav>
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">{item.eyebrow}</p>
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">{item.eyebrow}</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">{item.h1}</h1>
         </div>
       </section>
@@ -47,6 +47,8 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
                 alt={item.imageAlt}
                 fallbackLabel={item.title}
                 className="w-full h-full object-cover"
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
           </div>
@@ -104,7 +106,7 @@ export const ProductView: React.FC<ProductViewProps> = ({ item, related }) => {
                 <ul className="space-y-2">
                   {item.notes.map((n) => (
                     <li key={n} className="flex items-start gap-2 text-sm text-[#4A5568] leading-relaxed">
-                      <Check className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                       <span>{n}</span>
                     </li>
                   ))}

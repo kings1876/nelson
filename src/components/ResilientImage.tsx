@@ -1,19 +1,28 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 
 interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  /** Above-the-fold image: preloaded and never lazy. Use for the LCP element only. */
+  priority?: boolean;
+  /** Responsive sizes hint so the browser downloads the smallest adequate file. */
+  sizes?: string;
 }
+
+const DEFAULT_SIZES = '(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw';
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
   alt,
   className = '',
   fallbackLabel = 'ISO Shipping Container',
+  priority = false,
+  sizes = DEFAULT_SIZES,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -25,7 +34,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0A2342] via-[#17355A] to-[#2B4666] text-white/90 p-6 ${className}`}
       >
         <svg
-          className="w-16 h-12 mb-3 text-[#ED8936]"
+          className="w-16 h-12 mb-3 text-[#B45309]"
           viewBox="0 0 80 56"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -46,10 +55,15 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   }
 
   return (
-    <img
+    <Image
       src={src}
       alt={alt}
-      referrerPolicy="no-referrer"
+      width={1200}
+      height={900}
+      sizes={sizes}
+      quality={72}
+      priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
       onError={() => setHasError(true)}
       className={className}
     />

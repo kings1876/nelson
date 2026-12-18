@@ -19,7 +19,7 @@ export const UsHubMap: React.FC = () => {
               Select a terminal marker to inspect yard stock and regional transit times.
             </p>
           </div>
-          <span className="text-xs font-mono-tabular text-[#ED8936] font-semibold whitespace-nowrap">
+          <span className="text-xs font-mono-tabular text-[#B45309] font-semibold whitespace-nowrap">
             5 Active Depots
           </span>
         </div>
@@ -135,7 +135,7 @@ export const UsHubMap: React.FC = () => {
       {/* Selected Hub Details Panel */}
       <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
         <div>
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
             Selected Dispatch Terminal
           </p>
           <h3 className="font-display font-bold text-2xl text-[#0A2342]">
@@ -143,31 +143,31 @@ export const UsHubMap: React.FC = () => {
           </h3>
           <p className="text-sm font-medium text-[#4A5568] mt-1">{activeHub.portName}</p>
 
-          <dl className="mt-6 space-y-4 border-t border-slate-200 pt-5 text-sm">
+          <div className="mt-6 space-y-4 border-t border-slate-200 pt-5 text-sm">
             <div className="flex items-start gap-3">
-              <MapPin className="w-4 h-4 text-[#ED8936] shrink-0 mt-1" />
-              <div>
+              <MapPin className="w-4 h-4 text-[#B45309] shrink-0 mt-1" />
+              <dl>
                 <dt className="text-xs text-[#4A5568]">Terminal Yard Address</dt>
                 <dd className="font-medium text-[#0A2342]">{activeHub.address}</dd>
-              </div>
+              </dl>
             </div>
             <div className="flex items-start gap-3">
-              <Truck className="w-4 h-4 text-[#ED8936] shrink-0 mt-1" />
-              <div>
+              <Truck className="w-4 h-4 text-[#B45309] shrink-0 mt-1" />
+              <dl>
                 <dt className="text-xs text-[#4A5568]">Regional Dispatch Window</dt>
                 <dd className="font-medium text-[#0A2342] font-mono-tabular">
                   {activeHub.dispatchTime} · {activeHub.coverageRadius}
                 </dd>
-              </div>
+              </dl>
             </div>
             <div className="flex items-start gap-3">
-              <Warehouse className="w-4 h-4 text-[#ED8936] shrink-0 mt-1" />
-              <div>
+              <Warehouse className="w-4 h-4 text-[#B45309] shrink-0 mt-1" />
+              <dl>
                 <dt className="text-xs text-[#4A5568]">Live Yard Readiness</dt>
                 <dd className="font-medium text-[#0A2342] font-mono-tabular">{activeHub.stockCount}</dd>
-              </div>
+              </dl>
             </div>
-          </dl>
+          </div>
         </div>
 
         <div className="p-4 bg-slate-50 border border-slate-200 rounded-md text-xs text-[#4A5568] leading-relaxed">

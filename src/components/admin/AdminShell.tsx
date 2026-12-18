@@ -95,7 +95,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
       <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
         <form onSubmit={submit} className="w-full max-w-sm bg-white border border-slate-200 rounded-lg p-6 space-y-4">
           <div className="flex items-center gap-2 text-[#0A2342]">
-            <Lock className="w-5 h-5 text-[#ED8936]" />
+            <Lock className="w-5 h-5 text-[#B45309]" />
             <h1 className="font-display font-bold text-xl">Admin sign in</h1>
           </div>
           <label htmlFor="admin-passcode" className="block text-xs font-semibold text-[#0A2342]">
@@ -139,7 +139,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
                 href={n.href}
                 className={`whitespace-nowrap ${
                   (n.href === '/admin' ? pathname === '/admin' : pathname.startsWith(n.href))
-                    ? 'text-[#ED8936] font-semibold'
+                    ? 'text-[#B45309] font-semibold'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >

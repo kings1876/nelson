@@ -48,7 +48,7 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
             <ChevronRight className="w-3.5 h-3.5" />
             <span className="text-white">{page.h1}</span>
           </nav>
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">{page.eyebrow}</p>
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">{page.eyebrow}</p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">{page.h1}</h1>
           <div className="mt-3 max-w-3xl space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
             {page.intro.map((p) => (
@@ -182,7 +182,7 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
                 const isOwn = ownHub?.id === h.id;
                 const inner = (
                   <>
-                    <MapPin className="w-5 h-5 text-[#ED8936]" />
+                    <MapPin className="w-5 h-5 text-[#B45309]" />
                     <p className="font-display font-bold text-lg text-[#0A2342] mt-3">{h.city}, {h.state}</p>
                     <p className="text-xs text-[#4A5568] mt-1">{h.portName}</p>
                     <p className="text-xs text-[#4A5568] mt-2">Dispatch: {h.dispatchTime}</p>
@@ -217,7 +217,7 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
               <details key={faq.q} className="group bg-[#F8FAFC] border border-slate-200 rounded-lg">
                 <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-semibold text-sm text-[#0A2342]">
                   <span>{faq.q}</span>
-                  <ChevronDown className="w-4 h-4 shrink-0 text-[#ED8936] transition-transform group-open:rotate-180" />
+                  <ChevronDown className="w-4 h-4 shrink-0 text-[#B45309] transition-transform group-open:rotate-180" />
                 </summary>
                 <p className="px-5 pb-4 text-sm text-[#4A5568] leading-relaxed">{faq.a}</p>
               </details>

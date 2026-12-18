@@ -115,7 +115,7 @@ export const Navbar: React.FC = () => {
             <button
               type="button"
               onClick={() => openQuoteModal()}
-              className="text-[#ED8936] font-semibold hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-[#B45309] font-semibold hover:underline whitespace-nowrap shrink-0 cursor-pointer"
             >
               Review Quote ({totalUnits})
             </button>

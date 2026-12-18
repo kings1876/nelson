@@ -10,9 +10,10 @@ import { ResilientImage } from './ResilientImage';
 
 interface ContainerCardProps {
   container: ContainerProduct;
+  priority?: boolean;
 }
 
-export const ContainerCard: React.FC<ContainerCardProps> = ({ container }) => {
+export const ContainerCard: React.FC<ContainerCardProps> = ({ container, priority = false }) => {
   const { addToQuote } = useQuote();
   const [justAdded, setJustAdded] = useState(false);
 
@@ -34,6 +35,7 @@ export const ContainerCard: React.FC<ContainerCardProps> = ({ container }) => {
           alt={`${container.size} ${container.condition.toLowerCase()} ${container.type.toLowerCase()} shipping container for sale: ${container.title}`}
           fallbackLabel={container.title}
           className="w-full h-full object-cover"
+          priority={priority}
         />
       </Link>
 

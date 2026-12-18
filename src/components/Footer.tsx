@@ -133,13 +133,13 @@ export const Footer: React.FC = () => {
             <h3 className="text-sm font-semibold text-white mb-4">Sales &amp; Dispatch</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                 <a href={PHONE_TEL} className="hover:text-white transition-colors font-mono-tabular">
                   {PHONE_DISPLAY}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MessageCircle className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                <MessageCircle className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
@@ -150,13 +150,13 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                 <a href="mailto:contact@uscontainersolutions.com" className="hover:text-white transition-colors">
                   contact@uscontainersolutions.com
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#ED8936] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" />
                 <span>4820 Port Industrial Pkwy, Suite 300, Houston, TX 77012</span>
               </li>
             </ul>

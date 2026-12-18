@@ -44,7 +44,7 @@ function Content() {
   return (
     <form onSubmit={submit} className="space-y-5">
       <div>
-        <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider">Order {id}</p>
+        <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider">Order {id}</p>
         <h1 className="font-display font-bold text-3xl text-[#0A2342]">Confirm your payment</h1>
         <p className="text-sm text-[#4A5568] mt-2">Upload a screenshot or photo of your payment confirmation (JPG, PNG, WebP or HEIC, up to 4 MB).</p>
       </div>

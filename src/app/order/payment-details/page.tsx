@@ -51,7 +51,7 @@ function Content() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider">Order {details.orderNumber}</p>
+        <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider">Order {details.orderNumber}</p>
         <h1 className="font-display font-bold text-3xl text-[#0A2342]">Payment details</h1>
       </div>
       <div className="bg-white border border-slate-200 rounded-lg p-5">

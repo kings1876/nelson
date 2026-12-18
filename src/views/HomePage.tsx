@@ -90,6 +90,8 @@ export const HomePage: React.FC = () => {
             src={IMAGES.heroTerminal}
             alt="Rows of deep navy and steel gray intermodal shipping containers at a US port terminal"
             className="w-full h-full object-cover"
+            priority
+            sizes="100vw"
           />
           <div
             aria-hidden="true"
@@ -99,7 +101,7 @@ export const HomePage: React.FC = () => {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
           <div className="max-w-2xl space-y-6">
-            <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#ED8936] uppercase">
+            <p className="text-xs sm:text-sm font-semibold tracking-wider text-[#B45309] uppercase">
               Direct Port-to-Site Supply · Since 2010
             </p>
             <h1 className="font-display font-bold text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.08] tracking-tight text-balance">
@@ -136,7 +138,7 @@ export const HomePage: React.FC = () => {
               const Icon = feat.icon;
               return (
                 <div key={feat.title} className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-md bg-[#0A2342] text-[#ED8936] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-md bg-[#0A2342] text-[#B45309] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
@@ -159,7 +161,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+              <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
                 Ready for Immediate Dispatch
               </p>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
@@ -217,7 +219,7 @@ export const HomePage: React.FC = () => {
       {/* Shop by Category */}
       <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">Everything We Supply</p>
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Everything We Supply</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">Shop by Category</h2>
           <div className="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
             {CATEGORIES.map((cat) => (
@@ -248,7 +250,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">Ready-to-Use Builds</p>
+              <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Ready-to-Use Builds</p>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
                 Container Homes &amp; Offices
               </h2>
@@ -272,7 +274,7 @@ export const HomePage: React.FC = () => {
       {/* How It Works */}
       <section className="py-16 sm:py-20 bg-[#0A2342] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">Simple Process</p>
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Simple Process</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-balance">How Ordering Works</h2>
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {STEPS.map((step, i) => {
@@ -299,7 +301,7 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">Built to Your Spec</p>
+              <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Built to Your Spec</p>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
                 Custom Container Modifications
               </h2>
@@ -339,7 +341,7 @@ export const HomePage: React.FC = () => {
       {/* Delivery Hubs */}
       <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">Coast-to-Coast Coverage</p>
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">Coast-to-Coast Coverage</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">Five Port &amp; Rail Hubs</h2>
           <p className="text-[#4A5568] mt-2 max-w-2xl text-sm sm:text-base leading-relaxed">
             Looking for a shipping container for sale near me? Units ship from the hub closest to your site, which keeps freight costs and delivery times down.{' '}
@@ -353,7 +355,7 @@ export const HomePage: React.FC = () => {
               const target = hubLanding(hub.id);
               const card = (
                 <>
-                  <MapPin className="w-5 h-5 text-[#ED8936]" />
+                  <MapPin className="w-5 h-5 text-[#B45309]" />
                   <p className="font-display font-bold text-lg text-[#0A2342] mt-3">
                     {hub.city}, {hub.state}
                   </p>
@@ -463,7 +465,7 @@ export const HomePage: React.FC = () => {
       {/* FAQ */}
       <section className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1 text-center">Common Questions</p>
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1 text-center">Common Questions</p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance text-center">
             Before You Order
           </h2>
@@ -472,7 +474,7 @@ export const HomePage: React.FC = () => {
               <details key={faq.id} className="group bg-white border border-slate-200 rounded-lg">
                 <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none font-semibold text-sm text-[#0A2342]">
                   <span>{faq.question}</span>
-                  <ChevronDown className="w-4 h-4 shrink-0 text-[#ED8936] transition-transform group-open:rotate-180" />
+                  <ChevronDown className="w-4 h-4 shrink-0 text-[#B45309] transition-transform group-open:rotate-180" />
                 </summary>
                 <p className="px-5 pb-4 text-sm text-[#4A5568] leading-relaxed">{faq.answer}</p>
               </details>

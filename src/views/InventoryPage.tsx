@@ -60,7 +60,7 @@ export const InventoryPage: React.FC = () => {
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">
             National Yard Catalog
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
@@ -82,7 +82,7 @@ export const InventoryPage: React.FC = () => {
               onClick={() => setMobileFiltersOpen((prev) => !prev)}
               className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-300 rounded-md text-sm font-semibold text-[#0A2342] cursor-pointer"
             >
-              <Filter className="w-4 h-4 text-[#ED8936]" />
+              <Filter className="w-4 h-4 text-[#B45309]" />
               <span>{mobileFiltersOpen ? 'Hide Filters' : 'Filter Containers'}</span>
             </button>
             <span className="text-xs font-mono-tabular text-[#4A5568]">
@@ -106,7 +106,7 @@ export const InventoryPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#ED8936] hover:text-[#dd7824] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#B45309] hover:text-[#dd7824] cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset</span>
@@ -173,7 +173,7 @@ export const InventoryPage: React.FC = () => {
                       }`}
                     >
                       <span>{opt}</span>
-                      <span className="font-mono-tabular opacity-75">
+                      <span className="font-mono-tabular opacity-90">
                         {opt === 'All'
                           ? CONTAINERS.length
                           : CONTAINERS.filter((c) => c.condition === opt).length}
@@ -201,7 +201,7 @@ export const InventoryPage: React.FC = () => {
                       }`}
                     >
                       <span>{opt}</span>
-                      <span className="font-mono-tabular opacity-75">
+                      <span className="font-mono-tabular opacity-90">
                         {opt === 'All'
                           ? CONTAINERS.length
                           : CONTAINERS.filter((c) => c.type === opt).length}
@@ -214,6 +214,7 @@ export const InventoryPage: React.FC = () => {
 
             {/* Product Grid */}
             <div className="lg:col-span-9 space-y-6">
+              <h2 className="sr-only">Shipping containers in stock</h2>
               <div className="hidden lg:flex items-center justify-between bg-white border border-slate-200 rounded-md px-5 py-3">
                 <p className="text-sm text-[#4A5568]">
                   Showing{' '}
@@ -245,10 +246,11 @@ export const InventoryPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                  {filteredContainers.map((container) => (
+                  {filteredContainers.map((container, index) => (
                     <ContainerCard
                       key={container.id}
                       container={container}
+                      priority={index < 2}
                     />
                   ))}
                 </div>
@@ -263,7 +265,7 @@ export const InventoryPage: React.FC = () => {
       {/* Reefer Parts */}
       <section id="reefer-parts" className="py-10 sm:py-14 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">
             Refrigeration Components
           </p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">

@@ -21,3 +21,13 @@
     scroll-behavior: auto;
   }
 }
+
+/* dark-surface accent: the darker orange used on light backgrounds is swapped back to the brand orange on navy */
+.bg-\[\#0A2342\] .text-\[\#B45309\],
+.bg-\[\#17355A\] .text-\[\#B45309\],
+.bg-slate-900 .text-\[\#B45309\],
+.bg-\[\#0A2342\].text-\[\#B45309\],
+.bg-\[\#17355A\].text-\[\#B45309\],
+.text-\[\#B45309\].on-dark {
+  color: #ed8936;
+}

@@ -105,7 +105,7 @@ export const ContactPage: React.FC = () => {
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">
             Direct Sales &amp; Freight Dispatch
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
@@ -312,7 +312,7 @@ export const ContactPage: React.FC = () => {
 
                   {nearestHub && (
                     <div className="flex items-center gap-2.5 px-3.5 py-2.5 bg-[#0A2342]/5 border border-[#0A2342]/15 rounded-md text-xs text-[#0A2342]">
-                      <Truck className="w-4 h-4 text-[#ED8936] shrink-0" />
+                      <Truck className="w-4 h-4 text-[#B45309] shrink-0" />
                       <span>
                         Estimated Dispatch Hub: <strong>{nearestHub}</strong>
                       </span>
@@ -347,7 +347,7 @@ export const ContactPage: React.FC = () => {
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
                 <div>
-                  <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+                  <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
                     National Headquarters
                   </p>
                   <h2 className="font-display font-bold text-xl text-[#0A2342]">
@@ -355,22 +355,22 @@ export const ContactPage: React.FC = () => {
                   </h2>
                 </div>
 
-                <dl className="space-y-5 text-sm border-t border-slate-200 pt-5">
+                <div className="space-y-5 text-sm border-t border-slate-200 pt-5">
                   <div className="flex items-start gap-3.5">
-                    <Phone className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
-                    <div>
+                    <Phone className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">Phone Sales &amp; Dispatch</dt>
                       <dd className="font-mono-tabular font-bold text-base text-[#0A2342] mt-0.5">
                         <a href={PHONE_TEL} className="hover:text-[#ED8936] transition-colors">
                           {PHONE_DISPLAY}
                         </a>
                       </dd>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <MessageCircle className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
-                    <div>
+                    <MessageCircle className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">WhatsApp</dt>
                       <dd className="font-medium text-[#0A2342] mt-0.5">
                         <a
@@ -382,12 +382,12 @@ export const ContactPage: React.FC = () => {
                           Message us on WhatsApp
                         </a>
                       </dd>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Facebook className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
-                    <div>
+                    <Facebook className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">Facebook</dt>
                       <dd className="font-medium text-[#0A2342] mt-0.5">
                         <a
@@ -399,14 +399,14 @@ export const ContactPage: React.FC = () => {
                           Follow us on Facebook
                         </a>
                       </dd>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <svg className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <svg className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                     </svg>
-                    <div>
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">X (Twitter)</dt>
                       <dd className="font-medium text-[#0A2342] mt-0.5">
                         <a
@@ -418,12 +418,12 @@ export const ContactPage: React.FC = () => {
                           @TambignuiNajrs
                         </a>
                       </dd>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Mail className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
-                    <div>
+                    <Mail className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">Quotes &amp; Purchase Orders</dt>
                       <dd className="font-medium text-[#0A2342] mt-0.5">
                         <a
@@ -433,33 +433,33 @@ export const ContactPage: React.FC = () => {
                           contact@uscontainersolutions.com
                         </a>
                       </dd>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
-                    <div>
+                    <MapPin className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">Corporate Yard &amp; Fabrication HQ</dt>
                       <dd className="font-medium text-[#0A2342] mt-0.5 leading-relaxed">
                         4820 Port Industrial Pkwy, Suite 300
                         <br />
                         Houston, TX 77012
                       </dd>
-                    </div>
+                    </dl>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <Clock className="w-5 h-5 text-[#ED8936] shrink-0 mt-0.5" />
-                    <div>
+                    <Clock className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" />
+                    <dl>
                       <dt className="text-xs font-semibold text-[#4A5568]">Business Hours</dt>
                       <dd className="text-[#0A2342] mt-0.5 space-y-1 font-mono-tabular text-xs">
                         <p>Monday – Friday: 7:00 AM – 7:00 PM CST</p>
                         <p>Saturday: 8:00 AM – 2:00 PM CST</p>
                         <p className="text-[#4A5568]">Sunday: Closed (Online Quotes 24/7)</p>
                       </dd>
-                    </div>
+                    </dl>
                   </div>
-                </dl>
+                </div>
               </div>
 
               <div className="bg-[#0A2342] text-white rounded-lg p-6 space-y-3">
@@ -479,7 +479,7 @@ export const ContactPage: React.FC = () => {
       <section id="faq" className="py-16 sm:py-20 bg-white border-t border-slate-200 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
-            <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+            <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
               Delivery, Grades &amp; Site Prep
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342]">
@@ -499,7 +499,7 @@ export const ContactPage: React.FC = () => {
                     className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
                     <div>
-                      <span className="text-[11px] font-semibold text-[#ED8936] uppercase tracking-wider block mb-0.5">
+                      <span className="text-[11px] font-semibold text-[#B45309] uppercase tracking-wider block mb-0.5">
                         {faq.category}
                       </span>
                       <span className="font-display font-semibold text-sm sm:text-base text-[#0A2342]">

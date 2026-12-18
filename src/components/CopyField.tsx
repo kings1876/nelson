@@ -26,7 +26,7 @@ export const CopyField: React.FC<{ label: string; value: string }> = ({ label, v
         <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">{label}</span>
         <span className="block text-sm font-mono-tabular text-[#0A2342] break-all">{value}</span>
       </span>
-      <span className={`shrink-0 inline-flex items-center gap-1 text-xs font-semibold ${copied ? 'text-emerald-600' : 'text-[#ED8936]'}`}>
+      <span className={`shrink-0 inline-flex items-center gap-1 text-xs font-semibold ${copied ? 'text-emerald-600' : 'text-[#B45309]'}`}>
         {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
         {copied ? 'Copied' : 'Copy'}
       </span>

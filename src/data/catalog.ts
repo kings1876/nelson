@@ -16,6 +16,9 @@ export interface CatalogItem {
   notes: string[];
   notesHeading: string;
   group: string;
+  priceLow?: number;
+  priceHigh?: number;
+  condition?: 'New' | 'Used' | 'One-Trip';
   seoTitle: string;
   seoDescription: string;
   h1: string;
@@ -68,6 +71,9 @@ const containerItems: CatalogItem[] = CONTAINERS.map((c) => ({
   priceLabel: c.priceRange,
   priceCaption: 'Estimated Yard Price Range',
   priceValue: c.basePrice,
+  priceLow: Number((c.priceRange.match(/[\d,]+/g) ?? [])[0]?.replace(/,/g, '')) || undefined,
+  priceHigh: Number((c.priceRange.match(/[\d,]+/g) ?? [])[1]?.replace(/,/g, '')) || undefined,
+  condition: c.condition,
   specs: [
     ['Exterior Dimensions', c.dimensionsExt],
     ['Interior Dimensions', c.dimensionsInt],

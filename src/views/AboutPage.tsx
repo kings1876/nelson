@@ -43,7 +43,7 @@ export const AboutPage: React.FC = () => {
       {/* Page Header */}
       <section className="bg-[#0A2342] text-white py-12 sm:py-16 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-2">
+          <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-2">
             Our Heritage &amp; Standards
           </p>
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-balance">
@@ -61,7 +61,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider">
+                <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider">
                   Our Story
                 </p>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342] text-balance">
@@ -109,7 +109,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 sm:py-20 bg-[#F8FAFC] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+            <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
               Operating Principles
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342]">
@@ -123,7 +123,7 @@ export const AboutPage: React.FC = () => {
                 key={val.title}
                 className="bg-white border border-slate-200 rounded-lg p-7 space-y-3"
               >
-                <span className="font-mono-tabular text-sm font-bold text-[#ED8936] block">
+                <span className="font-mono-tabular text-sm font-bold text-[#B45309] block">
                   {val.number}
                 </span>
                 <h3 className="font-display font-bold text-xl text-[#0A2342]">
@@ -142,7 +142,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold text-[#ED8936] uppercase tracking-wider mb-1">
+            <p className="text-xs font-semibold text-[#B45309] uppercase tracking-wider mb-1">
               Executive Leadership
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#0A2342]">
@@ -160,7 +160,7 @@ export const AboutPage: React.FC = () => {
                   <div className="flex items-center gap-4">
                     <div
                       aria-hidden="true"
-                      className="w-14 h-14 rounded-md bg-[#0A2342] text-[#ED8936] font-display font-bold text-lg flex items-center justify-center shrink-0"
+                      className="w-14 h-14 rounded-md bg-[#0A2342] text-[#B45309] font-display font-bold text-lg flex items-center justify-center shrink-0"
                     >
                       {leader.initials}
                     </div>
@@ -231,7 +231,7 @@ export const AboutPage: React.FC = () => {
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars on Trustpilot`}>
+                    <div className="flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars on Trustpilot`}>
                       {[1, 2, 3, 4, 5].map((star) => (
                         <span
                           key={star}
@@ -261,7 +261,7 @@ export const AboutPage: React.FC = () => {
                       {review.author} — {review.role}
                     </p>
                     <p className="text-[#4A5568] inline-flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3 h-3 text-[#ED8936]" />
+                      <MapPin className="w-3 h-3 text-[#B45309]" />
                       <span>
                         {review.company} · {review.location}
                       </span>
