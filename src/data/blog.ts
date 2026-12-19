@@ -91,7 +91,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     sections: [
       {
-        h2: 'Three 3 bedroom container homes you can order',
+        h2: '3 bedroom container homes you can order today',
         paragraphs: [
           'Each model below has three bedrooms. They differ in layout, sleeping capacity and price. Prices are starting prices and vary with options, finishes and delivery.',
         ],
