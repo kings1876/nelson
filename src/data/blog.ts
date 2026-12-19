@@ -1,0 +1,378 @@
+import { CONTAINERS, CONTAINER_BUILDS, IMAGES } from './containers';
+
+export type TableCell = string | { text: string; href: string };
+
+export interface BlogTable {
+  caption: string;
+  head: string[];
+  rows: TableCell[][];
+}
+
+export interface BlogSection {
+  h2: string;
+  paragraphs?: string[];
+  list?: string[];
+  numbered?: string[];
+  table?: BlogTable;
+  after?: string[];
+}
+
+export interface BlogFaq {
+  q: string;
+  a: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  category: string;
+  excerpt: string;
+  image: string;
+  imageAlt: string;
+  published: string; // ISO date
+  updated: string; // ISO date
+  primaryKeyword: string;
+  keywords: string[];
+  intro: string[];
+  sections: BlogSection[];
+  faqs: BlogFaq[];
+  relatedIds: string[]; // container or build ids shown as cards
+  relatedPages: string[]; // landing page slugs
+}
+
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+const container = (id: string) => {
+  const c = CONTAINERS.find((x) => x.id === id);
+  if (!c) throw new Error(`blog: unknown container ${id}`);
+  return c;
+};
+const build = (id: string) => {
+  const b = CONTAINER_BUILDS.find((x) => x.id === id);
+  if (!b) throw new Error(`blog: unknown build ${id}`);
+  return b;
+};
+
+// Facts below come from the product data already on the site, so prices and specs stay consistent.
+const marble = build('build-marble-falls-model');
+const casey = build('build-casey-model');
+const hawthorne = build('build-hawthorne-model');
+const price = (b: { fromPrice: number | null }) => money(b.fromPrice ?? 0);
+
+const used20 = container('20ft-used-wwt');
+const std20 = container('20ft-std-onetrip');
+const used40 = container('40ft-std-used-cw');
+const hc40 = container('40ft-hc-onetrip');
+const reefer20 = container('20ft-reefer-used');
+const reefer40 = container('40ft-reefer-new');
+const office20 = container('20ft-custom-office');
+
+const CLEARANCE_20 = '60 feet of straight-line clearance, 12 feet of width and 14 feet of overhead clearance';
+const CLEARANCE_40 = '100 to 110 feet of straight clearance, 12 feet of width and 14 feet of overhead clearance';
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: '3-bedroom-shipping-container-homes-for-sale',
+    metaTitle: '3 Bedroom Shipping Container Homes for Sale: Models and Prices',
+    metaDescription: `Compare 3 bedroom shipping container homes for sale: three models from ${price(marble)}, with sleeping capacity, layouts and what to check before you order.`,
+    h1: '3 Bedroom Shipping Container Homes for Sale',
+    category: 'Buying guide',
+    excerpt: `We list three 3 bedroom container homes, from a stacked 20 ft and 40 ft build at ${price(marble)} to a two-story model at ${price(hawthorne)}. Here is how they compare and what to check before you order.`,
+    image: hawthorne.image,
+    imageAlt: `The Hawthorne Model, a two-story 3 bedroom shipping container home for sale`,
+    published: '2026-12-19',
+    updated: '2026-12-19',
+    primaryKeyword: '3 bedroom shipping container homes for sale',
+    keywords: ['3 bedroom container home', 'three bedroom shipping container home price', 'multi-unit container home for sale'],
+    intro: [
+      `If you are looking for 3 bedroom shipping container homes for sale, there are three ready-to-order models to compare: the Marble Falls at ${price(marble)}, the Casey at ${price(casey)} and the Hawthorne at ${price(hawthorne)}. All three are multi-unit builds that join more than one container to get the floor area a three bedroom home needs.`,
+      'This guide shows how the models differ, what the starting price does and does not cover, and what to check on your site before you order. When you are ready, you can add a model to a quote and we will price delivery to your zip code.',
+    ],
+    sections: [
+      {
+        h2: 'Three 3 bedroom container homes you can order',
+        paragraphs: [
+          'Each model below has three bedrooms. They differ in layout, sleeping capacity and price. Prices are starting prices and vary with options, finishes and delivery.',
+        ],
+        table: {
+          caption: '3 bedroom shipping container homes: layout, sleeping capacity and starting price',
+          head: ['Model', 'Layout', 'Sleeps', 'Starting price'],
+          rows: [
+            [{ text: marble.title, href: `/inventory/${marble.id}` }, 'A 20 ft container stacked on a 40 ft container', String(marble.sleeps), price(marble)],
+            [{ text: casey.title, href: `/inventory/${casey.id}` }, 'Largest standard model, multi-unit layout with extra square footage', String(casey.sleeps), price(casey)],
+            [{ text: hawthorne.title, href: `/inventory/${hawthorne.id}` }, 'Two-story, three-bedroom multi-unit home', String(hawthorne.sleeps), price(hawthorne)],
+          ],
+        },
+      },
+      {
+        h2: 'How to choose between the three models',
+        paragraphs: [
+          `The Marble Falls is the lowest-cost way into a 3 bedroom container home. At ${price(marble)} it stacks a 20 ft container on a 40 ft container, and it is listed as sleeping two, so it suits a couple who want extra bedrooms for guests, an office or a studio.`,
+          `The Casey is the largest standard model and sleeps six, which makes it the natural pick for a family. The Hawthorne is the two-story option and sleeps four. It costs the most at ${price(hawthorne)}, and it is the one to look at if you want a modern two-story design.`,
+          'Bedroom count and sleeping capacity are not the same thing, so match the sleeping figure to how many people will really live there before you compare prices.',
+        ],
+      },
+      {
+        h2: 'What the starting price covers, and what it does not',
+        paragraphs: [
+          'The starting price is for the home itself. A few costs are separate, and it is worth putting numbers on them before you commit:',
+        ],
+        list: [
+          'Delivery from the closest of our five US depots to your site',
+          'A foundation or piers on a level, stable base',
+          'Water, power and sewer or septic connections',
+          'Permits and inspections required by your county or city',
+        ],
+        after: ['A quote request with your delivery zip code is the quickest way to put a real figure on delivery.'],
+      },
+      {
+        h2: 'Site and zoning checklist before you order',
+        numbered: [
+          'Check zoning and building codes with your local building department. Rules for container homes differ between cities and counties, so confirm that a container home is allowed on your lot.',
+          `Plan the delivery route. Large units need space for the truck: for a 40 ft unit we ask for ${CLEARANCE_40}. Tell us about tight access when you request a quote.`,
+          'Prepare a level base. A container home needs a stable foundation such as concrete piers or a slab.',
+          'Line up utilities. Decide where water, power and sewer or septic will connect before the home arrives.',
+        ],
+      },
+      {
+        h2: 'Need a different layout? Build to your plan',
+        paragraphs: [
+          'If none of the three suits you, the [Custom Container Home](/inventory/build-custom-container-home) is built to your plan, with size, layout and finishes customized in 20 ft and 40 ft options. You can also browse every model on our [shipping container homes for sale](/shipping-container-homes-for-sale) page, from compact 20 ft homes to larger multi-unit builds.',
+        ],
+      },
+      {
+        h2: 'How to order a container home',
+        numbered: [
+          'Add the model you want to your quote from its product page, or send the quote form with your delivery zip code.',
+          'We reply with a landed quote that includes delivery from the nearest depot.',
+          'When you accept, we email payment details with a reference for your order.',
+          'We schedule delivery once payment clears.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does a 3 bedroom shipping container home cost?',
+        a: `Our three 3 bedroom models start at ${price(marble)} for the Marble Falls, ${price(casey)} for the Casey and ${price(hawthorne)} for the Hawthorne. Delivery, foundation, utility connections and permits are extra, so request a quote for your site.`,
+      },
+      {
+        q: 'How many people does a 3 bedroom container home sleep?',
+        a: `It depends on the model. The Marble Falls is listed as sleeping ${marble.sleeps}, the Hawthorne ${hawthorne.sleeps} and the Casey ${casey.sleeps}. Compare the sleeping figure with how you plan to use each bedroom.`,
+      },
+      {
+        q: 'Do I need a foundation for a shipping container home?',
+        a: 'Yes. A container home needs a level, stable base such as concrete piers or a slab, and its utilities must be connected on site. Your local building department confirms the foundation and permit requirements.',
+      },
+      {
+        q: 'Can I get a 3 bedroom container home customized?',
+        a: 'Yes. The Custom Container Home is built to your plan, with size, layout and finishes customized. Describe what you need in a quote request and we will respond with options and pricing.',
+      },
+    ],
+    relatedIds: [marble.id, casey.id, hawthorne.id, 'build-custom-container-home'],
+    relatedPages: ['shipping-container-homes-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+  },
+  {
+    slug: 'shipping-container-sheds-for-sale',
+    metaTitle: 'Shipping Container Sheds for Sale: Sizes, Prices and Options',
+    metaDescription: `Shipping container sheds for sale: finished storage sheds from $3,200, or a plain used 20ft steel container from ${used20.priceRange.split(' ')[0]}. Compare options and get a quote.`,
+    h1: 'Shipping Container Sheds for Sale',
+    category: 'Buying guide',
+    excerpt: `Buy a finished storage shed from $3,200 or a plain used 20ft container with an estimated yard price from ${used20.priceRange.split(' ')[0]}. Here is how the options, sizes and grades compare.`,
+    image: IMAGES.unit20ftStandard,
+    imageAlt: 'A 20ft steel shipping container used as a storage shed',
+    published: '2026-12-19',
+    updated: '2026-12-19',
+    primaryKeyword: 'shipping container sheds for sale',
+    keywords: ['metal shipping containers for sale', 'shipping container storage shed', 'steel shipping containers for sale'],
+    intro: [
+      `Shipping container sheds for sale come in two forms: a finished storage shed, modified and ready for tools and equipment, or a plain steel shipping container that you fit out yourself. Finished storage sheds start at $3,200, and a used 20ft container has an estimated yard price from ${used20.priceRange.split(' ')[0]}.`,
+      'This guide compares both routes, explains the container grades and sizes, and covers site preparation and delivery, so you can order the right shed first time.',
+    ],
+    sections: [
+      {
+        h2: 'Two ways to buy a shipping container shed',
+        paragraphs: [
+          'A finished storage shed is a container we modify for secure storage. A plain container is the cheapest steel box you can buy, and you add shelving, doors or ventilation yourself.',
+        ],
+        table: {
+          caption: 'Shipping container shed options: price and what you get',
+          head: ['Option', 'Condition', 'Estimated price', 'Good for'],
+          rows: [
+            ['Finished storage shed (modified)', 'Built to order, 5 to 7 business days', 'From $3,200', 'Tools, equipment and materials that need shelving and secure doors'],
+            [{ text: used20.title, href: `/inventory/${used20.id}` }, 'Used, wind & watertight', used20.priceRange, 'Lowest-cost ground storage'],
+            [{ text: std20.title, href: `/inventory/${std20.id}` }, 'New, one-trip', std20.priceRange, 'A clean, fresh-painted shed with a factory lockbox'],
+            [{ text: used40.title, href: `/inventory/${used40.id}` }, 'Used, cargo worthy', used40.priceRange, 'Maximum space for the money'],
+          ],
+        },
+      },
+      {
+        h2: 'What a finished storage shed includes',
+        paragraphs: ['Our storage sheds are built from reinforced Corten steel to resist weather, forced entry and heavy job-site use. The standard build includes:'],
+        list: [
+          'Heavy-duty 26-gauge roll-up steel doors and recessed tamper-proof lockboxes',
+          'Custom welded 3-tier pipe and pallet shelving brackets rated at 1,500 lb per shelf',
+          'Solar-powered ventilation fans and interior motion-activated LED strips',
+        ],
+        after: ['Fabrication takes 5 to 7 business days. Delivery time is added on top and depends on your distance from the depot.'],
+      },
+      {
+        h2: '20ft or 40ft: which size shed do you need?',
+        paragraphs: [
+          `A 20ft container measures ${std20.dimensionsExt} outside and ${std20.dimensionsInt} inside, with ${std20.cubicCapacity} of space. That is enough for a tool store, seasonal stock or a small workshop and it is the easiest size to place on a typical lot.`,
+          `A 40ft container gives double the length for the same footprint width, with an inside length of ${used40.dimensionsInt.split(' L')[0]} and ${used40.cubicCapacity} of space. Choose it for equipment or bulk inventory. The 40ft high cube is one foot taller outside, which helps with tall racking.`,
+        ],
+      },
+      {
+        h2: 'Which condition is right for a shed',
+        paragraphs: [
+          'Used wind & watertight containers are guaranteed leak-free for ground storage, which is all a shed needs. Used cargo worthy containers pass structural inspection and hold a valid CSC plate. One-trip containers make a single voyage from the factory and arrive with fresh paint and a factory lockbox.',
+          'For a shed that will sit on your property for years, wind & watertight is the sensible budget choice and one-trip is the best-looking one.',
+        ],
+      },
+      {
+        h2: 'Site preparation and delivery',
+        paragraphs: [
+          'You do not need a full concrete slab. A container carries its load on the four corner castings, so firm, level compacted gravel, concrete piers or railroad ties under each corner are enough to keep the doors aligned and keep moisture from pooling.',
+          `The delivery truck needs room to roll the container off. A 20ft container needs ${CLEARANCE_20} at the drop spot. A 40ft container needs ${CLEARANCE_40}.`,
+        ],
+      },
+      {
+        h2: 'How to order a container shed',
+        numbered: [
+          'Pick the size and condition, or choose a finished storage shed.',
+          'Add it to your quote and enter your delivery zip code.',
+          'We reply with a landed quote that includes freight from the closest depot.',
+          'After you accept, we email payment details, and delivery is scheduled once payment clears.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does a shipping container shed cost?',
+        a: `A finished storage shed starts at $3,200. A plain used 20ft wind & watertight container has an estimated yard price of ${used20.priceRange}, and a new one-trip 20ft is ${std20.priceRange}. Delivery is extra and depends on your zip code.`,
+      },
+      {
+        q: 'Do I need a concrete slab for a container shed?',
+        a: 'No. A full slab is not required. Firm, level compacted gravel, concrete piers or railroad ties under each corner keep the doors aligned and stop ground moisture pooling.',
+      },
+      {
+        q: 'How long does a finished storage shed take to get?',
+        a: 'Fabrication takes 5 to 7 business days, then delivery from the nearest depot. Standard unmodified containers in stock typically deliver within 2 to 5 business days.',
+      },
+      {
+        q: 'Can I add roll-up doors or ventilation to a plain container?',
+        a: 'Yes. Our fabrication bays in Houston and Newark install roll-up doors, steel personnel doors, windows, insulation and electrical panels before dispatch. Ask for the options when you request a quote.',
+      },
+    ],
+    relatedIds: [used20.id, std20.id, used40.id],
+    relatedPages: ['20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-prices'],
+  },
+  {
+    slug: 'insulated-shipping-containers-for-sale',
+    metaTitle: 'Insulated Shipping Containers for Sale: Options and Costs',
+    metaDescription: `Insulated shipping containers for sale: spray-foam offices from ${money(8900)}, refrigerated units from ${reefer20.priceRange.split(' ')[0]}. Compare costs, lead times and power needs.`,
+    h1: 'Insulated Shipping Containers for Sale',
+    category: 'Buying guide',
+    excerpt: `Two proven routes to an insulated container: a spray-foam conversion from ${money(8900)} or a refrigerated container from ${reefer20.priceRange.split(' ')[0]}. Here is how to choose and what each needs on site.`,
+    image: IMAGES.customOffice,
+    imageAlt: 'An insulated 20ft custom mobile office built from a shipping container',
+    published: '2026-12-19',
+    updated: '2026-12-19',
+    primaryKeyword: 'insulated shipping containers for sale',
+    keywords: ['insulated shipping container', 'spray foam shipping container', 'climate controlled shipping container'],
+    intro: [
+      `Insulated shipping containers for sale fall into two groups: containers we insulate with spray foam and fit out as offices or workspaces, starting at ${money(8900)}, and refrigerated (reefer) containers, which are insulated by design and start at ${reefer20.priceRange.split(' ')[0]}.`,
+      'Which one you need depends on what is going inside. This guide compares the options, what each costs, what power they need and how long they take.',
+    ],
+    sections: [
+      {
+        h2: 'Your options for an insulated shipping container',
+        table: {
+          caption: 'Insulated shipping container options compared',
+          head: ['Option', 'Insulation', 'Price', 'Lead time'],
+          rows: [
+            [{ text: 'Office unit (spray-foam conversion)', href: '/shipping-container-offices-for-sale' }, 'Closed-cell R-15/R-20 spray foam on steel stud framing', 'From $8,900', '2 to 3 weeks fabrication'],
+            [{ text: reefer20.title, href: `/inventory/${reefer20.id}` }, 'Insulated refrigerated box with cooling unit', reefer20.priceRange, '1 to 2 weeks for climate control builds'],
+            [{ text: reefer40.title, href: `/inventory/${reefer40.id}` }, 'Insulated refrigerated box, stainless interior', reefer40.priceRange, 'Your quote confirms timing'],
+          ],
+        },
+      },
+      {
+        h2: 'Why insulate a steel container',
+        paragraphs: [
+          'Steel heats up quickly in the sun and loses heat just as fast, and moisture can condense on bare metal walls and roofs. Insulation slows both effects, so the space stays more stable and usable for people, tools and stock.',
+          'Our 40ft high cube dry van, for example, includes 12 passive air vents to help limit condensation, but vents alone do not give you a comfortable workspace or protect temperature-sensitive goods.',
+        ],
+      },
+      {
+        h2: 'Spray-foam insulated containers for offices and workspaces',
+        paragraphs: [
+          `Our office units use closed-cell R-15/R-20 spray foam over steel stud framing, with a 100A or 200A sub-panel, LED lighting, commercial vinyl flooring and low-E dual-pane windows. The ${office20.title} has an estimated yard price of ${office20.priceRange}, and office units start from $8,900.`,
+          'Mini-split HVAC can be added, and our Houston and Newark fabrication bays also install steel doors, roll-up doors and electrical packages before the container ships. Browse the range on our [shipping container offices for sale](/shipping-container-offices-for-sale) page.',
+        ],
+      },
+      {
+        h2: 'Refrigerated containers for temperature-controlled storage',
+        paragraphs: [
+          'If you need to hold a set temperature for food distribution, craft beverages, agriculture or sensitive electronics, a refrigerated container is the better tool. Our climate control builds cover the range from -20°F deep freeze to +75°F ambient conditioning, with Carrier and ThermoKing refrigeration and digital telemetry.',
+          `A used 20ft cold storage unit costs ${reefer20.priceRange}, and the new 40ft high cube reefer costs ${reefer40.priceRange}. See every option on our [refrigerated shipping containers for sale](/refrigerated-shipping-containers-for-sale) page.`,
+        ],
+      },
+      {
+        h2: 'Power, HVAC and site planning',
+        list: [
+          'Office units need a power source for the 100A or 200A sub-panel, and a place for the HVAC condenser if you add mini-split cooling.',
+          'Refrigerated containers run on shore power. The new 40ft high cube reefer operates on 460V or 230V 3-phase power, so plan a matching supply before delivery.',
+          `Allow delivery space: a 20ft unit needs ${CLEARANCE_20} and a 40ft unit needs ${CLEARANCE_40}.`,
+          'Set the container on a level, firm base such as compacted gravel, piers or railroad ties under each corner.',
+        ],
+      },
+      {
+        h2: 'How to order',
+        numbered: [
+          'Tell us how you will use the space and the temperature you need to hold, if any.',
+          'Add the container or office unit to your quote with your delivery zip code.',
+          'We reply with a landed quote and the lead time for your build.',
+          'After you accept, we email payment details and schedule delivery once payment clears.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does an insulated shipping container cost?',
+        a: `Spray-foam insulated office units start from $8,900. A used 20ft refrigerated cold storage unit is ${reefer20.priceRange} and a new 40ft high cube reefer is ${reefer40.priceRange}. Delivery is extra.`,
+      },
+      {
+        q: 'What is the difference between an insulated container and a reefer?',
+        a: 'A spray-foam insulated container keeps a space more comfortable and is fitted out as an office or workshop, often with mini-split HVAC. A reefer has a built-in refrigeration unit that holds a set temperature, from deep freeze to ambient conditioning.',
+      },
+      {
+        q: 'What power does a refrigerated container need?',
+        a: 'Reefers need shore power to run the cooling unit. Our new 40ft high cube reefer operates on 460V or 230V 3-phase power, so have a matching supply ready at the drop site.',
+      },
+      {
+        q: 'How long does an insulated container take to build?',
+        a: 'Office units take 2 to 3 weeks of fabrication and climate control builds are ready in 1 to 2 weeks, plus delivery time from the depot that builds your unit. We confirm the schedule in your quote.',
+      },
+    ],
+    relatedIds: [office20.id, reefer20.id, reefer40.id],
+    relatedPages: ['shipping-container-offices-for-sale', 'refrigerated-shipping-containers-for-sale', 'shipping-container-prices'],
+  },
+];
+
+export const blogPath = (slug: string) => `/blog/${slug}`;
+export const getPost = (slug: string) => BLOG_POSTS.find((p) => p.slug === slug);
+
+export const wordCount = (post: BlogPost) => {
+  const parts: string[] = [...post.intro];
+  for (const s of post.sections) {
+    parts.push(s.h2, ...(s.paragraphs ?? []), ...(s.list ?? []), ...(s.numbered ?? []), ...(s.after ?? []));
+    if (s.table) parts.push(...s.table.head, ...s.table.rows.flat().map((c) => (typeof c === 'string' ? c : c.text)));
+  }
+  for (const f of post.faqs) parts.push(f.q, f.a);
+  return parts.join(' ').split(/\s+/).filter(Boolean).length;
+};
+export const readMinutes = (post: BlogPost) => Math.max(3, Math.round(wordCount(post) / 200));
+export const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });

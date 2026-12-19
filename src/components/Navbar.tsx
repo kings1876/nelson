@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home' },
   { to: '/inventory', label: 'Inventory', dropdown: true },
   { to: '/services', label: 'Services' },
+  { to: '/blog', label: 'Blog' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ];

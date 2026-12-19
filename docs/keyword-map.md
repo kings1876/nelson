@@ -15,7 +15,7 @@ This file lives in `docs/` and is never deployed.
 | 40ft | `/40ft-shipping-containers-for-sale` | 40 foot shipping container for sale (1.0K / 12) | 40' shipping container for sale (880 / 15), shipping containers for sale 40ft (480 / 15), 40 foot shipping containers for sale (390 / 14), 40ft shipping containers for sale (320 / 12), shipping container 40 ft for sale (320 / 11), 40 ft shipping containers for sale (260 / 6), high cube shipping container for sale (210 / 6) |
 | Refrigerated | `/refrigerated-shipping-containers-for-sale` | refrigerated shipping container for sale (480 / 20) | refrigerated shipping containers for sale (140 / 9), refrigerator shipping containers (140 / 8) |
 | Offices | `/shipping-container-offices-for-sale` | shipping container office (2.9K / 21) | shipping container office for sale (480 / 9), shipping container offices for sale (320 / 17) |
-| Homes | `/shipping-container-homes-for-sale` | shipping container home for sale (320 / 22) | 3 bedroom shipping container homes for sale (880 / 1), shipping container homes prices (390 / 2), shipping container homes for sale near me (210 / 23) |
+| Homes | `/shipping-container-homes-for-sale` | shipping container home for sale (320 / 22) | shipping container homes prices (390 / 2), shipping container homes for sale near me (210 / 23) |
 | Prices | `/shipping-container-prices` | shipping container sizes and prices (480 / 0) | 40 foot shipping container price (480 / 12), ship container price (390 / 0), shipping container homes prices (390 / 2) |
 | Near me | `/shipping-containers-for-sale-near-me` | shipping container for sale near me (1.6K / 24) | used shipping containers for sale near me (1.0K / 14), ship containers for sale near me (210 / 1) |
 | Houston | `/shipping-containers-for-sale-houston` | shipping containers for sale houston (390 / 3) | in houston (320 / 9), houston tx (210 / 7) |
@@ -49,3 +49,15 @@ This file lives in `docs/` and is never deployed.
 - Image alt text names the size, condition, type and "for sale".
 - Each landing page has a FAQPage and BreadcrumbList JSON-LD block, 3 FAQs, and internal links to related pages and the inventory.
 - No fabricated claims: prices, dimensions, dispatch times and coverage all come from the site's own data.
+
+## Blog (buying guides, transactional intent)
+
+Each post owns one primary keyword that no other page targets, so they do not compete with the landing pages. Every post links to the landing pages and products it supports, and those pages link back.
+
+| Post | URL | Primary keyword (vol / KD) | Secondary keywords | Supports |
+|---|---|---|---|---|
+| 3 Bedroom Shipping Container Homes for Sale | `/blog/3-bedroom-shipping-container-homes-for-sale` | 3 bedroom shipping container homes for sale (880 / 1) | 3 bedroom container home, multi-unit container home for sale | Container homes landing page |
+| Shipping Container Sheds for Sale | `/blog/shipping-container-sheds-for-sale` | shipping container sheds for sale (210 / 6) | metal shipping containers for sale (260 / 4), steel shipping containers for sale | 20ft landing page |
+| Insulated Shipping Containers for Sale | `/blog/insulated-shipping-containers-for-sale` | insulated shipping containers for sale (210 / 11) | insulated shipping container, spray foam shipping container | Offices and refrigerated landing pages |
+
+Next post ideas from the keyword research: shipping container home plans and designs (2.4K / 6 to 20, informational), 40 foot shipping container price (480 / 12), used vs one-trip containers.

@@ -29,6 +29,7 @@ export interface LandingPage {
   sections: LandingSection[];
   faqs: LandingFaq[];
   related: string[];
+  relatedPosts?: string[];
 }
 
 const c = (id: string) => {
@@ -113,6 +114,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['40ft-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+    relatedPosts: ['shipping-container-sheds-for-sale'],
   },
   {
     slug: '40ft-shipping-containers-for-sale',
@@ -214,6 +216,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['40ft-shipping-containers-for-sale', '20ft-shipping-containers-for-sale', 'shipping-container-prices'],
+    relatedPosts: ['insulated-shipping-containers-for-sale'],
   },
   {
     slug: 'shipping-container-offices-for-sale',
@@ -261,6 +264,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['shipping-container-homes-for-sale', '20ft-shipping-containers-for-sale', 'shipping-container-prices'],
+    relatedPosts: ['insulated-shipping-containers-for-sale'],
   },
   {
     slug: 'shipping-container-homes-for-sale',
@@ -272,7 +276,6 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: 'Container Homes · 20ft, 40ft & Multi-Unit',
     primaryKeyword: 'shipping container home for sale',
     keywords: [
-      '3 bedroom shipping container homes for sale',
       'shipping container homes prices',
       'shipping container homes for sale near me',
       'shipping container house for sale',
@@ -283,7 +286,7 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     itemsHeading: 'Container homes by size',
     buildGroups: ['20 ft Homes', '40 ft Homes', 'Multi-Unit Homes'],
-    threeBedroomHeading: '3 bedroom shipping container homes for sale',
+    threeBedroomHeading: 'Three-bedroom container home models',
     sections: [
       {
         h2: 'Shipping container homes prices',
@@ -306,7 +309,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
       {
         q: 'Do you have 3 bedroom shipping container homes for sale?',
-        a: 'Yes. The Hawthorne model is a two-story, three-bedroom home and the Marble Falls model is a three-bedroom stacked multi-unit build. Both are listed above with their starting prices and sleeping capacity.',
+        a: 'Yes. We list three 3 bedroom models: the Marble Falls, the Casey and the two-story Hawthorne. Each is shown above with its starting price and sleeping capacity, and our 3 bedroom container home guide compares them.',
       },
       {
         q: 'Do shipping container homes need a foundation?',
@@ -314,6 +317,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['shipping-container-offices-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-prices'],
+    relatedPosts: ['3-bedroom-shipping-container-homes-for-sale'],
   },
   {
     slug: 'shipping-container-prices',

@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, ChevronRight, MapPin } from 'lucide-react';
 import { CONTAINERS, CONTAINER_BUILDS, US_HUBS } from '../data/containers';
 import { LandingPage, getLanding, hubLanding, landingPath } from '../data/landing';
 import { productPath } from '../data/catalog';
+import { blogPath, getPost } from '../data/blog';
 import { ContainerCard } from '../components/ContainerCard';
 import { BuildCard } from '../components/BuildCard';
 import { useQuote } from '../context/QuoteContext';
@@ -98,6 +99,15 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
             {threeBedroom.length > 0 && (
               <div>
                 <h2 className="font-display font-bold text-2xl text-[#0A2342]">{page.threeBedroomHeading}</h2>
+                {page.relatedPosts?.[0] && (
+                  <p className="mt-2 text-sm text-[#4A5568]">
+                    Compare all three in our{' '}
+                    <Link href={blogPath(page.relatedPosts[0])} className="font-semibold text-[#0A2342] underline decoration-[#ED8936] underline-offset-2">
+                      3 bedroom container home buying guide
+                    </Link>
+                    .
+                  </p>
+                )}
                 <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {threeBedroom.map((b) => (
                     <BuildCard key={b.id} build={b} />
@@ -236,6 +246,16 @@ export const LandingView: React.FC<{ page: LandingPage }> = ({ page }) => {
                 <li key={slug}>
                   <Link href={landingPath(slug)} className="block px-4 py-3 bg-white/10 hover:bg-white/20 rounded-md">
                     {r.h1}
+                  </Link>
+                </li>
+              ) : null;
+            })}
+            {(page.relatedPosts ?? []).map((slug) => {
+              const p = getPost(slug);
+              return p ? (
+                <li key={slug}>
+                  <Link href={blogPath(slug)} className="block px-4 py-3 bg-white/10 hover:bg-white/20 rounded-md">
+                    Guide: {p.h1}
                   </Link>
                 </li>
               ) : null;

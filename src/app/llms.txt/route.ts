@@ -1,5 +1,6 @@
 import { LANDING_PAGES, landingPath } from '../../data/landing';
 import { US_HUBS } from '../../data/containers';
+import { BLOG_POSTS, blogPath } from '../../data/blog';
 import { EMAIL_ADDRESS, PHONE_DISPLAY, SITE_URL } from '../../data/contact';
 
 export const dynamic = 'force-static';
@@ -11,6 +12,7 @@ export function GET() {
   const depots = LANDING_PAGES.filter((p) => p.kind === 'city' || p.kind === 'near-me')
     .map((p) => `- [${p.h1}](${SITE_URL}${landingPath(p.slug)}): ${p.metaDescription}`)
     .join('\n');
+  const guides = BLOG_POSTS.map((p) => `- [${p.h1}](${SITE_URL}${blogPath(p.slug)}): ${p.metaDescription}`).join('\n');
   const hubs = US_HUBS.map((h) => `- ${h.city}, ${h.state}: ${h.portName}. Dispatch ${h.dispatchTime}. Serves ${h.coverageRadius}.`).join('\n');
 
   const body = `# US Container Solutions
@@ -23,6 +25,11 @@ We supply 20ft and 40ft dry van, high cube, refrigerated and open top containers
 
 - [Container inventory](${SITE_URL}/inventory): Used and new shipping containers for sale, filterable by size, condition and type.
 ${shop}
+
+## Buying guides
+
+- [Blog index](${SITE_URL}/blog): Shipping container buying guides.
+${guides}
 
 ## Depots and locations
 
