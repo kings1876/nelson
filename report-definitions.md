@@ -1,0 +1,14 @@
+# Saved report definitions
+
+## Blog report (saved 2026-12-19, run after every blog post or batch)
+
+Reuse this definition instead of re-interviewing. Pass the post slugs and publish date as arguments.
+
+- **Per post:** full URL, publish date, primary keyword (with monthly volume and KD), all supporting keywords, page it supports.
+- **On-page checks (live page):** title and description length, body words (excluding FAQs and product cards), internal links, FAQ count, structured data types, Lighthouse scores from a local build.
+- **Performance:** organic visits, impressions, average position, indexing status (source: Search Console) and quote enquiries (source: quote enquiries). Write "n/a" plus the source whenever there is no data. Never estimate traffic or leads.
+- **Keyword data:** Semrush Keyword Magic Tool, US database. Supporting keywords not researched are "n/a (Semrush, not pulled)".
+- **Cadence:** one-off after each publish; re-run monthly once Search Console is connected to fill the performance tab.
+- **Output:** chat summary first (three findings at most), then an XLSX (tabs: Summary, Posts, Keywords, On-page checks, Performance) and an HTML report page, saved in `docs/reports/`.
+
+Last run: 2026-12-19, three posts: 3-bedroom-shipping-container-homes-for-sale, shipping-container-sheds-for-sale, insulated-shipping-containers-for-sale. Outputs: `docs/reports/blog-report-2026-12-19.xlsx` and `.html`.
