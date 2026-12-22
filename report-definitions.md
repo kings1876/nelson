@@ -12,3 +12,5 @@ Reuse this definition instead of re-interviewing. Pass the post slugs and publis
 - **Output:** chat summary first (three findings at most), then an XLSX (tabs: Summary, Posts, Keywords, On-page checks, Performance) and an HTML report page, saved in `docs/reports/`.
 
 Last run: 2026-12-19, three posts: 3-bedroom-shipping-container-homes-for-sale, shipping-container-sheds-for-sale, insulated-shipping-containers-for-sale. Outputs: `docs/reports/blog-report-2026-12-19.xlsx` and `.html`.
+
+Last run: 2026-12-22, two posts: used-20ft-shipping-container-for-sale, refrigerated-shipping-containers-new-vs-used. Outputs: `docs/reports/blog-report-2026-12-22.xlsx` and `.html`.

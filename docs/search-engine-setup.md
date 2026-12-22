@@ -19,3 +19,8 @@ Removing the Google TXT record or the Bing CNAME can cancel verification. Do not
   `POST https://api.indexnow.org/IndexNow` with `host`, `key`, `keyLocation` and `urlList`.
 - Check Search Console "Pages" and "Performance" and Bing "Site Explorer" in a week; fill the Performance tab of the blog report from them.
 - An old 2021 sitemap entry (`http://uscontainersolutions.com/sitemap.xml`, "Couldn't fetch") still shows in Search Console. It can be removed from the Sitemaps page; it does no harm.
+
+## 22 December 2026 update
+
+- Sitemap resubmitted in Search Console (93 pages discovered); IndexNow sent for the 2 new posts and 6 related URLs (200 from both endpoints).
+- Google "Request indexing" hit the daily quota again, so these still need requesting: `/blog/used-20ft-shipping-container-for-sale`, `/blog/refrigerated-shipping-containers-new-vs-used`.
