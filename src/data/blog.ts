@@ -15,7 +15,15 @@ export interface BlogSection {
   numbered?: string[];
   table?: BlogTable;
   after?: string[];
+  image?: { src: string; alt: string; caption: string };
+  cta?: { heading: string; text: string; button: string; unit?: string };
 }
+
+export const slugifyHeading = (h: string) =>
+  h
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 export interface BlogFaq {
   q: string;
@@ -40,6 +48,7 @@ export interface BlogPost {
   faqs: BlogFaq[];
   relatedIds: string[]; // container or build ids shown as cards
   relatedPages: string[]; // landing page slugs
+  formUnits?: string[]; // options in the inline free-quote form
 }
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -171,6 +180,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedIds: [marble.id, casey.id, hawthorne.id, 'build-custom-container-home'],
     relatedPages: ['shipping-container-homes-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+    formUnits: [marble.title, casey.title, hawthorne.title, 'Custom build to my plan'],
   },
   {
     slug: 'shipping-container-sheds-for-sale',
@@ -227,7 +237,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'Which condition is right for a shed',
         paragraphs: [
           'Used wind & watertight containers are guaranteed leak-free for ground storage, which is all a shed needs. Used cargo worthy containers pass structural inspection and hold a valid CSC plate. One-trip containers make a single voyage from the factory and arrive with fresh paint and a factory lockbox.',
-          'For a shed that will sit on your property for years, wind & watertight is the sensible budget choice and one-trip is the best-looking one.',
+          'For a shed that will sit on your property for years, wind & watertight is the sensible budget choice and one-trip is the best-looking one. Our [used 20ft shipping container buying guide](/blog/used-20ft-shipping-container-for-sale) covers the grades and an inspection checklist.',
         ],
       },
       {
@@ -267,6 +277,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedIds: [used20.id, std20.id, used40.id],
     relatedPages: ['20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-prices'],
+    formUnits: [used20.title, std20.title, used40.title, 'Finished storage shed'],
   },
   {
     slug: 'insulated-shipping-containers-for-sale',
@@ -316,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: 'Refrigerated containers for temperature-controlled storage',
         paragraphs: [
           'If you need to hold a set temperature for food distribution, craft beverages, agriculture or sensitive electronics, a refrigerated container is the better tool. Our climate control builds cover the range from -20°F deep freeze to +75°F ambient conditioning, with Carrier and ThermoKing refrigeration and digital telemetry.',
-          `A used 20ft cold storage unit costs ${reefer20.priceRange}, and the new 40ft high cube reefer costs ${reefer40.priceRange}. See every option on our [refrigerated shipping containers for sale](/refrigerated-shipping-containers-for-sale) page.`,
+          `A used 20ft cold storage unit costs ${reefer20.priceRange}, and the new 40ft high cube reefer costs ${reefer40.priceRange}. See every option on our [refrigerated shipping containers for sale](/refrigerated-shipping-containers-for-sale) page, or read the [new vs used reefer comparison](/blog/refrigerated-shipping-containers-new-vs-used).`,
         ],
       },
       {
@@ -358,6 +369,224 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     relatedIds: [office20.id, reefer20.id, reefer40.id],
     relatedPages: ['shipping-container-offices-for-sale', 'refrigerated-shipping-containers-for-sale', 'shipping-container-prices'],
+    formUnits: [office20.title, reefer20.title, reefer40.title, 'Not sure yet, please advise'],
+  },
+  {
+    slug: 'used-20ft-shipping-container-for-sale',
+    metaTitle: 'Used 20ft Shipping Container for Sale: Prices and Grades',
+    metaDescription: `Buy a used 20ft shipping container for sale: ${used20.priceRange} yard price, grades explained, an inspection checklist and delivered quotes from 5 US hubs.`,
+    h1: 'Used 20ft Shipping Container for Sale: Prices, Grades and How to Buy',
+    category: 'Buying guide',
+    excerpt: `A used 20ft shipping container costs an estimated ${used20.priceRange} at the yard. Here is what each grade means, what to inspect, what delivery needs and how to get a landed price.`,
+    image: '/images/blog/used-20ft-container-hero.webp',
+    imageAlt: 'A used 20ft shipping container in navy blue on a concrete yard, ready for delivery',
+    published: '2026-12-22',
+    updated: '2026-12-22',
+    primaryKeyword: 'used 20ft shipping container for sale',
+    keywords: ['used 20 foot shipping container', 'used shipping container price', 'wind and watertight container', 'buy used shipping container'],
+    intro: [
+      `A used 20ft shipping container for sale costs an estimated ${used20.priceRange} at the yard for a wind & watertight unit, and ${std20.priceRange} for a new one-trip container. Freight is extra and depends on your delivery zip code, which is why we quote a landed price rather than a yard price.`,
+      'This guide explains the used grades, the checks that matter before you pay, what the delivery truck needs at your site and how to order. You can request a free delivered quote from this page at any point.',
+    ],
+    sections: [
+      {
+        h2: 'Used 20ft container prices',
+        paragraphs: [
+          'Prices below are estimated yard prices before delivery. Your quote adds freight from the closest of our five US hubs to your zip code.',
+        ],
+        table: {
+          caption: 'Estimated yard prices for 20ft and 40ft containers',
+          head: ['Container', 'Condition', 'Estimated yard price'],
+          rows: [
+            [{ text: used20.title, href: `/inventory/${used20.id}` }, 'Used, wind & watertight', used20.priceRange],
+            [{ text: std20.title, href: `/inventory/${std20.id}` }, 'New, one-trip', std20.priceRange],
+            [{ text: used40.title, href: `/inventory/${used40.id}` }, 'Used, cargo worthy (40ft)', used40.priceRange],
+          ],
+        },
+        after: ['For a full breakdown of what drives the price, see our [shipping container prices](/shipping-container-prices) guide.'],
+        cta: { heading: 'Want the delivered price, not the yard price?', text: 'Add the 20ft used container to your quote and enter your zip code. We reply in 2 business hours.', button: 'Quote this container', unit: used20.title },
+      },
+      {
+        h2: 'Used container grades explained',
+        paragraphs: [
+          'Used containers are sold in grades, and the grade tells you what the seller guarantees. Choose by how you will use the box:',
+        ],
+        list: [
+          'Wind & watertight: guaranteed leak-free for ground storage. This is the lowest-cost option and suits sheds, job-site storage and farm use.',
+          'Cargo worthy: passed structural inspection and holds a valid CSC plate, so it is fit for shipping cargo.',
+          'One-trip: made a single voyage from the factory, with fresh paint and a factory lockbox. It is the best-looking option for a visible spot.',
+        ],
+        image: {
+          src: '/images/blog/container-inspection-interior.webp',
+          alt: 'Open doors of a shipping container showing a clean interior and plywood floor during inspection',
+          caption: 'Check the interior floor, walls and door seals before you accept delivery.',
+        },
+      },
+      {
+        h2: 'Used container inspection checklist',
+        numbered: [
+          'Look at the roof and the seams for rust-through, pooling dents or patched holes. Surface rust is cosmetic, holes are not.',
+          'Close the doors and look for daylight along the seals and hinges. A wind & watertight unit should show none.',
+          'Check the floor for soft spots, stains or rot, especially near the doors.',
+          'Check that both doors open and lock freely, and that the locking bars and handles turn.',
+          'Check the four corner castings and the base rails for cracks or heavy damage.',
+        ],
+        after: ['Every unit we sell is graded and the door seals are lubricated and alignment tested before dispatch. If anything on delivery does not match the grade you ordered, tell us right away.'],
+      },
+      {
+        h2: 'Delivery and site requirements',
+        paragraphs: [
+          `The truck needs room to tilt and slide the container off. A 20ft container needs ${CLEARANCE_20} at the drop spot. Standard in-stock units typically deliver within 2 to 5 business days.`,
+          'You do not need a full slab. Firm, level compacted gravel, concrete piers or railroad ties under each corner are enough to keep the doors aligned and keep moisture from pooling. If you want to turn the box into a workshop, read our guide to [container sheds for sale](/blog/shipping-container-sheds-for-sale).',
+        ],
+        image: {
+          src: '/images/blog/container-yard-delivery.webp',
+          alt: 'Stacked shipping containers in a container terminal at sunset, awaiting dispatch to buyers',
+          caption: 'Units dispatch from the hub closest to your delivery address.',
+        },
+      },
+      {
+        h2: 'How to order a used 20ft container',
+        numbered: [
+          'Choose the grade and size, or add it to your quote straight from this page.',
+          'Enter your delivery zip code.',
+          'We reply with a landed quote, freight included.',
+          'After you accept, we email payment details, and delivery is scheduled once payment clears.',
+        ],
+        after: ['Prefer to compare sizes first? See all [20ft shipping containers for sale](/20ft-shipping-containers-for-sale) or check [containers for sale near you](/shipping-containers-for-sale-near-me).'],
+        cta: { heading: 'Ready to order?', text: 'Send your zip code and we will price delivery from the closest hub.', button: 'Get a free quote', unit: used20.title },
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does a used 20ft shipping container cost?',
+        a: `A used wind & watertight 20ft container has an estimated yard price of ${used20.priceRange}. A new one-trip unit is ${std20.priceRange}. Delivery is extra, so request a quote with your zip code for a landed price.`,
+      },
+      {
+        q: 'What does wind and watertight mean?',
+        a: 'Wind & watertight means the container is guaranteed leak-free for ground storage. It is the budget grade and is a good fit for sheds, tools and equipment storage.',
+      },
+      {
+        q: 'How long does delivery take?',
+        a: 'Standard in-stock containers typically deliver within 2 to 5 business days. Delivery is scheduled once your payment clears.',
+      },
+      {
+        q: 'How much space does the delivery truck need?',
+        a: `A 20ft container needs ${CLEARANCE_20}.`,
+      },
+    ],
+    relatedIds: [used20.id, std20.id, used40.id],
+    relatedPages: ['20ft-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+    formUnits: [used20.title, std20.title, used40.title, 'Not sure yet, please advise'],
+  },
+  {
+    slug: 'refrigerated-shipping-containers-new-vs-used',
+    metaTitle: 'Refrigerated Shipping Containers: New vs Used Costs',
+    metaDescription: `Refrigerated shipping containers explained: used 20ft from ${reefer20.priceRange.split(' ')[0]}, new 40ft from ${reefer40.priceRange.split(' ')[0]}. Compare costs, power needs and how to choose.`,
+    h1: 'Refrigerated Shipping Containers: New vs Used, Costs and How to Choose',
+    category: 'Buyer comparison',
+    excerpt: `Refrigerated shipping containers range from ${reefer20.priceRange.split(' ')[0]} for a used 20ft to ${reefer40.priceRange.split(' ')[0]} for a new 40ft high cube. Compare cost, power needs and fit before you buy.`,
+    image: '/images/blog/refrigerated-container-hero.webp',
+    imageAlt: 'A white refrigerated shipping container with a ThermoKing cooling unit on a port yard',
+    published: '2026-12-22',
+    updated: '2026-12-22',
+    primaryKeyword: 'refrigerated shipping containers',
+    keywords: ['refrigerator shipping containers', 'reefer container', 'cold storage container', 'new vs used reefer'],
+    intro: [
+      `Refrigerated shipping containers, also called reefers, are insulated steel boxes with a built-in cooling unit. We sell a used 20ft cold storage unit at ${reefer20.priceRange} and a new 40ft high cube reefer at ${reefer40.priceRange}, both estimated yard prices before delivery.`,
+      'Which one is right depends on how much you need to store, how long you will run it and what power you can supply. This guide compares them side by side, covers the running requirements and shows how to get a delivered quote.',
+    ],
+    sections: [
+      {
+        h2: 'New vs used refrigerated containers compared',
+        table: {
+          caption: 'Refrigerated shipping containers compared',
+          head: ['Unit', 'Condition', 'Estimated yard price', 'Interior floor'],
+          rows: [
+            [{ text: reefer20.title, href: `/inventory/${reefer20.id}` }, 'Used, PTI tested', reefer20.priceRange, 'T-bar aluminum airflow deck'],
+            [{ text: reefer40.title, href: `/inventory/${reefer40.id}` }, 'New', reefer40.priceRange, 'Stainless steel interior'],
+          ],
+        },
+        after: ['Prices are estimates before delivery. A quote with your zip code gives the landed price.'],
+        cta: { heading: 'Compare reefer prices for your zip code', text: 'Tell us which unit you are considering and we send a landed quote.', button: 'Quote a reefer', unit: reefer20.title },
+      },
+      {
+        h2: 'When a used reefer makes sense',
+        paragraphs: [
+          `The ${reefer20.title} is the compact, lower-cost route. It is PTI tested, uses 4 inch polyurethane foam insulation that holds temperature for 24 hours or more unpowered, and has heavy-duty cam-lock doors with an emergency interior safety release.`,
+          'That makes it a good fit for restaurants, breweries and seasonal harvest storage, where you need dependable cold in a small footprint and a lower upfront cost.',
+        ],
+        image: {
+          src: '/images/blog/reefer-cooling-unit.webp',
+          alt: 'Close view of a reefer shipping container showing the ThermoKing refrigeration unit and digital display',
+          caption: 'The refrigeration unit sits at the front of the container and needs shore power to run.',
+        },
+      },
+      {
+        h2: 'When to buy a new 40ft reefer',
+        paragraphs: [
+          `The ${reefer40.title} is built for higher volume. It has a stainless steel interior, PTI-certified machinery, and works from -20°F to +75°F with ThermoKing or Carrier units. It runs on 460V or 230V 3-phase power.`,
+          'Choose new when you will run the unit daily, store food or pharmaceutical products, or want the longest service life before you need to think about refrigeration repairs.',
+        ],
+      },
+      {
+        h2: 'Power, site and running requirements',
+        list: [
+          'Reefers need shore power. Match the 460V or 230V 3-phase supply to the unit before delivery.',
+          `Plan delivery space: a 20ft unit needs ${CLEARANCE_20}, and a 40ft unit needs ${CLEARANCE_40}.`,
+          'Set the container on a level, firm base such as compacted gravel, piers or railroad ties under each corner.',
+          'Keep air space around the cooling unit so it can breathe.',
+        ],
+        image: {
+          src: '/images/blog/reefer-controller-display.webp',
+          alt: 'Reefer controller display panels used to set and monitor the container temperature',
+          caption: 'The controller sets the temperature, defrost cycle and alarms.',
+        },
+      },
+      {
+        h2: 'Repairs and spare parts',
+        paragraphs: [
+          'Refrigeration units are the part of a reefer that wears. We stock reefer parts including compressors, controllers, transducers and fan motors, so you can keep a unit running. Browse the full range on our [reefer parts](/inventory#reefer-parts) page and in the [refrigerated containers for sale](/refrigerated-shipping-containers-for-sale) section.',
+        ],
+        image: {
+          src: '/images/blog/reefer-pressure-transducer.webp',
+          alt: 'A pressure transducer, a common replacement sensor for refrigerated container units',
+          caption: 'Sensors such as pressure transducers are common replacement parts.',
+        },
+      },
+      {
+        h2: 'How to order a refrigerated container',
+        numbered: [
+          'Tell us what you will store and the temperature you need to hold.',
+          'Add the reefer to your quote with your delivery zip code.',
+          'We reply with a landed quote.',
+          'After you accept, we email payment details and schedule delivery once payment clears.',
+        ],
+        after: ['Not sure whether you need a reefer or an insulated box? Read our guide to [insulated shipping containers](/blog/insulated-shipping-containers-for-sale).'],
+        cta: { heading: 'Ready for a quote?', text: 'Send your zip code and temperature needs and we will recommend the right unit.', button: 'Get a free quote', unit: reefer40.title },
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much do refrigerated shipping containers cost?',
+        a: `A used 20ft refrigerated cold storage unit is ${reefer20.priceRange}. A new 40ft high cube reefer is ${reefer40.priceRange}. These are estimated yard prices; delivery is extra.`,
+      },
+      {
+        q: 'What power does a reefer container need?',
+        a: 'Reefers need shore power. Our new 40ft high cube reefer operates on 460V or 230V 3-phase power, so have a matching supply ready at the drop site.',
+      },
+      {
+        q: 'What temperature range can a reefer hold?',
+        a: 'Our new 40ft high cube reefer is rated from -20°F to +75°F, with ThermoKing or Carrier refrigeration units.',
+      },
+      {
+        q: 'Is a used reefer a good buy?',
+        a: 'A used PTI-tested reefer is a lower-cost way into cold storage and suits restaurants, breweries and seasonal harvest storage. Buy new when you will run the unit daily or need a stainless steel interior.',
+      },
+    ],
+    relatedIds: [reefer20.id, reefer40.id],
+    relatedPages: ['refrigerated-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+    formUnits: [reefer20.title, reefer40.title, 'Not sure yet, please advise'],
   },
 ];
 

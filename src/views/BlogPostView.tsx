@@ -1,7 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { BLOG_POSTS, BlogPost, BlogSection, TableCell, blogPath, formatDate, readMinutes } from '../data/blog';
+import { BLOG_POSTS, BlogPost, BlogSection, TableCell, blogPath, formatDate, readMinutes, slugifyHeading } from '../data/blog';
+import { BlogQuoteForm } from '../components/BlogQuoteForm';
 import { CONTAINERS, CONTAINER_BUILDS } from '../data/containers';
 import { getLanding, landingPath } from '../data/landing';
 import { ContainerCard } from '../components/ContainerCard';
@@ -42,7 +43,7 @@ function Cell({ cell }: { cell: TableCell }) {
 function Section({ s }: { s: BlogSection }) {
   return (
     <section className="mt-10">
-      <h2 className="font-display font-bold text-2xl text-[#0A2342] text-balance">{s.h2}</h2>
+      <h2 id={slugifyHeading(s.h2)} className="font-display font-bold text-2xl text-[#0A2342] text-balance scroll-mt-24">{s.h2}</h2>
       {s.paragraphs?.map((p) => (
         <p key={p} className="mt-3 text-[#4A5568] leading-relaxed">
           <Inline text={p} />
@@ -104,6 +105,25 @@ function Section({ s }: { s: BlogSection }) {
           <Inline text={p} />
         </p>
       ))}
+      {s.image && (
+        <figure className="mt-6">
+          <div className="aspect-[16/9] w-full rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+            <ResilientImage src={s.image.src} alt={s.image.alt} fallbackLabel={s.image.alt} className="w-full h-full object-cover" sizes="(min-width: 768px) 768px, 100vw" />
+          </div>
+          <figcaption className="mt-2 text-xs text-slate-500">{s.image.caption}</figcaption>
+        </figure>
+      )}
+      {s.cta && (
+        <aside className="mt-6 rounded-lg bg-[#FFF7ED] border border-[#ED8936] p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex-1">
+            <p className="font-display font-bold text-[#0A2342]">{s.cta.heading}</p>
+            <p className="mt-1 text-sm text-[#4A5568]">{s.cta.text}</p>
+          </div>
+          <QuoteButton unit={s.cta.unit} className="px-5 py-3 bg-[#ED8936] hover:bg-[#dd7824] text-[#0A2342] text-sm font-semibold rounded-md cursor-pointer shrink-0">
+            {s.cta.button}
+          </QuoteButton>
+        </aside>
+      )}
     </section>
   );
 }
@@ -160,6 +180,24 @@ export const BlogPostView: React.FC<{ post: BlogPost }> = ({ post }) => {
             ))}
           </div>
 
+          <nav aria-label="In this guide" className="mt-8 rounded-lg bg-white border border-slate-200 p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">In this guide</p>
+            <ol className="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm list-decimal pl-5 marker:text-[#ED8936]">
+              {post.sections.map((s) => (
+                <li key={s.h2}>
+                  <a href={`#${slugifyHeading(s.h2)}`} className="text-[#0A2342] hover:underline">
+                    {s.h2}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="#free-quote" className="font-semibold text-[#B45309] hover:underline">
+                  Get a free quote
+                </a>
+              </li>
+            </ol>
+          </nav>
+
           {post.sections.map((s) => (
             <Section key={s.h2} s={s} />
           ))}
@@ -176,6 +214,15 @@ export const BlogPostView: React.FC<{ post: BlogPost }> = ({ post }) => {
                 ))}
               </div>
             </section>
+          )}
+
+          {post.formUnits && (
+            <BlogQuoteForm
+              unitOptions={post.formUnits}
+              source={post.slug}
+              heading="Get your free delivered quote"
+              intro="Tell us the unit and your delivery zip code. We reply within 2 business hours with a landed price, freight included. No obligation."
+            />
           )}
 
           <section className="mt-12">

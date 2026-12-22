@@ -75,7 +75,6 @@ export const LANDING_PAGES: LandingPage[] = [
       '20 foot shipping container for sale near me',
       '20ft shipping container for sale near me',
       '20 foot shipping containers for sale',
-      '20ft used shipping container for sale',
     ],
     intro: [
       'Looking for a 20ft shipping container for sale? We stock new one-trip and used 20 foot containers at five US hubs and deliver to your site by tilt-bed truck. Every unit is graded and priced up front, so you can compare a one-trip container with a used wind & watertight unit before you request a quote.',
@@ -114,7 +113,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['40ft-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
-    relatedPosts: ['shipping-container-sheds-for-sale'],
+    relatedPosts: ['used-20ft-shipping-container-for-sale', 'shipping-container-sheds-for-sale'],
   },
   {
     slug: '40ft-shipping-containers-for-sale',
@@ -180,7 +179,7 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Refrigerated Shipping Containers for Sale',
     eyebrow: 'Reefer Containers · Cold Storage',
     primaryKeyword: 'refrigerated shipping container for sale',
-    keywords: ['refrigerated shipping containers for sale', 'refrigerator shipping containers', 'used refrigerated shipping containers for sale'],
+    keywords: ['refrigerated shipping containers for sale', 'used refrigerated shipping containers for sale'],
     intro: [
       'A refrigerated shipping container, often called a reefer, is an insulated container with a built-in cooling unit. We sell refrigerated shipping containers for sale in new and used condition for food storage, cold chain logistics and temperature controlled stock.',
       `Our ${reefer40.title} has a stainless steel interior, a food-grade airflow floor and a ThermoKing or Carrier refrigeration unit rated from -20°F to +75°F. For smaller jobs, the ${reefer20.title} gives you dependable cold storage in a 20ft footprint.`,
@@ -216,7 +215,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['40ft-shipping-containers-for-sale', '20ft-shipping-containers-for-sale', 'shipping-container-prices'],
-    relatedPosts: ['insulated-shipping-containers-for-sale'],
+    relatedPosts: ['refrigerated-shipping-containers-new-vs-used', 'insulated-shipping-containers-for-sale'],
   },
   {
     slug: 'shipping-container-offices-for-sale',
