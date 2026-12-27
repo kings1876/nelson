@@ -131,7 +131,6 @@ export const LANDING_PAGES: LandingPage[] = [
       '40ft shipping containers for sale',
       'shipping container 40 ft for sale',
       '40 ft shipping containers for sale',
-      'high cube shipping container for sale',
     ],
     intro: [
       'Need a 40 foot shipping container for sale? Our 40ft range covers standard cargo worthy containers, 40ft high cube units, refrigerated reefers and open top containers for tall or heavy equipment. We deliver nationwide from five US hubs.',
@@ -169,6 +168,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['20ft-shipping-containers-for-sale', 'refrigerated-shipping-containers-for-sale', 'shipping-container-prices'],
+    relatedPosts: ['high-cube-shipping-container-for-sale'],
   },
   {
     slug: 'refrigerated-shipping-containers-for-sale',
@@ -275,7 +275,6 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: 'Container Homes · 20ft, 40ft & Multi-Unit',
     primaryKeyword: 'shipping container home for sale',
     keywords: [
-      'shipping container homes prices',
       'shipping container homes for sale near me',
       'shipping container house for sale',
     ],
@@ -316,7 +315,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['shipping-container-offices-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-prices'],
-    relatedPosts: ['3-bedroom-shipping-container-homes-for-sale'],
+    relatedPosts: ['shipping-container-homes-prices', '3-bedroom-shipping-container-homes-for-sale'],
   },
   {
     slug: 'shipping-container-prices',
@@ -327,7 +326,7 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Shipping Container Sizes and Prices',
     eyebrow: 'Price Guide · 20ft & 40ft',
     primaryKeyword: 'shipping container sizes and prices',
-    keywords: ['40 foot shipping container price', 'ship container price', 'shipping container homes prices', 'shipping container price'],
+    keywords: ['40 foot shipping container price', 'ship container price', 'shipping container price'],
     intro: [
       'This shipping container price guide shows our estimated yard prices for 20ft and 40ft containers in new, used, refrigerated and open top versions. Prices reflect regional yard pickup before delivery is calculated.',
       `A 40 foot shipping container price starts around ${used40.priceRange} for a used cargo worthy unit. A used 20ft container starts around ${used20.priceRange}. Condition grade, size and type are the three things that move the price most.`,

@@ -76,6 +76,11 @@ const hc40 = container('40ft-hc-onetrip');
 const reefer20 = container('20ft-reefer-used');
 const reefer40 = container('40ft-reefer-new');
 const office20 = container('20ft-custom-office');
+const abilene = build('build-abilene-model');
+const cleveland = build('build-cleveland-model');
+const evergreen = build('build-evergreen-model');
+const elgin = build('build-elgin-model');
+const redwood = build('build-redwood-model');
 
 const CLEARANCE_20 = '60 feet of straight-line clearance, 12 feet of width and 14 feet of overhead clearance';
 const CLEARANCE_40 = '100 to 110 feet of straight clearance, 12 feet of width and 14 feet of overhead clearance';
@@ -91,7 +96,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: hawthorne.image,
     imageAlt: `The Hawthorne Model, a two-story 3 bedroom shipping container home for sale`,
     published: '2026-12-19',
-    updated: '2026-12-19',
+    updated: '2026-12-27',
     primaryKeyword: '3 bedroom shipping container homes for sale',
     keywords: ['3 bedroom container home', 'three bedroom shipping container home price', 'multi-unit container home for sale'],
     intro: [
@@ -119,7 +124,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           `The Marble Falls is the lowest-cost way into a 3 bedroom container home. At ${price(marble)} it stacks a 20 ft container on a 40 ft container, and it is listed as sleeping two, so it suits a couple who want extra bedrooms for guests, an office or a studio.`,
           `The Casey is the largest standard model and sleeps six, which makes it the natural pick for a family. The Hawthorne is the two-story option and sleeps four. It costs the most at ${price(hawthorne)}, and it is the one to look at if you want a modern two-story design.`,
-          'Bedroom count and sleeping capacity are not the same thing, so match the sleeping figure to how many people will really live there before you compare prices.',
+          'To compare every size, see [shipping container homes prices](/blog/shipping-container-homes-prices). Bedroom count and sleeping capacity are not the same thing, so match the sleeping figure to how many people will really live there before you compare prices.',
         ],
       },
       {
@@ -381,7 +386,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/used-20ft-container-hero.webp',
     imageAlt: 'A used 20ft shipping container in navy blue on a concrete yard, ready for delivery',
     published: '2026-12-22',
-    updated: '2026-12-22',
+    updated: '2026-12-27',
     primaryKeyword: 'used 20ft shipping container for sale',
     keywords: ['used 20 foot shipping container', 'used shipping container price', 'wind and watertight container', 'buy used shipping container'],
     intro: [
@@ -453,7 +458,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'We reply with a landed quote, freight included.',
           'After you accept, we email payment details, and delivery is scheduled once payment clears.',
         ],
-        after: ['Prefer to compare sizes first? See all [20ft shipping containers for sale](/20ft-shipping-containers-for-sale) or check [containers for sale near you](/shipping-containers-for-sale-near-me).'],
+        after: ['Prefer to compare sizes first? Need more height? See the [high cube container guide](/blog/high-cube-shipping-container-for-sale). See all [20ft shipping containers for sale](/20ft-shipping-containers-for-sale) or check [containers for sale near you](/shipping-containers-for-sale-near-me).'],
         cta: { heading: 'Ready to order?', text: 'Send your zip code and we will price delivery from the closest hub.', button: 'Get a free quote', unit: used20.title },
       },
     ],
@@ -587,6 +592,191 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedIds: [reefer20.id, reefer40.id],
     relatedPages: ['refrigerated-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
     formUnits: [reefer20.title, reefer40.title, 'Not sure yet, please advise'],
+  },
+  {
+    slug: 'high-cube-shipping-container-for-sale',
+    metaTitle: 'High Cube Shipping Container for Sale: 40ft Price and Size',
+    metaDescription: `High cube shipping container for sale: our 40ft one-trip unit is ${hc40.priceRange} before delivery. See dimensions, uses and site needs, then get a free quote.`,
+    h1: 'High Cube Shipping Container for Sale (40ft)',
+    category: 'Buying guide',
+    excerpt: `A 40ft high cube gives you one extra foot of height. Ours is a one-trip unit at an estimated ${hc40.priceRange}. See the size, the best uses and how to order.`,
+    image: '/images/blog/high-cube-container-hero.webp',
+    imageAlt: 'A 40ft high cube shipping container for sale with one door open showing the tall interior',
+    published: '2026-12-27',
+    updated: '2026-12-27',
+    primaryKeyword: 'high cube shipping container for sale',
+    keywords: ['40ft high cube container', 'high cube container dimensions', 'one-trip high cube container', '9 foot 6 shipping container'],
+    intro: [
+      `Looking for a high cube shipping container for sale? Our 40ft high cube dry van is a one-trip unit with an estimated yard price of ${hc40.priceRange}. Delivery is extra and depends on your zip code, so we quote a landed price.`,
+      'A high cube is one foot taller than a standard container. This guide covers the measurements, when the extra height is worth paying for, what the truck needs at your site and how to order.',
+    ],
+    sections: [
+      {
+        h2: '40ft high cube container size and price',
+        table: {
+          caption: '40ft high cube compared with a 40ft standard container',
+          head: ['Specification', '40ft high cube (one-trip)', '40ft standard (used, cargo worthy)'],
+          rows: [
+            ['Estimated yard price', hc40.priceRange, used40.priceRange],
+            ['Outside dimensions', hc40.dimensionsExt, used40.dimensionsExt],
+            ['Inside dimensions', hc40.dimensionsInt, used40.dimensionsInt],
+            ['Cubic capacity', hc40.cubicCapacity, used40.cubicCapacity],
+            ['Maximum payload', hc40.weightCapacity, used40.weightCapacity],
+          ],
+        },
+        after: [`Order the [${hc40.title}](/inventory/${hc40.id}) or the [${used40.title}](/inventory/${used40.id}) online.`],
+        cta: { heading: 'Get the delivered price for your zip code', text: 'We add freight from the closest of our five US hubs and reply within 2 business hours.', button: 'Quote a high cube', unit: hc40.title },
+      },
+      {
+        h2: 'When the extra foot is worth it',
+        list: [
+          'Tall pallet racking or machinery that will not clear a standard door.',
+          'Offices, workshops and shops, where insulation and a ceiling take up height.',
+          'Bulky, light stock, where you run out of volume before you run out of weight.',
+        ],
+        after: ['If none of these apply, a standard unit costs less and is enough. Compare both on our [40ft shipping containers for sale](/40ft-shipping-containers-for-sale) page.'],
+      },
+      {
+        h2: 'Converting a container into a workspace',
+        paragraphs: [
+          'Our Houston and Newark fabrication bays install steel doors, roll-up doors, windows, insulation and electrical packages before the container ships. Ready-fitted office units start from $8,900 and take 2 to 3 weeks to build. See [shipping container offices for sale](/shipping-container-offices-for-sale).',
+        ],
+        image: {
+          src: '/images/blog/container-office-conversion.webp',
+          alt: 'A shipping container converted into a site office with glazed door and windows',
+          caption: 'A container fitted out as a site office.',
+        },
+      },
+      {
+        h2: 'Shops and pop-up retail',
+        paragraphs: [
+          'Containers also make compact retail and food counters, with a side hatch that closes and locks overnight. Tell us the openings you need when you request a quote.',
+        ],
+        image: {
+          src: '/images/blog/container-popup-shop-conversion.webp',
+          alt: 'A navy shipping container converted into a pop-up retail shop with an open side hatch',
+          caption: 'A side-opening retail conversion.',
+        },
+      },
+      {
+        h2: 'Delivery clearance and site base',
+        paragraphs: [
+          `A 40ft container needs ${CLEARANCE_40} at the drop site. A high cube is 9 feet 6 inches tall, so check bridges, wires and tree limbs on the route and tell us about tight access.`,
+          'Set it on firm, level compacted gravel, concrete piers or railroad ties under each corner. Standard in-stock units typically deliver within 2 to 5 business days.',
+        ],
+      },
+      {
+        h2: 'How to order',
+        numbered: [
+          'Add the high cube to your quote, or use the form below.',
+          'Enter your delivery zip code.',
+          'We reply with a landed quote, freight included.',
+          'After you accept, we email payment details and schedule delivery once payment clears.',
+        ],
+        after: ['Comparing smaller sizes? Read the [used 20ft container buying guide](/blog/used-20ft-shipping-container-for-sale).'],
+        cta: { heading: 'Ready to order a high cube?', text: 'Send your zip code and we will price it delivered.', button: 'Get a free quote', unit: hc40.title },
+      },
+    ],
+    faqs: [
+      { q: 'How much does a 40ft high cube shipping container cost?', a: `Our one-trip 40ft high cube has an estimated yard price of ${hc40.priceRange}. Delivery is extra and depends on your zip code.` },
+      { q: 'What are the dimensions of a 40ft high cube container?', a: `Outside it measures ${hc40.dimensionsExt}. Inside it measures ${hc40.dimensionsInt}, with ${hc40.cubicCapacity} of capacity.` },
+      { q: 'What is the difference between high cube and standard?', a: 'A high cube is 9 feet 6 inches tall outside, one foot taller than a standard container. The length and width are the same.' },
+      { q: 'Does a high cube need more space for delivery?', a: `The ground space matches any 40ft unit: ${CLEARANCE_40}. Check overhead obstructions on the route because the box is taller.` },
+    ],
+    relatedIds: [hc40.id, used40.id, office20.id],
+    relatedPages: ['40ft-shipping-containers-for-sale', 'shipping-container-offices-for-sale', 'shipping-container-prices'],
+    formUnits: [hc40.title, used40.title, 'Office or custom conversion', 'Not sure yet, please advise'],
+  },
+  {
+    slug: 'shipping-container-homes-prices',
+    metaTitle: 'Shipping Container Homes Prices: 20ft to 3 Bedroom Models',
+    metaDescription: `Shipping container homes prices from ${price(abilene)}: compare 20ft, 40ft and three bedroom models, see what is not included and get a free delivered quote.`,
+    h1: 'Shipping Container Homes Prices',
+    category: 'Price guide',
+    excerpt: `Shipping container homes prices on our lineup start at ${price(abilene)} for a 20ft model and ${price(evergreen)} for a two bedroom 40ft home. Compare models and the costs to add.`,
+    image: '/images/blog/container-home-prices-hero.webp',
+    imageAlt: 'The Elgin Model shipping container home with a covered timber deck and fire pit',
+    published: '2026-12-27',
+    updated: '2026-12-27',
+    primaryKeyword: 'shipping container homes prices',
+    keywords: ['shipping container home cost', '20ft container home price', '2 bedroom container home price', 'container house prices'],
+    intro: [
+      `Shipping container homes prices on our lineup start at ${price(abilene)} for a 20ft home. Two bedroom 40ft homes start at ${price(evergreen)}, and three bedroom multi-unit homes start at ${price(marble)}. These are starting prices before delivery and site work.`,
+      'Below you can compare models by size, see which costs sit outside the home price and send us your zip code for a delivered quote.',
+    ],
+    sections: [
+      {
+        h2: 'Container home prices by model',
+        table: {
+          caption: 'Starting prices for selected shipping container home models',
+          head: ['Model', 'Size and bedrooms', 'Sleeps', 'Starting price'],
+          rows: [
+            [{ text: abilene.title, href: `/inventory/${abilene.id}` }, '20ft home', String(abilene.sleeps), price(abilene)],
+            [{ text: cleveland.title, href: `/inventory/${cleveland.id}` }, '20ft, 1 bedroom', String(cleveland.sleeps), price(cleveland)],
+            [{ text: evergreen.title, href: `/inventory/${evergreen.id}` }, '40ft, 2 bedrooms', String(evergreen.sleeps), price(evergreen)],
+            [{ text: redwood.title, href: `/inventory/${redwood.id}` }, '2 bedrooms', String(redwood.sleeps), price(redwood)],
+            [{ text: elgin.title, href: `/inventory/${elgin.id}` }, '40ft, 2 bedrooms', String(elgin.sleeps), price(elgin)],
+            [{ text: marble.title, href: `/inventory/${marble.id}` }, '40ft plus 20ft, 3 bedrooms', String(marble.sleeps), price(marble)],
+            [{ text: casey.title, href: `/inventory/${casey.id}` }, 'Multi-unit, 3 bedrooms', String(casey.sleeps), price(casey)],
+          ],
+        },
+        after: ['See every model on our [shipping container homes for sale](/shipping-container-homes-for-sale) page.'],
+        cta: { heading: 'Want a delivered price on a model?', text: 'Send your zip code and the model you like. We reply within 2 business hours.', button: 'Quote a home', unit: evergreen.title },
+      },
+      {
+        h2: '20ft container homes: the entry point',
+        paragraphs: [
+          `The [${cleveland.title}](/inventory/${cleveland.id}) is an open-plan 20ft home with a sliding glass entry door, one bedroom and room for two, from ${price(cleveland)}. It suits a guest house, a rental or a first build on a small lot.`,
+        ],
+        image: {
+          src: '/images/blog/one-bedroom-container-home.webp',
+          alt: 'A one bedroom 20ft shipping container home with sliding glass doors and a roof awning',
+          caption: `${cleveland.title}, a 20ft one bedroom home.`,
+        },
+      },
+      {
+        h2: 'Two bedroom 40ft homes',
+        paragraphs: [
+          `Two bedroom models start at ${price(evergreen)} with the [${evergreen.title}](/inventory/${evergreen.id}), which sleeps up to four. The [${redwood.title}](/inventory/${redwood.id}) is priced from ${price(redwood)} and the [${elgin.title}](/inventory/${elgin.id}) from ${price(elgin)}.`,
+        ],
+        image: {
+          src: '/images/blog/two-bedroom-container-home.webp',
+          alt: 'A long two bedroom shipping container home with glass doors and an outdoor seating area',
+          caption: `${redwood.title}, a two bedroom home.`,
+        },
+      },
+      {
+        h2: 'Three bedroom multi-unit homes',
+        paragraphs: [
+          `Three bedrooms take more than one container. Compare the layouts in our guide to [3 bedroom shipping container homes for sale](/blog/3-bedroom-shipping-container-homes-for-sale). The [${casey.title}](/inventory/${casey.id}) sleeps ${casey.sleeps} and starts at ${price(casey)}.`,
+        ],
+        image: {
+          src: '/images/blog/three-bedroom-container-home.webp',
+          alt: 'A two story three bedroom shipping container home in dark blue with a roof deck',
+          caption: `${casey.title}, a three bedroom multi-unit home.`,
+        },
+      },
+      {
+        h2: 'Costs the starting price does not include',
+        list: [
+          'Delivery from the closest of our five US depots',
+          'A foundation or piers on a level, stable base',
+          'Water, power and sewer or septic connections',
+          'Permits and inspections required by your county or city',
+        ],
+        after: ['Rules for container homes differ between cities and counties, so confirm your lot allows one before you order.'],
+        cta: { heading: 'Have a plan of your own?', text: 'Describe the layout you want and we will quote a custom build.', button: 'Request a custom quote', unit: 'Custom Container Home' },
+      },
+    ],
+    faqs: [
+      { q: 'How much does a shipping container home cost?', a: `Our 20ft homes start at ${price(abilene)}, two bedroom 40ft homes at ${price(evergreen)} and three bedroom multi-unit homes at ${price(marble)}, before delivery and site work.` },
+      { q: 'Does the price include delivery and foundation?', a: 'No. Delivery, foundation, utility connections and permits are separate. A quote with your zip code gives the delivery cost.' },
+      { q: 'How big is the cheapest container home?', a: `The ${abilene.title} is a 20ft home that sleeps ${abilene.sleeps}, starting at ${price(abilene)}.` },
+      { q: 'Can I order a custom layout?', a: 'Yes. Request a quote, describe your plan and we will price a custom container home.' },
+    ],
+    relatedIds: [abilene.id, evergreen.id, marble.id, casey.id],
+    relatedPages: ['shipping-container-homes-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+    formUnits: [abilene.title, cleveland.title, evergreen.title, redwood.title, elgin.title, marble.title, casey.title, 'Custom build to my plan'],
   },
 ];
 

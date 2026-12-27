@@ -59,5 +59,11 @@ Each post owns one primary keyword that no other page targets, so they do not co
 | 3 Bedroom Shipping Container Homes for Sale | `/blog/3-bedroom-shipping-container-homes-for-sale` | 3 bedroom shipping container homes for sale (880 / 1) | 3 bedroom container home, multi-unit container home for sale | Container homes landing page |
 | Shipping Container Sheds for Sale | `/blog/shipping-container-sheds-for-sale` | shipping container sheds for sale (210 / 6) | metal shipping containers for sale (260 / 4), steel shipping containers for sale | 20ft landing page |
 | Insulated Shipping Containers for Sale | `/blog/insulated-shipping-containers-for-sale` | insulated shipping containers for sale (210 / 11) | insulated shipping container, spray foam shipping container | Offices and refrigerated landing pages |
+| Used 20ft Shipping Container for Sale | `/blog/used-20ft-shipping-container-for-sale` | used 20ft shipping container for sale (260 / 15) | used 20 foot shipping container, wind and watertight container | 20ft landing page |
+| Refrigerated Containers: New vs Used | `/blog/refrigerated-shipping-containers-new-vs-used` | refrigerated shipping containers (320 / 21) | refrigerator shipping containers (140 / 8), reefer container | Refrigerated landing page |
+| High Cube Shipping Container for Sale | `/blog/high-cube-shipping-container-for-sale` | high cube shipping container for sale (210 / 6) | 40ft high cube container, high cube container dimensions | 40ft landing page |
+| Shipping Container Homes Prices | `/blog/shipping-container-homes-prices` | shipping container homes prices (390 / 2) | shipping container home cost, 20ft container home price | Container homes landing page |
+
+Where a blog post now owns a keyword listed as secondary on a page in the table above, the post has it.
 
 Next post ideas from the keyword research: shipping container home plans and designs (2.4K / 6 to 20, informational), 40 foot shipping container price (480 / 12), used vs one-trip containers.
