@@ -17,6 +17,6 @@ Last run: 2026-12-22, two posts: used-20ft-shipping-container-for-sale, refriger
 
 Last run: 2026-12-27, two posts: high-cube-shipping-container-for-sale, shipping-container-homes-prices. Outputs: `docs/reports/blog-report-2026-12-27.xlsx` and `.html`.
 
-Last run: 2026-12-28, two posts (written, not yet deployed): used-40ft-shipping-container-for-sale, 40-foot-shipping-container-price. Outputs: `docs/reports/blog-report-2026-12-28.xlsx` and `.html`.
+Last run: 2026-12-28, two posts (live 2026-12-31): used-40ft-shipping-container-for-sale, 40-foot-shipping-container-price. Outputs: `docs/reports/blog-report-2026-12-28.xlsx` and `.html`.
 
-Last run: 2026-12-30, two posts (written, not yet deployed): one-trip-shipping-container, 20-foot-container-price. Outputs: `docs/reports/blog-report-2026-12-30.xlsx` and `.html`.
+Last run: 2026-12-30, two posts (live 2026-12-31): one-trip-shipping-container, 20-foot-container-price. Outputs: `docs/reports/blog-report-2026-12-30.xlsx` and `.html`.

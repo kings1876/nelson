@@ -29,3 +29,8 @@ Removing the Google TXT record or the Bing CNAME can cancel verification. Do not
 
 - Sitemap (95 URLs) resubmitted to Google Search Console and Bing Webmaster Tools; IndexNow sent for the new and changed URLs (200 from both endpoints).
 - Google "Request indexing" hit the daily quota, so request these later: `/blog/shipping-container-homes-prices`, `/blog/high-cube-shipping-container-for-sale`, `/blog/used-20ft-shipping-container-for-sale`, `/blog/refrigerated-shipping-containers-new-vs-used`.
+
+## 31 December 2026 update
+
+- Four posts went live. Sitemap (99 URLs) resubmitted to Google Search Console and Bing Webmaster Tools; IndexNow sent for the new and changed URLs (200 from both endpoints).
+- Google "Request indexing" hit the daily quota, so request these later: `/blog/used-40ft-shipping-container-for-sale`, `/blog/40-foot-shipping-container-price`, `/blog/one-trip-shipping-container`, `/blog/20-foot-container-price`.
