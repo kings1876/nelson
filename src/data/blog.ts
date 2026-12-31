@@ -82,6 +82,15 @@ const evergreen = build('build-evergreen-model');
 const elgin = build('build-elgin-model');
 const redwood = build('build-redwood-model');
 
+const openTop40 = container('40ft-opentop-new');
+const office40 = build('build-40-ft-container-office');
+const splitOffice40 = build('build-40-split-container-office');
+const alpine = build('build-alpine-model');
+const horseshoe = build('build-horseshoe-model');
+
+const splitOffice20 = build('build-20-container-office-split');
+const office20build = build('build-20-ft-container-office');
+
 const CLEARANCE_20 = '60 feet of straight-line clearance, 12 feet of width and 14 feet of overhead clearance';
 const CLEARANCE_40 = '100 to 110 feet of straight clearance, 12 feet of width and 14 feet of overhead clearance';
 
@@ -386,7 +395,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/used-20ft-container-hero.webp',
     imageAlt: 'A used 20ft shipping container in navy blue on a concrete yard, ready for delivery',
     published: '2026-12-22',
-    updated: '2026-12-27',
+    updated: '2026-12-30',
     primaryKeyword: 'used 20ft shipping container for sale',
     keywords: ['used 20 foot shipping container', 'used shipping container price', 'wind and watertight container', 'buy used shipping container'],
     intro: [
@@ -458,7 +467,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'We reply with a landed quote, freight included.',
           'After you accept, we email payment details, and delivery is scheduled once payment clears.',
         ],
-        after: ['Prefer to compare sizes first? Need more height? See the [high cube container guide](/blog/high-cube-shipping-container-for-sale). See all [20ft shipping containers for sale](/20ft-shipping-containers-for-sale) or check [containers for sale near you](/shipping-containers-for-sale-near-me).'],
+        after: ['Want fresher steel? Compare a [one trip shipping container](/blog/one-trip-shipping-container).', 'Prefer to compare sizes first? Need more height? See the [high cube container guide](/blog/high-cube-shipping-container-for-sale). See all [20ft shipping containers for sale](/20ft-shipping-containers-for-sale) or check [containers for sale near you](/shipping-containers-for-sale-near-me).'],
         cta: { heading: 'Ready to order?', text: 'Send your zip code and we will price delivery from the closest hub.', button: 'Get a free quote', unit: used20.title },
       },
     ],
@@ -603,7 +612,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/high-cube-container-hero.webp',
     imageAlt: 'A 40ft high cube shipping container for sale with one door open showing the tall interior',
     published: '2026-12-27',
-    updated: '2026-12-27',
+    updated: '2026-12-28',
     primaryKeyword: 'high cube shipping container for sale',
     keywords: ['40ft high cube container', 'high cube container dimensions', 'one-trip high cube container', '9 foot 6 shipping container'],
     intro: [
@@ -673,7 +682,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'We reply with a landed quote, freight included.',
           'After you accept, we email payment details and schedule delivery once payment clears.',
         ],
-        after: ['Comparing smaller sizes? Read the [used 20ft container buying guide](/blog/used-20ft-shipping-container-for-sale).'],
+        after: ['On a tighter budget? See our [used 40ft shipping container for sale](/blog/used-40ft-shipping-container-for-sale) guide.', 'Comparing smaller sizes? Read the [used 20ft container buying guide](/blog/used-20ft-shipping-container-for-sale).'],
         cta: { heading: 'Ready to order a high cube?', text: 'Send your zip code and we will price it delivered.', button: 'Get a free quote', unit: hc40.title },
       },
     ],
@@ -697,7 +706,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/container-home-prices-hero.webp',
     imageAlt: 'The Elgin Model shipping container home with a covered timber deck and fire pit',
     published: '2026-12-27',
-    updated: '2026-12-27',
+    updated: '2026-12-28',
     primaryKeyword: 'shipping container homes prices',
     keywords: ['shipping container home cost', '20ft container home price', '2 bedroom container home price', 'container house prices'],
     intro: [
@@ -764,7 +773,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'Water, power and sewer or septic connections',
           'Permits and inspections required by your county or city',
         ],
-        after: ['Rules for container homes differ between cities and counties, so confirm your lot allows one before you order.'],
+        after: ['Building from a bare box? Check the [40 foot shipping container price](/blog/40-foot-shipping-container-price) first.', 'Rules for container homes differ between cities and counties, so confirm your lot allows one before you order.'],
         cta: { heading: 'Have a plan of your own?', text: 'Describe the layout you want and we will quote a custom build.', button: 'Request a custom quote', unit: 'Custom Container Home' },
       },
     ],
@@ -777,6 +786,360 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedIds: [abilene.id, evergreen.id, marble.id, casey.id],
     relatedPages: ['shipping-container-homes-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
     formUnits: [abilene.title, cleveland.title, evergreen.title, redwood.title, elgin.title, marble.title, casey.title, 'Custom build to my plan'],
+  },
+  {
+    slug: 'used-40ft-shipping-container-for-sale',
+    metaTitle: 'Used 40ft Shipping Container for Sale: Price and Specs',
+    metaDescription: `Used 40ft shipping container for sale, cargo worthy, est. ${used40.priceRange} before delivery. Check specs, inspection points and clearance, then get a quote.`,
+    h1: 'Used 40ft Shipping Container for Sale',
+    category: 'Buying guide',
+    excerpt: `Our used 40ft cargo worthy container has an estimated yard price of ${used40.priceRange}. See what you get, what to check and how to order it delivered.`,
+    image: '/images/blog/used-40ft-container-yard-hero.webp',
+    imageAlt: 'Stacked shipping containers in a container yard, where used 40ft containers are sourced',
+    published: '2026-12-28',
+    updated: '2026-12-30',
+    primaryKeyword: 'used 40ft shipping container for sale',
+    keywords: ['used 40 foot shipping container', 'cargo worthy 40ft container', '40ft storage container', 'used 40ft container dimensions'],
+    intro: [
+      `If you want a used 40ft shipping container for sale, ours is a standard cargo worthy dry van with an estimated yard price of ${used40.priceRange}. Delivery is quoted separately from your zip code.`,
+      'This guide sets out the measurements, what cargo worthy means, how a 40ft unit compares with the alternatives and what your site needs before the truck arrives.',
+    ],
+    sections: [
+      {
+        h2: 'What you get in a used 40ft container',
+        table: {
+          caption: 'Specifications of the used 40ft cargo worthy dry van',
+          head: ['Specification', used40.title],
+          rows: [
+            ['Estimated yard price', used40.priceRange],
+            ['Outside dimensions', used40.dimensionsExt],
+            ['Inside dimensions', used40.dimensionsInt],
+            ['Cubic capacity', used40.cubicCapacity],
+            ['Maximum payload', used40.weightCapacity],
+            ['Empty weight', used40.tareWeight],
+            ['Floor', used40.flooring],
+          ],
+        },
+        after: [`Order the [${used40.title}](/inventory/${used40.id}) online, or see every size on our [40ft shipping containers for sale](/40ft-shipping-containers-for-sale) page.`],
+        cta: { heading: 'Get your delivered price', text: 'Send your zip code. We add freight from the closest of our five US depots and reply within 2 business hours.', button: 'Quote a used 40ft', unit: used40.title },
+      },
+      {
+        h2: 'What cargo worthy means',
+        paragraphs: [
+          'A cargo worthy container is structurally sound for ocean export (CSC certifiable) or for commercial storage. Each unit gets a gasket, roof and floor inspection before it leaves the yard, and it is guaranteed wind and watertight.',
+          'It is a used box, so expect dents, surface rust and old paint. If looks matter, a one-trip unit is the better buy.',
+        ],
+        image: {
+          src: '/images/blog/40ft-container-side-doors.webp',
+          alt: 'The long side of a gray 40ft shipping container fitted with two steel doors and a window',
+          caption: 'A 40ft container gives a long side wall for doors and windows.',
+        },
+      },
+      {
+        h2: 'Check these on delivery',
+        list: [
+          'Both cargo doors open, close and lock.',
+          'Door seals sit flat with no splits.',
+          'No daylight shows through the roof or walls with the doors shut.',
+          'The floor is solid, with no soft spots or strong chemical smell.',
+          'The corner castings are intact and the box sits level.',
+        ],
+      },
+      {
+        h2: 'One 40ft, two 20ft or a high cube',
+        table: {
+          caption: 'Estimated yard prices compared',
+          head: ['Option', 'Estimated yard price', 'Best for'],
+          rows: [
+            [{ text: used40.title, href: `/inventory/${used40.id}` }, used40.priceRange, 'Most storage for the money'],
+            [{ text: 'Two used 20ft containers', href: `/inventory/${used20.id}` }, '$3,500 – $4,500', 'Splitting stock or using two spots'],
+            [{ text: hc40.title, href: `/inventory/${hc40.id}` }, hc40.priceRange, 'Tall items and conversions'],
+          ],
+        },
+        after: ['Short on space? Check the [20 foot container price](/blog/20-foot-container-price).', 'Freight differs by option, so ask for landed prices. Read more about the [used 20ft container](/blog/used-20ft-shipping-container-for-sale) or the [high cube shipping container for sale](/blog/high-cube-shipping-container-for-sale).'],
+      },
+      {
+        h2: 'Delivery clearance and base',
+        paragraphs: [
+          `A 40ft container needs ${CLEARANCE_40} at the drop site. Check gates, wires and tree limbs on the way in.`,
+          'Set it on firm, level compacted gravel, concrete piers or railroad ties under each corner. Standard in-stock units typically deliver within 2 to 5 business days.',
+        ],
+        image: {
+          src: '/images/blog/40ft-container-on-site.webp',
+          alt: 'A brown 40ft shipping container with a window and door placed on a level paved pad',
+          caption: 'A level, firm pad keeps the doors working.',
+        },
+      },
+      {
+        h2: 'How to order',
+        numbered: [
+          'Add the container to your quote, or use the form below.',
+          'Enter your delivery zip code.',
+          'We reply with a landed quote, freight included.',
+          'After you accept, we email payment details and schedule delivery once payment clears.',
+        ],
+        cta: { heading: 'Ready to order?', text: 'Tell us where it is going and we will price it delivered.', button: 'Get a free quote', unit: used40.title },
+      },
+    ],
+    faqs: [
+      { q: 'How much is a used 40ft shipping container?', a: `Our used 40ft cargo worthy container has an estimated yard price of ${used40.priceRange}. Delivery is extra and depends on your zip code.` },
+      { q: 'Is a used 40ft container watertight?', a: 'Yes. Our cargo worthy 40ft unit is guaranteed wind and watertight and gets a gasket, roof and floor inspection before release.' },
+      { q: 'What are the inside dimensions?', a: `Inside it measures ${used40.dimensionsInt}, with ${used40.cubicCapacity} of capacity.` },
+      { q: 'How much room does delivery need?', a: `Allow ${CLEARANCE_40}.` },
+    ],
+    relatedIds: [used40.id, hc40.id, used20.id],
+    relatedPages: ['40ft-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
+    formUnits: [used40.title, hc40.title, used20.title, 'Not sure yet, please advise'],
+  },
+  {
+    slug: '40-foot-shipping-container-price',
+    metaTitle: '40 Foot Shipping Container Price: Used, New and Reefer',
+    metaDescription: `40 foot shipping container price: used cargo worthy ${used40.priceRange}, new high cube ${hc40.priceRange}. Compare open top, reefer and office prices.`,
+    h1: '40 Foot Shipping Container Price',
+    category: 'Price guide',
+    excerpt: `A 40 foot shipping container price runs from ${used40.priceRange} used to ${reefer40.priceRange} for a new reefer, before delivery. Compare every type.`,
+    image: '/images/blog/40ft-container-price-hero.webp',
+    imageAlt: 'A black 40 foot shipping container with glass sliding doors in a gravel yard',
+    published: '2026-12-28',
+    updated: '2026-12-28',
+    primaryKeyword: '40 foot shipping container price',
+    keywords: ['40ft shipping container price', 'used 40 foot container cost', '40ft high cube price', '40ft reefer container price'],
+    intro: [
+      `The 40 foot shipping container price starts at an estimated ${used40.priceRange} for a used cargo worthy unit. A new one-trip high cube is ${hc40.priceRange}, and specialty units cost more.`,
+      'These are yard prices before delivery. Below you can compare each type, see what moves the price and request a landed quote for your zip code.',
+    ],
+    sections: [
+      {
+        h2: '40ft container prices by type',
+        table: {
+          caption: 'Estimated yard prices for 40ft containers',
+          head: ['Container', 'Condition', 'Estimated yard price'],
+          rows: [
+            [{ text: used40.title, href: `/inventory/${used40.id}` }, 'Used', used40.priceRange],
+            [{ text: hc40.title, href: `/inventory/${hc40.id}` }, 'One-trip', hc40.priceRange],
+            [{ text: openTop40.title, href: `/inventory/${openTop40.id}` }, 'New', openTop40.priceRange],
+            [{ text: reefer40.title, href: `/inventory/${reefer40.id}` }, 'New', reefer40.priceRange],
+          ],
+        },
+        after: ['Compare 20ft prices too on our [shipping container sizes and prices](/shipping-container-prices) page.'],
+        cta: { heading: 'Want the delivered figure?', text: 'Send your zip code and the type you need. We reply within 2 business hours.', button: 'Quote a 40ft', unit: used40.title },
+      },
+      {
+        h2: 'What changes the price',
+        list: [
+          'Condition: one-trip units cost more than used cargo worthy units.',
+          'Height: a high cube adds one foot.',
+          'Type: open top and refrigerated units cost more than dry vans.',
+          'Distance from the depot to your site.',
+          'Modifications such as doors, windows, insulation and power.',
+        ],
+        after: ['For the used option in detail, read our guide to a [used 40ft shipping container for sale](/blog/used-40ft-shipping-container-for-sale).'],
+      },
+      {
+        h2: 'Delivery is quoted separately',
+        paragraphs: [
+          'We ship from Los Angeles / Long Beach, Houston, Chicago, Port Newark / New York and Seattle / Tacoma, and quote freight from the closest one. Your quote shows the container and freight as one landed price.',
+          `The truck needs ${CLEARANCE_40}. If your site is tighter than that, tell us before you order.`,
+        ],
+      },
+      {
+        h2: '40ft container office prices',
+        paragraphs: [
+          `A finished 40ft office is a complete build, not a bare box. The [${office40.title}](/inventory/${office40.id}) starts at ${price(office40)} and the [${splitOffice40.title}](/inventory/${splitOffice40.id}) at ${price(splitOffice40)}. See all [shipping container offices for sale](/shipping-container-offices-for-sale).`,
+        ],
+        image: {
+          src: '/images/blog/40ft-container-office-build.webp',
+          alt: 'A light blue 40 foot container build with two windows and a central sliding door',
+          caption: 'A finished 40ft build costs far more than an empty container.',
+        },
+      },
+      {
+        h2: '40ft container home prices',
+        paragraphs: [
+          `One bedroom 40ft homes include the [${alpine.title}](/inventory/${alpine.id}) from ${price(alpine)}. Larger multi-unit homes combine containers, such as the [${horseshoe.title}](/inventory/${horseshoe.id}) from ${price(horseshoe)}. Our guide to [shipping container homes prices](/blog/shipping-container-homes-prices) compares more models.`,
+        ],
+        image: {
+          src: '/images/blog/multi-unit-container-home.webp',
+          alt: 'A U-shaped home made from black shipping containers with a patio and palm trees',
+          caption: `${horseshoe.title} joins one 40ft and two 20ft containers.`,
+        },
+        cta: { heading: 'Pricing a bigger project?', text: 'Describe your plan and we will quote it.', button: 'Get a free quote', unit: 'Office, home or custom build' },
+      },
+    ],
+    faqs: [
+      { q: 'How much does a 40 foot shipping container cost?', a: `Estimated yard prices are ${used40.priceRange} used cargo worthy and ${hc40.priceRange} for a new one-trip high cube, before delivery.` },
+      { q: 'What is the cheapest 40ft container?', a: `The used cargo worthy dry van, at an estimated ${used40.priceRange}.` },
+      { q: 'How much is a 40ft refrigerated container?', a: `Our new 40ft high cube reefer has an estimated yard price of ${reefer40.priceRange}.` },
+      { q: 'Is delivery included in the price?', a: 'No. Freight is quoted from the closest depot to your zip code and shown with the container as one landed price.' },
+    ],
+    relatedIds: [used40.id, hc40.id, reefer40.id, openTop40.id],
+    relatedPages: ['shipping-container-prices', '40ft-shipping-containers-for-sale', 'shipping-containers-for-sale-near-me'],
+    formUnits: [used40.title, hc40.title, openTop40.title, reefer40.title, 'Office, home or custom build'],
+  },
+  {
+    slug: 'one-trip-shipping-container',
+    metaTitle: 'One Trip Shipping Container for Sale: 20ft and 40ft Prices',
+    metaDescription: `One trip shipping container for sale: 20ft est. ${std20.priceRange}, 40ft high cube ${hc40.priceRange}. See what you get, how it compares and get a free quote.`,
+    h1: 'One Trip Shipping Container for Sale',
+    category: 'Buying guide',
+    excerpt: `A one trip shipping container has made a single ocean voyage. Ours start at an estimated ${std20.priceRange} for a 20ft. See what you get and how to order.`,
+    image: '/images/blog/one-trip-20ft-container-hero.webp',
+    imageAlt: 'A clean beige 20ft shipping container with cargo doors and an added side door',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    primaryKeyword: 'one trip shipping container',
+    keywords: ['one trip container for sale', 'new one trip 20ft container', 'one trip high cube', 'one trip vs used container'],
+    intro: [
+      `A one trip shipping container is built, loaded once, shipped to the US and then sold. Our 20ft standard one trip unit has an estimated yard price of ${std20.priceRange}, and the 40ft high cube is ${hc40.priceRange}. Delivery is quoted separately.`,
+      'It is the closest thing to a new container. This guide shows the two sizes, what you pay extra for compared with used stock and how to order.',
+    ],
+    sections: [
+      {
+        h2: 'One trip container sizes and prices',
+        table: {
+          caption: 'Our one trip containers compared',
+          head: ['Specification', '20ft standard', '40ft high cube'],
+          rows: [
+            ['Estimated yard price', std20.priceRange, hc40.priceRange],
+            ['Inside dimensions', std20.dimensionsInt, hc40.dimensionsInt],
+            ['Cubic capacity', std20.cubicCapacity, hc40.cubicCapacity],
+            ['Maximum payload', std20.weightCapacity, hc40.weightCapacity],
+            ['Floor', std20.flooring, hc40.flooring],
+          ],
+        },
+        after: [`Order the [${std20.title}](/inventory/${std20.id}) or the [${hc40.title}](/inventory/${hc40.id}) online.`],
+        cta: { heading: 'Get a delivered price', text: 'Send your zip code. We add freight from the closest of our five US depots and reply within 2 business hours.', button: 'Quote a one trip unit', unit: std20.title },
+      },
+      {
+        h2: 'What you get with a one trip unit',
+        list: [
+          'A single ocean voyage from the factory, with near-zero structural wear.',
+          'A factory-welded steel lockbox on the 20ft unit for padlock protection.',
+          '14-gauge Corten anti-corrosion steel on the 20ft unit.',
+          'Forklift pockets and ISO corner castings on the 40ft high cube.',
+        ],
+        image: {
+          src: '/images/blog/container-inspection-interior.webp',
+          alt: 'The open doors and clean wooden floor inside a shipping container',
+          caption: 'Check the floor, seals and doors on arrival.',
+        },
+      },
+      {
+        h2: 'One trip vs used',
+        table: {
+          caption: '20ft estimated yard prices by condition',
+          head: ['Condition', 'Estimated yard price', 'Choose it when'],
+          rows: [
+            [{ text: 'One trip', href: `/inventory/${std20.id}` }, std20.priceRange, 'Looks and long life matter, or you plan a conversion'],
+            [{ text: 'Used wind & watertight', href: `/inventory/${used20.id}` }, used20.priceRange, 'You need dry storage at the lowest price'],
+          ],
+        },
+        after: ['Saving money instead? Read about a [used 20ft shipping container for sale](/blog/used-20ft-shipping-container-for-sale). Browse all sizes on our [20ft shipping containers for sale](/20ft-shipping-containers-for-sale) page.'],
+      },
+      {
+        h2: 'A good base for conversions',
+        paragraphs: [
+          'Fresh steel and paint make a one trip box a clean starting point for doors, windows, insulation and power. Our fabrication bays can fit these before delivery. See [shipping container offices for sale](/shipping-container-offices-for-sale).',
+        ],
+        image: {
+          src: '/images/blog/container-conversion-mini-split.webp',
+          alt: 'A green shipping container fitted with glazed double doors and a mini-split air conditioner',
+          caption: 'A finished conversion with doors and climate control.',
+        },
+      },
+      {
+        h2: 'How to order',
+        numbered: [
+          'Add the unit to your quote, or use the form below.',
+          'Enter your delivery zip code.',
+          'We reply with a landed quote, freight included.',
+          'After you accept, we email payment details and schedule delivery once payment clears.',
+        ],
+        cta: { heading: 'Ready to order?', text: 'Tell us the size and where it is going.', button: 'Get a free quote', unit: hc40.title },
+      },
+    ],
+    faqs: [
+      { q: 'What does one trip mean for a shipping container?', a: 'The container made a single loaded ocean voyage from the factory before being sold, so it has very little wear.' },
+      { q: 'How much is a 20ft one trip container?', a: `Its estimated yard price is ${std20.priceRange}, before delivery.` },
+      { q: 'Is a one trip container the same as new?', a: 'It is nearly new. It has carried one load, so it can show light handling marks.' },
+      { q: 'How much room does a 20ft delivery need?', a: `Allow ${CLEARANCE_20}.` },
+    ],
+    relatedIds: [std20.id, hc40.id, used20.id],
+    relatedPages: ['20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-prices'],
+    formUnits: [std20.title, hc40.title, used20.title, 'Not sure yet, please advise'],
+  },
+  {
+    slug: '20-foot-container-price',
+    metaTitle: '20 Foot Container Price: Used, One Trip, Reefer and Office',
+    metaDescription: `20 foot container price: used ${used20.priceRange}, one trip ${std20.priceRange}. Compare refrigerated and office prices and get a free delivered quote.`,
+    h1: '20 Foot Container Price',
+    category: 'Price guide',
+    excerpt: `A 20 foot container price starts at an estimated ${used20.priceRange} used, before delivery. Compare one trip, refrigerated and office units.`,
+    image: '/images/blog/20ft-container-price-hero.webp',
+    imageAlt: 'A black 20 foot container with windows and a door loaded on a flatbed trailer for delivery',
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    primaryKeyword: '20 foot container price',
+    keywords: ['20ft shipping container price', '20ft container cost', 'used 20 foot container price', '20ft container office price'],
+    intro: [
+      `The 20 foot container price starts at an estimated ${used20.priceRange} for a used wind & watertight unit. A one trip unit is ${std20.priceRange}, and refrigerated or finished units cost more.`,
+      'These are yard prices before delivery. Compare the types below, then send us your zip code for a landed quote.',
+    ],
+    sections: [
+      {
+        h2: '20ft container prices by type',
+        table: {
+          caption: 'Estimated prices for 20ft containers',
+          head: ['Container', 'Condition', 'Estimated price'],
+          rows: [
+            [{ text: used20.title, href: `/inventory/${used20.id}` }, 'Used', used20.priceRange],
+            [{ text: std20.title, href: `/inventory/${std20.id}` }, 'One trip', std20.priceRange],
+            [{ text: reefer20.title, href: `/inventory/${reefer20.id}` }, 'Used', reefer20.priceRange],
+            [{ text: office20.title, href: `/inventory/${office20.id}` }, 'New', office20.priceRange],
+          ],
+        },
+        after: ['For bigger boxes, see the [40 foot shipping container price](/blog/40-foot-shipping-container-price). All sizes are on our [shipping container sizes and prices](/shipping-container-prices) page.'],
+        cta: { heading: 'Want it delivered?', text: 'Send your zip code and the type you need. We reply within 2 business hours.', button: 'Quote a 20ft', unit: used20.title },
+      },
+      {
+        h2: 'What changes the price',
+        list: [
+          'Condition: one trip units cost more than used units.',
+          'Type: refrigerated units cost more than dry vans.',
+          'Fit-out: doors, windows, insulation and power add to the price.',
+          'Distance from the nearest depot to your site.',
+        ],
+        after: ['Weighing condition? Compare a [one trip shipping container](/blog/one-trip-shipping-container) with used stock.'],
+      },
+      {
+        h2: 'Delivery and site space',
+        paragraphs: [
+          'We quote freight from the closest of our five US depots: Los Angeles / Long Beach, Houston, Chicago, Port Newark / New York and Seattle / Tacoma.',
+          `A 20ft delivery needs ${CLEARANCE_20}.`,
+        ],
+      },
+      {
+        h2: '20ft container office prices',
+        paragraphs: [
+          `Larger fitted builds are priced as complete offices. The [${splitOffice20.title}](/inventory/${splitOffice20.id}) starts at ${price(splitOffice20)} and the [${office20build.title}](/inventory/${office20build.id}) at ${price(office20build)}. See [shipping container offices for sale](/shipping-container-offices-for-sale).`,
+        ],
+        image: {
+          src: '/images/blog/20ft-container-split-office.webp',
+          alt: 'A light gray 20 foot container office with a steel door and a barred window',
+          caption: `${splitOffice20.title}: workspace and storage in one unit.`,
+        },
+        cta: { heading: 'Need an office or custom unit?', text: 'Describe the fit-out and we will quote it.', button: 'Get a free quote', unit: 'Office or custom conversion' },
+      },
+    ],
+    faqs: [
+      { q: 'How much does a 20 foot container cost?', a: `Estimated yard prices are ${used20.priceRange} used and ${std20.priceRange} one trip, before delivery.` },
+      { q: 'How much is a 20ft refrigerated container?', a: `Our used 20ft cold storage unit has an estimated price of ${reefer20.priceRange}.` },
+      { q: 'Is delivery included?', a: 'No. Freight is quoted from the closest depot to your zip code and shown with the container as one landed price.' },
+      { q: 'What are the inside dimensions of a 20ft container?', a: `Our standard 20ft unit measures ${std20.dimensionsInt} inside.` },
+    ],
+    relatedIds: [used20.id, std20.id, reefer20.id, office20.id],
+    relatedPages: ['shipping-container-prices', '20ft-shipping-containers-for-sale', 'shipping-containers-for-sale-near-me'],
+    formUnits: [used20.title, std20.title, reefer20.title, office20.title, 'Office or custom conversion'],
   },
 ];
 

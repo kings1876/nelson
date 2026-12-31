@@ -113,7 +113,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['40ft-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
-    relatedPosts: ['used-20ft-shipping-container-for-sale', 'shipping-container-sheds-for-sale'],
+    relatedPosts: ['one-trip-shipping-container', 'used-20ft-shipping-container-for-sale', 'shipping-container-sheds-for-sale'],
   },
   {
     slug: '40ft-shipping-containers-for-sale',
@@ -168,7 +168,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['20ft-shipping-containers-for-sale', 'refrigerated-shipping-containers-for-sale', 'shipping-container-prices'],
-    relatedPosts: ['high-cube-shipping-container-for-sale'],
+    relatedPosts: ['used-40ft-shipping-container-for-sale', 'high-cube-shipping-container-for-sale'],
   },
   {
     slug: 'refrigerated-shipping-containers-for-sale',
@@ -326,7 +326,7 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: 'Shipping Container Sizes and Prices',
     eyebrow: 'Price Guide · 20ft & 40ft',
     primaryKeyword: 'shipping container sizes and prices',
-    keywords: ['40 foot shipping container price', 'ship container price', 'shipping container price'],
+    keywords: ['ship container price', 'shipping container price'],
     intro: [
       'This shipping container price guide shows our estimated yard prices for 20ft and 40ft containers in new, used, refrigerated and open top versions. Prices reflect regional yard pickup before delivery is calculated.',
       `A 40 foot shipping container price starts around ${used40.priceRange} for a used cargo worthy unit. A used 20ft container starts around ${used20.priceRange}. Condition grade, size and type are the three things that move the price most.`,
@@ -361,6 +361,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-homes-for-sale'],
+    relatedPosts: ['20-foot-container-price', '40-foot-shipping-container-price'],
   },
   {
     slug: 'shipping-containers-for-sale-near-me',

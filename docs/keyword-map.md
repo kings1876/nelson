@@ -16,7 +16,7 @@ This file lives in `docs/` and is never deployed.
 | Refrigerated | `/refrigerated-shipping-containers-for-sale` | refrigerated shipping container for sale (480 / 20) | refrigerated shipping containers for sale (140 / 9), refrigerator shipping containers (140 / 8) |
 | Offices | `/shipping-container-offices-for-sale` | shipping container office (2.9K / 21) | shipping container office for sale (480 / 9), shipping container offices for sale (320 / 17) |
 | Homes | `/shipping-container-homes-for-sale` | shipping container home for sale (320 / 22) | shipping container homes prices (390 / 2), shipping container homes for sale near me (210 / 23) |
-| Prices | `/shipping-container-prices` | shipping container sizes and prices (480 / 0) | 40 foot shipping container price (480 / 12), ship container price (390 / 0), shipping container homes prices (390 / 2) |
+| Prices | `/shipping-container-prices` | shipping container sizes and prices (480 / 0) | ship container price (390 / 0), shipping container homes prices (390 / 2) |
 | Near me | `/shipping-containers-for-sale-near-me` | shipping container for sale near me (1.6K / 24) | used shipping containers for sale near me (1.0K / 14), ship containers for sale near me (210 / 1) |
 | Houston | `/shipping-containers-for-sale-houston` | shipping containers for sale houston (390 / 3) | in houston (320 / 9), houston tx (210 / 7) |
 | Chicago | `/shipping-containers-for-sale-chicago` | shipping containers for sale chicago (320 / 3) | ohio (320 / 11), cincinnati (210 / 4), mn (210 / 9) |
@@ -63,7 +63,13 @@ Each post owns one primary keyword that no other page targets, so they do not co
 | Refrigerated Containers: New vs Used | `/blog/refrigerated-shipping-containers-new-vs-used` | refrigerated shipping containers (320 / 21) | refrigerator shipping containers (140 / 8), reefer container | Refrigerated landing page |
 | High Cube Shipping Container for Sale | `/blog/high-cube-shipping-container-for-sale` | high cube shipping container for sale (210 / 6) | 40ft high cube container, high cube container dimensions | 40ft landing page |
 | Shipping Container Homes Prices | `/blog/shipping-container-homes-prices` | shipping container homes prices (390 / 2) | shipping container home cost, 20ft container home price | Container homes landing page |
+| Used 40ft Shipping Container for Sale | `/blog/used-40ft-shipping-container-for-sale` | used 40ft shipping container for sale (390 / 0) | used 40 foot shipping container, cargo worthy 40ft container | 40ft landing page |
+| 40 Foot Shipping Container Price | `/blog/40-foot-shipping-container-price` | 40 foot shipping container price (720 / 5) | 40ft shipping container price, 40ft high cube price | Prices and 40ft landing pages |
+| One Trip Shipping Container for Sale | `/blog/one-trip-shipping-container` | one trip shipping container (480 / 0) | one trip container for sale, one trip vs used container | 20ft and 40ft landing pages |
+| 20 Foot Container Price | `/blog/20-foot-container-price` | 20 foot container price (210 / 0) | 20ft shipping container price, 20ft container cost | Prices and 20ft landing pages |
 
 Where a blog post now owns a keyword listed as secondary on a page in the table above, the post has it.
 
-Next post ideas from the keyword research: shipping container home plans and designs (2.4K / 6 to 20, informational), 40 foot shipping container price (480 / 12), used vs one-trip containers.
+The 40ft posts use OpenSEO (DataForSEO) US figures pulled 28 December 2026; the other rows use Semrush, so volumes are not directly comparable. Also checked and unused: container office for sale (1.0K / 0, too close to the offices page), used shipping container price (720 / 16), cargo worthy shipping container (260 / 0).
+
+Next post ideas from the keyword research: shipping container home plans and designs (2.4K / 6 to 20, informational), used vs one-trip containers.
