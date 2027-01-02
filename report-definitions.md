@@ -20,3 +20,5 @@ Last run: 2026-12-27, two posts: high-cube-shipping-container-for-sale, shipping
 Last run: 2026-12-28, two posts (live 2026-12-31): used-40ft-shipping-container-for-sale, 40-foot-shipping-container-price. Outputs: `docs/reports/blog-report-2026-12-28.xlsx` and `.html`.
 
 Last run: 2026-12-30, two posts (live 2026-12-31): one-trip-shipping-container, 20-foot-container-price. Outputs: `docs/reports/blog-report-2026-12-30.xlsx` and `.html`.
+
+Last run: 2027-01-02, two posts (live): used-conex-box-for-sale, used-shipping-container-cost. Keyword data: OpenSEO (DataForSEO). Outputs: `docs/reports/blog-report-2027-01-02.xlsx` and `.html`.
