@@ -67,9 +67,11 @@ Each post owns one primary keyword that no other page targets, so they do not co
 | 40 Foot Shipping Container Price | `/blog/40-foot-shipping-container-price` | 40 foot shipping container price (720 / 5) | 40ft shipping container price, 40ft high cube price | Prices and 40ft landing pages |
 | One Trip Shipping Container for Sale | `/blog/one-trip-shipping-container` | one trip shipping container (480 / 0) | one trip container for sale, one trip vs used container | 20ft and 40ft landing pages |
 | 20 Foot Container Price | `/blog/20-foot-container-price` | 20 foot container price (210 / 0) | 20ft shipping container price, 20ft container cost | Prices and 20ft landing pages |
+| Used Conex Box for Sale | `/blog/used-conex-box-for-sale` | used conex box for sale (1.6K / 0) | used conex boxes for sale (1.6K / 17), used conex containers for sale (1.6K / 9), 20 ft conex box for sale (320 / 14), 40 ft conex box for sale (210 / 0) | 20ft and 40ft landing pages |
+| Used Shipping Container Cost | `/blog/used-shipping-container-cost` | used shipping container cost (720 / 16) | used shipping container price (720 / 16), how much is a used shipping container (590 / 17), used container price (70 / 5) | Prices landing page |
 
 Where a blog post now owns a keyword listed as secondary on a page in the table above, the post has it.
 
-The 40ft posts use OpenSEO (DataForSEO) US figures pulled 28 December 2026; the other rows use Semrush, so volumes are not directly comparable. Also checked and unused: container office for sale (1.0K / 0, too close to the offices page), used shipping container price (720 / 16), cargo worthy shipping container (260 / 0).
+The 40ft posts onward use OpenSEO (DataForSEO) US figures pulled 28 December 2026; the other rows use Semrush, so volumes are not directly comparable. Also checked and unused: container office for sale (1.0K / 0, too close to the offices page), cargo worthy shipping container (260 / 0).
 
 Next post ideas from the keyword research: shipping container home plans and designs (2.4K / 6 to 20, informational), used vs one-trip containers.

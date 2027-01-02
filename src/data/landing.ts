@@ -113,7 +113,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['40ft-shipping-containers-for-sale', 'shipping-container-prices', 'shipping-containers-for-sale-near-me'],
-    relatedPosts: ['one-trip-shipping-container', 'used-20ft-shipping-container-for-sale', 'shipping-container-sheds-for-sale'],
+    relatedPosts: ['used-conex-box-for-sale', 'one-trip-shipping-container', 'used-20ft-shipping-container-for-sale', 'shipping-container-sheds-for-sale'],
   },
   {
     slug: '40ft-shipping-containers-for-sale',
@@ -168,7 +168,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['20ft-shipping-containers-for-sale', 'refrigerated-shipping-containers-for-sale', 'shipping-container-prices'],
-    relatedPosts: ['used-40ft-shipping-container-for-sale', 'high-cube-shipping-container-for-sale'],
+    relatedPosts: ['used-conex-box-for-sale', 'used-40ft-shipping-container-for-sale', 'high-cube-shipping-container-for-sale'],
   },
   {
     slug: 'refrigerated-shipping-containers-for-sale',
@@ -361,7 +361,7 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ['20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale', 'shipping-container-homes-for-sale'],
-    relatedPosts: ['20-foot-container-price', '40-foot-shipping-container-price'],
+    relatedPosts: ['used-shipping-container-cost', '20-foot-container-price', '40-foot-shipping-container-price'],
   },
   {
     slug: 'shipping-containers-for-sale-near-me',

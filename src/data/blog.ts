@@ -395,9 +395,9 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/used-20ft-container-hero.webp',
     imageAlt: 'A used 20ft shipping container in navy blue on a concrete yard, ready for delivery',
     published: '2026-12-22',
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     primaryKeyword: 'used 20ft shipping container for sale',
-    keywords: ['used 20 foot shipping container', 'used shipping container price', 'wind and watertight container', 'buy used shipping container'],
+    keywords: ['used 20 foot shipping container', 'wind and watertight container', 'buy used shipping container'],
     intro: [
       `A used 20ft shipping container for sale costs an estimated ${used20.priceRange} at the yard for a wind & watertight unit, and ${std20.priceRange} for a new one-trip container. Freight is extra and depends on your delivery zip code, which is why we quote a landed price rather than a yard price.`,
       'This guide explains the used grades, the checks that matter before you pay, what the delivery truck needs at your site and how to order. You can request a free delivered quote from this page at any point.',
@@ -417,7 +417,7 @@ export const BLOG_POSTS: BlogPost[] = [
             [{ text: used40.title, href: `/inventory/${used40.id}` }, 'Used, cargo worthy (40ft)', used40.priceRange],
           ],
         },
-        after: ['For a full breakdown of what drives the price, see our [shipping container prices](/shipping-container-prices) guide.'],
+        after: ['For a full breakdown of what drives the price, see our [shipping container prices](/shipping-container-prices) guide.', 'Compare every used size in our [used shipping container cost](/blog/used-shipping-container-cost) guide.'],
         cta: { heading: 'Want the delivered price, not the yard price?', text: 'Add the 20ft used container to your quote and enter your zip code. We reply in 2 business hours.', button: 'Quote this container', unit: used20.title },
       },
       {
@@ -797,7 +797,7 @@ export const BLOG_POSTS: BlogPost[] = [
     image: '/images/blog/used-40ft-container-yard-hero.webp',
     imageAlt: 'Stacked shipping containers in a container yard, where used 40ft containers are sourced',
     published: '2026-12-28',
-    updated: '2026-12-30',
+    updated: '2027-01-02',
     primaryKeyword: 'used 40ft shipping container for sale',
     keywords: ['used 40 foot shipping container', 'cargo worthy 40ft container', '40ft storage container', 'used 40ft container dimensions'],
     intro: [
@@ -856,7 +856,7 @@ export const BLOG_POSTS: BlogPost[] = [
             [{ text: hc40.title, href: `/inventory/${hc40.id}` }, hc40.priceRange, 'Tall items and conversions'],
           ],
         },
-        after: ['Short on space? Check the [20 foot container price](/blog/20-foot-container-price).', 'Freight differs by option, so ask for landed prices. Read more about the [used 20ft container](/blog/used-20ft-shipping-container-for-sale) or the [high cube shipping container for sale](/blog/high-cube-shipping-container-for-sale).'],
+        after: ['Short on space? Check the [20 foot container price](/blog/20-foot-container-price).', 'Freight differs by option, so ask for landed prices. Read more about the [used 20ft container](/blog/used-20ft-shipping-container-for-sale) or the [high cube shipping container for sale](/blog/high-cube-shipping-container-for-sale).', 'Also searching by the other name? See our [used conex box for sale](/blog/used-conex-box-for-sale) guide.'],
       },
       {
         h2: 'Delivery clearance and base',
@@ -1140,6 +1140,192 @@ export const BLOG_POSTS: BlogPost[] = [
     relatedIds: [used20.id, std20.id, reefer20.id, office20.id],
     relatedPages: ['shipping-container-prices', '20ft-shipping-containers-for-sale', 'shipping-containers-for-sale-near-me'],
     formUnits: [used20.title, std20.title, reefer20.title, office20.title, 'Office or custom conversion'],
+  },
+  {
+    slug: 'used-conex-box-for-sale',
+    metaTitle: 'Used Conex Box for Sale: 20ft and 40ft Prices and Quotes',
+    metaDescription: `Used conex box for sale: 20ft est. ${used20.priceRange}, 40ft est. ${used40.priceRange}. Compare sizes, check condition grades and get a free delivered quote.`,
+    h1: 'Used Conex Box for Sale',
+    category: 'Buying guide',
+    excerpt: `A used conex box is a used steel shipping container. Ours start at an estimated ${used20.priceRange} for a 20ft. Compare sizes, check the grade and order online.`,
+    image: '/images/blog/used-conex-box-hero.webp',
+    imageAlt: 'A navy blue 20ft steel conex box with closed cargo doors in a container yard',
+    published: '2027-01-02',
+    updated: '2027-01-02',
+    primaryKeyword: 'used conex box for sale',
+    keywords: ['used conex boxes for sale', 'used conex containers for sale', '20 ft conex box for sale', '40 ft conex box for sale'],
+    intro: [
+      `Looking for a used conex box for sale? Our 20ft used unit has an estimated yard price of ${used20.priceRange}, and the 40ft used unit is ${used40.priceRange}. Delivery is quoted separately from your zip code.`,
+      'Conex box is a common name for a steel shipping container. This guide shows the two used sizes, what each condition grade means and how to order.',
+    ],
+    sections: [
+      {
+        h2: 'Used conex boxes for sale by size',
+        table: {
+          caption: 'Our used conex containers compared',
+          head: ['Specification', '20ft used', '40ft used'],
+          rows: [
+            ['Estimated yard price', used20.priceRange, used40.priceRange],
+            ['Condition grade', 'Wind & watertight', 'Cargo worthy'],
+            ['Inside dimensions', used20.dimensionsInt, used40.dimensionsInt],
+            ['Cubic capacity', used20.cubicCapacity, used40.cubicCapacity],
+            ['Maximum payload', used20.weightCapacity, used40.weightCapacity],
+            ['Empty weight', used20.tareWeight, used40.tareWeight],
+          ],
+        },
+        after: [`Order the [${used20.title}](/inventory/${used20.id}) or the [${used40.title}](/inventory/${used40.id}) online.`],
+        cta: { heading: 'Get a delivered price', text: 'Send your zip code. We add freight from the closest of our five US depots and reply within 2 business hours.', button: 'Quote a used conex', unit: used20.title },
+      },
+      {
+        h2: '20 ft conex box for sale',
+        paragraphs: [
+          `A 20ft box holds ${used20.cubicCapacity} and fits a single parking space. Its door seals are lubricated and alignment tested before dispatch. It suits tools, household storage and small job sites. See all [20ft shipping containers for sale](/20ft-shipping-containers-for-sale).`,
+          'For a deeper look at this size, read our [used 20ft shipping container](/blog/used-20ft-shipping-container-for-sale) guide, which has an inspection checklist.',
+        ],
+        image: {
+          src: '/images/blog/conex-box-open-doors.webp',
+          alt: 'A gray steel shipping container with its doors open showing a wooden floor',
+          caption: 'Open the doors on arrival and check the floor, seals and roof.',
+        },
+      },
+      {
+        h2: '40 ft conex box for sale',
+        paragraphs: [
+          `A 40ft box holds ${used40.cubicCapacity}, about twice the space of a 20ft. It gets a gasket, roof and floor inspection before it leaves the yard. See all [40ft shipping containers for sale](/40ft-shipping-containers-for-sale), or read the [used 40ft shipping container](/blog/used-40ft-shipping-container-for-sale) guide.`,
+        ],
+      },
+      {
+        h2: 'Which condition grade to buy',
+        list: [
+          'Wind & watertight: guaranteed leak-free for ground storage.',
+          'Cargo worthy: passes structural inspection and holds a valid CSC plate.',
+          'One trip: a single voyage from the factory, if looks matter more than price.',
+        ],
+        after: [`A [${std20.title}](/inventory/${std20.id}) in one trip condition is ${std20.priceRange}. Read about the [one trip shipping container](/blog/one-trip-shipping-container), or compare the [used shipping container cost](/blog/used-shipping-container-cost).`],
+      },
+      {
+        h2: 'Turn a conex box into more than storage',
+        paragraphs: [
+          'Doors, windows, insulation and power can be added by our fabrication bays before delivery. See [shipping container offices for sale](/shipping-container-offices-for-sale).',
+        ],
+        image: {
+          src: '/images/blog/conex-box-roof-deck.webp',
+          alt: 'A blue shipping container converted with a side door, windows and a roof railing',
+          caption: 'A modified container is priced as a complete build.',
+        },
+      },
+      {
+        h2: 'How to order and take delivery',
+        numbered: [
+          'Add the unit to your quote, or use the form below.',
+          'Enter your delivery zip code.',
+          'We reply with a landed quote, freight included.',
+          'After you accept, we email payment details and schedule delivery once payment clears.',
+        ],
+        after: [`A 20ft delivery needs ${CLEARANCE_20}. A 40ft delivery needs ${CLEARANCE_40}.`],
+        cta: { heading: 'Ready to order?', text: 'Tell us the size and where it is going.', button: 'Get a free quote', unit: used40.title },
+      },
+    ],
+    faqs: [
+      { q: 'What is a conex box?', a: 'It is a common name for a steel shipping container, used for storage, job sites and conversions.' },
+      { q: 'How much is a used conex box?', a: `Estimated yard prices are ${used20.priceRange} for a 20ft and ${used40.priceRange} for a 40ft, before delivery.` },
+      { q: 'Are used conex boxes watertight?', a: 'Our 20ft used unit is guaranteed wind and watertight, and so is our cargo worthy 40ft unit.' },
+      { q: 'Can you deliver a used conex box near me?', a: 'We quote freight to your zip code from the closest of our depots in Los Angeles / Long Beach, Houston, Chicago, Port Newark / New York and Seattle / Tacoma.' },
+    ],
+    relatedIds: [used20.id, used40.id, std20.id],
+    relatedPages: ['20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale', 'shipping-containers-for-sale-near-me'],
+    formUnits: [used20.title, used40.title, std20.title, 'Not sure yet, please advise'],
+  },
+  {
+    slug: 'used-shipping-container-cost',
+    metaTitle: 'Used Shipping Container Cost: 20ft, 40ft and Reefer Prices',
+    metaDescription: `Used shipping container cost: 20ft est. ${used20.priceRange}, 40ft est. ${used40.priceRange}, used 20ft reefer ${reefer20.priceRange}. Get a free delivered quote.`,
+    h1: 'Used Shipping Container Cost',
+    category: 'Price guide',
+    excerpt: `The used shipping container cost starts at an estimated ${used20.priceRange} for a 20ft. Compare sizes, see what raises the price and get a landed quote.`,
+    image: '/images/blog/used-container-cost-hero.webp',
+    imageAlt: 'A turquoise shipping container with a white door and two barred windows on a lawn',
+    published: '2027-01-02',
+    updated: '2027-01-02',
+    primaryKeyword: 'used shipping container cost',
+    keywords: ['used shipping container price', 'used shipping container prices', 'how much is a used shipping container', 'used container price'],
+    intro: [
+      `The used shipping container cost starts at an estimated ${used20.priceRange} for a 20ft wind & watertight unit and ${used40.priceRange} for a 40ft cargo worthy unit. These are yard prices before delivery.`,
+      'Below you can compare used containers side by side, see how they differ from new ones and request a delivered figure for your zip code.',
+    ],
+    sections: [
+      {
+        h2: 'Used shipping container prices by type',
+        table: {
+          caption: 'Estimated prices for our used containers',
+          head: ['Container', 'Grade or use', 'Estimated price'],
+          rows: [
+            [{ text: used20.title, href: `/inventory/${used20.id}` }, 'Wind & watertight storage', used20.priceRange],
+            [{ text: used40.title, href: `/inventory/${used40.id}` }, 'Cargo worthy', used40.priceRange],
+            [{ text: reefer20.title, href: `/inventory/${reefer20.id}` }, 'Used cold storage', reefer20.priceRange],
+          ],
+        },
+        cta: { heading: 'Want the delivered figure?', text: 'Send your zip code and the type you need. We reply within 2 business hours.', button: 'Quote a used unit', unit: used20.title },
+      },
+      {
+        h2: 'How much more is a 40ft than a 20ft?',
+        paragraphs: [
+          `Comparing our estimates, the used 40ft is ${used40.priceRange} against ${used20.priceRange} for the used 20ft. That is a difference of a few hundred dollars for about twice the space (${used40.cubicCapacity} against ${used20.cubicCapacity}).`,
+          'Check that your site can take the longer truck before choosing on price alone. Our [40 foot shipping container price](/blog/40-foot-shipping-container-price) and [20 foot container price](/blog/20-foot-container-price) guides cover each size.',
+        ],
+        image: {
+          src: '/images/blog/used-container-long-side.webp',
+          alt: 'A dark gray 40 foot container with a roof railing and spiral stairs on a concrete pad',
+          caption: 'A longer container needs a longer delivery approach.',
+        },
+      },
+      {
+        h2: 'Used compared with new',
+        table: {
+          caption: 'Used against one trip estimated yard prices',
+          head: ['Size', 'Used', 'One trip'],
+          rows: [
+            ['20ft standard', used20.priceRange, std20.priceRange],
+            ['40ft', `${used40.priceRange} (standard height)`, `${hc40.priceRange} (high cube)`],
+          ],
+        },
+        after: [`New options: the [${std20.title}](/inventory/${std20.id}) and the [${hc40.title}](/inventory/${hc40.id}). Read about the [one trip shipping container](/blog/one-trip-shipping-container).`],
+      },
+      {
+        h2: 'What raises or lowers the price',
+        list: [
+          'Grade: cargo worthy units carry a valid CSC plate.',
+          'Type: refrigerated units cost far more than dry vans.',
+          'Changes such as doors, windows, insulation and power.',
+          'Distance from the depot to your site, which sets the freight.',
+        ],
+        after: ['See the full range on our [shipping container sizes and prices](/shipping-container-prices) page, or browse our [used conex box for sale](/blog/used-conex-box-for-sale) guide.'],
+        image: {
+          src: '/images/blog/used-container-duplex.webp',
+          alt: 'A black container conversion with a timber front, glass sliding door and hanging ferns',
+          caption: 'A fitted conversion costs far more than an empty used box.',
+        },
+      },
+      {
+        h2: 'Get your delivered cost',
+        numbered: [
+          'Pick a container from the table or the cards on this page.',
+          'Add it to your quote, or use the form below.',
+          'Enter your delivery zip code.',
+          'We reply with the container and freight as one landed price.',
+        ],
+        cta: { heading: 'Know what you will pay', text: 'A free quote shows the delivered cost before you commit.', button: 'Get a free quote', unit: used40.title },
+      },
+    ],
+    faqs: [
+      { q: 'How much is a used shipping container?', a: `Estimated yard prices are ${used20.priceRange} for a used 20ft and ${used40.priceRange} for a used 40ft, before delivery.` },
+      { q: 'What is the cheapest used container you sell?', a: `The used 20ft wind & watertight unit, at an estimated ${used20.priceRange}.` },
+      { q: 'How much is a used refrigerated container?', a: `Our used 20ft cold storage unit has an estimated price of ${reefer20.priceRange}.` },
+      { q: 'Is delivery included in the price?', a: 'No. Freight is quoted from the closest depot to your zip code and shown with the container as one landed price.' },
+    ],
+    relatedIds: [used20.id, used40.id, reefer20.id, std20.id],
+    relatedPages: ['shipping-container-prices', '20ft-shipping-containers-for-sale', '40ft-shipping-containers-for-sale'],
+    formUnits: [used20.title, used40.title, reefer20.title, std20.title, 'Not sure yet, please advise'],
   },
 ];
 
